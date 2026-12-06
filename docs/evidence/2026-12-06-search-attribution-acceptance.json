@@ -1,0 +1,181 @@
+{
+  "schema": "relay.search-attribution-acceptance-review/v1",
+  "observed_at": "2026-12-06T17:51:54.055308Z",
+  "functional_source": "907757d62657fd4fbe9348b253396d51b28837f4",
+  "base": "047bb9909d00a480815afc312ea07edb8848e365",
+  "fixture_source": {
+    "repository": "egohygiene/observatory",
+    "revision": "485c12bc8d0f829b9bdbe7ca2bab194476876faa",
+    "sha256": "b9eda6a63ca4f3f154894903fe81cab8e7189e2a23a6710d89f0ecad70b3d393"
+  },
+  "runtime_owner_pin": "49a8031f2a5124ff7ab09adbda50a9a5dbe6dec2",
+  "runtime_owner_sha256": {
+    "contracts/search-fields.v1.js": "73a59057ded90ad87f5273e6d62db52af42bec3d3828bb0c532cb6cfa587a735",
+    "src/observatory/search_fields.py": "19f370893ef7dd9fa0814922f3c47ef65db0414193e61d1e9154515a521f23ca"
+  },
+  "source_sha256": {
+    "assets/site.js": "516138f63a43471b76d9db126dd0c3428c3a66c0ee2c67af90f6b494f09de9b8",
+    "assets/site.css": "29554df761c8e3595192fe8b8dd9a3ecaebd6d199159bfc5450f77aa62021ce9",
+    "scripts/render_repository_intelligence_search.py": "a971b9f5aedf4b9fabfd3ac288af1250243a866e8b6095b2d02f901ebf7d80d9"
+  },
+  "search_tests": {
+    "run": 19,
+    "failures": 0,
+    "errors": 0
+  },
+  "browser": {
+    "browser_version": "151.0.7922.173",
+    "vector_queries": 41,
+    "checks": [
+      "all 41 independent owner query expectations retain visible ordered text attribution and source order",
+      "owner-significant BOM survives URL reload and reports active filtering",
+      "significant-query zero results expose the existing no-result status",
+      "raw owner query survives resume and cross-route back/forward navigation",
+      "malformed Unicode query fails closed without aborting the page and recovers on clear",
+      "valid line-break URL queries match exact owner text through reload and facets until edit or clear",
+      "legacy opaque matching uses exact decoded aggregate rather than HTML-normalized attribute bytes",
+      "incompatible field metadata denies filtering while retaining static evidence",
+      "existing state/kind/freshness facets and canonical/entity/time context remain compatible",
+      "labelled keyboard controls, live status, textual labels and three responsive layouts",
+      "no-JavaScript output retains every source record and explicit enhancement notice"
+    ],
+    "failures": [],
+    "page_errors": [],
+    "console_errors": [],
+    "unexpected_requests": [],
+    "layouts": [
+      {
+        "viewport": 1440,
+        "document": 1440
+      },
+      {
+        "viewport": 768,
+        "document": 768
+      },
+      {
+        "viewport": 390,
+        "document": 390
+      }
+    ],
+    "fixture_html_sha256": "28c88795aa8c3092ba5586711d0d52bff28a17f276925c5544c019cf8ca0353e",
+    "scope": "synthetic owner-vector production renderer/browser fixture; unsealed; no publication"
+  },
+  "baseline_control": {
+    "site_js_sha256": "82a0c784169bf451b3f20fb291de6e22a205e7ddc8a17371253eb16102ca6c2a",
+    "failed_controls": [
+      "owner-significant BOM survives URL reload and reports active filtering",
+      "significant-query zero results expose the existing no-result status",
+      "raw owner query survives resume and cross-route back/forward navigation",
+      "malformed Unicode query fails closed without aborting the page and recovers on clear",
+      "valid line-break URL queries match exact owner text through reload and facets until edit or clear",
+      "legacy opaque matching uses exact decoded aggregate rather than HTML-normalized attribute bytes"
+    ],
+    "owner_query_expectations_still_pass": true
+  },
+  "complete_bundle": {
+    "source_revision": "907757d62657fd4fbe9348b253396d51b28837f4",
+    "validated_exports": 2,
+    "validated_consumers": 2,
+    "all_files_equal_including_manifest": true,
+    "files_including_manifest": 28,
+    "payload_file_count": 27,
+    "payload_bytes": 507143,
+    "payload_digest": "sha256:10d56da4d8c5a15f76d846ca4b9fd24c2543cc9e2c846e93d0f9a1db7c5d04da",
+    "search_html_sha256": "f5ab30d09c1acad60e30aad2a41f13d644703d188ca74462e0e9fa206f4b8406",
+    "consumer_revision": "d01f89781c12438954c65453aaafb9b83b53b56d",
+    "snapshot_sha256": "aa22e90d16eae421a62e2470d2be846ddc51b9ff9300dda8da7a50679b3a0909",
+    "generator_source_version_declaration": "1.6.0",
+    "files_sha256": {
+      "audits/index.html": "717fa82c625279a76108f85ff7eaaff16d3ded7de298fdf2b4d1d931fcbb5eec",
+      "build-manifest.json": "0b345f867dece7949ea22cc75f1f4dc49d553c65ce44bd05425530719837840c",
+      "compare/index.html": "76c5bc534deb5c0d7d5839d79860c597b0cc42aba7c29431c296e222602ca2c3",
+      "dashboard/index.html": "5153f739ffddc7184bc92707bb020e68ec5d554293006c09bcaa140c3dc874ef",
+      "decisions/index.html": "b44bf0633f7e80fb58e13659500afdb712bc00d7f56b56045bb234d9f7c42213",
+      "dependencies/index.html": "a477eed08e09c77db7ed491f41790e3d21e8cf4a51b22ba770f8e431f1757d61",
+      "diagnostics/index.html": "ff8746788084922fff5d2ea3251b32ea4bd0406add695516763646b982dcf5a2",
+      "distribution/index.html": "6d408817aae8cd910325c2a4c855502d0cc88b223fe9ac0d2ab25bf4183339e3",
+      "egohygiene.png": "cc09173cd26cade507423c22c5cca914cc424563d402341310fbe796ce81951a",
+      "explorer.js": "f970b078bf164b8d4e138856f4a9b923c32f74c27f26574f38d7451af37855f7",
+      "github.svg": "a4113cf2c6e0e6fba99a85498e6b7c84c42d8c13928f89e0eede78bc596e0add",
+      "health/index.html": "957827157de6d9fe592813a56bfb5b8aa51b8ffdaa7b18dd6afeafd095660f8c",
+      "hygiene/index.html": "1edd6c1d87abef091717e9e97b973b935a9e17fe6bd91b19250f055f56d9941b",
+      "identity/index.html": "3a60b081b0e84e582304cff2c5633de08a328e2a0f39ecd72f851802895e28aa",
+      "index.html": "79320c7ef48dc8e3778c9c5c7b61bb877c6c30d76a3ccabddd0ae3f9b6dc7ded",
+      "journey/index.html": "adad299ac378544794a0ad0bca9067132cb37b386db53021e62ec3c738e0f132",
+      "now/index.html": "14d4797e9256792f16599e6f5c3ac18e3d7429038317605cbca43f0014dd0136",
+      "provenance.json": "63b5c417e61693a69acc8eb8816991842dc21462a28c6393e3e2ca0d91410b06",
+      "releases/index.html": "a9e6695dbed0c336cf380bc71921985081c030174b5d5202a030270314c1c516",
+      "roadmap/index.html": "fa2b038af248db40ae53b12b32bd5ad9dcf454e79da33b0170dcf672c76210bf",
+      "routes.json": "9ed21914565de4a0842050fe5d443b0972244b6b783bdcc1d548e453e37e24cc",
+      "sanity/index.html": "086b0735d7da3f714125f19395498eeb7dbe686a0461a530217982f5ad840a8a",
+      "search/index.html": "f5ab30d09c1acad60e30aad2a41f13d644703d188ca74462e0e9fa206f4b8406",
+      "site.css": "29554df761c8e3595192fe8b8dd9a3ecaebd6d199159bfc5450f77aa62021ce9",
+      "site.js": "516138f63a43471b76d9db126dd0c3428c3a66c0ee2c67af90f6b494f09de9b8",
+      "styles.css": "73ecfd498e0781f91d68246a5269ebce0a1e1ccfc778d4fed7caceea0b4a0a82",
+      "summary.json": "670b40714524b3cf283ccd48f5da609d57d795db94804a0c629b9def6f79c954",
+      "work/index.html": "3878dbfde52ff8e378a738a24df4bb42ed33e1414aeaf81dfbaf801687313fca"
+    }
+  },
+  "owner_reader_handoff": {
+    "schema": "egohygiene.observatory.relay-search-handoff-proof/v1",
+    "relay_commit": "907757d62657fd4fbe9348b253396d51b28837f4",
+    "relay_owner_pin": "49a8031f2a5124ff7ab09adbda50a9a5dbe6dec2",
+    "owner_helper_sha256": {
+      "contracts/search-fields.v1.js": "73a59057ded90ad87f5273e6d62db52af42bec3d3828bb0c532cb6cfa587a735",
+      "src/observatory/search_fields.py": "19f370893ef7dd9fa0814922f3c47ef65db0414193e61d1e9154515a521f23ca"
+    },
+    "public_records": 9,
+    "partial_adoption": true,
+    "private_record_excluded_before_validation": true,
+    "hostile_title_escaped": true,
+    "null_title_preserved": true,
+    "record_order_and_canonical_sources_preserved": true,
+    "deterministic_rendering": true,
+    "shared_queries": 41,
+    "limits": [
+      "local source integration",
+      "no hosted publication",
+      "no browser or accessibility qualification",
+      "Relay #102 remains independently owned"
+    ]
+  },
+  "calm_ui": {
+    "checks": 5,
+    "layouts": 60,
+    "outcome": "passed",
+    "source_note": "full raw-query logic qualified at ba7378;907757 changes only readable display markers/note and display assertions"
+  },
+  "known_base_failures": {
+    "selected_84_test_run": {
+      "failures": 1,
+      "action_harness_subtest_errors": 19
+    },
+    "route_registry_inventory": "reproduced unchanged on base",
+    "action_harness_missing_expression": "inputs.collect-roadmap;19subtest errors reproduced on base",
+    "catalog_metadata_findings": 10
+  },
+  "limits": [
+    "Local synthetic source/UI qualification; browser vector fixture is deliberately unsealed.",
+    "Separate canonical same-repository complete bundle fixture fully validates.",
+    "No provider capture, native collector acquisition/upgrade, private canary, hosted publication, release or consumer rollout.",
+    "Source version declaration does not claim a published release.",
+    "No full Relay/RI/CI green or complete accessibility/cross-browser audit is claimed.",
+    "The containing documentation/handoff commit is not relabeled as the functional receipt revision."
+  ],
+  "independent_broader_review": {
+    "candidate_revision": "ba7378aae9a7249d26f92ee475da3a9fe1ed6884",
+    "candidate_tests": 246,
+    "candidate_failures": 7,
+    "candidate_errors": 24,
+    "baseline_revision": "047bb9909d00a480815afc312ea07edb8848e365",
+    "baseline_tests": 239,
+    "baseline_failures": 7,
+    "baseline_errors": 24,
+    "same_failure_error_identifiers": true,
+    "new_search_tests_passed": 7,
+    "limits": [
+      "Both compared sources used actual Git worktrees; plain archive control omitted as environment-limited.",
+      "907757 adds only readable raw-query display and assertions after that comparison; this is not relabeled as a newer full-suite run."
+    ]
+  }
+}

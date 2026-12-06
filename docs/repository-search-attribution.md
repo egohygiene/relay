@@ -62,6 +62,26 @@ Journey plus Search attribution on current paths. Existing ADR opt-ins, strict
 source gates, product routes, deployment ordering and frozen recovery pins and
 digests remain consumer-owned. No baseline, approval or publication is invented.
 
-Static syntax/schema, input/catalog parity and independent source review are
-the current evidence. Native execution, tests, builds, CI investigation,
-cross-runtime fixtures, canaries and publication qualification remain deferred.
+## Qualified Search behavior
+
+The [2026-12-06 acceptance review](evidence/2026-12-06-search-attribution-acceptance.md)
+records the real renderer, pinned Python/browser helpers, 41 independent owner
+query expectations, malformed/public-private/partial-adoption controls, actual
+Chromium filtering/history/no-script checks, and two complete byte-identical
+validated bundles from differently named source exports and consumer roots.
+The fixture source pin is separate from the unchanged runtime owner pin.
+
+Search stores its raw query in local resume state as well as URL state. A BOM
+is meaningful to the owner's contract, so generic host trimming must not erase
+it or incorrectly report an unfiltered view. Malformed Unicode input now
+produces a recoverable unavailable-query message instead of aborting the filter
+handler. Valid URL queries with line breaks keep their exact matching text;
+the single-line field displays ↵/␍ markers until an actual edit or clear.
+Unversioned opaque records retain their earlier query normalization and consume
+their exact decoded aggregate instead of HTML-normalized attribute bytes.
+
+These are bounded local source/UI proofs. Native collector acquisition/upgrade,
+Compare retention, hosted canaries, actual consumer publication and releases
+keep their separate owning acceptance. Existing broader catalog/route-registry
+and action-test-harness findings remain explicitly recorded; this review does
+not claim the whole Relay repository or its CI is green.

@@ -3,12 +3,12 @@ schema: aether.architecture-document/v1
 id: relay-roadmap
 title: Relay Roadmap
 kind: architecture-document
-version: 0.2.1
+version: 0.2.2
 status: provisional
 owners:
   - egohygiene
 created: 2026-08-19
-updated: 2026-10-10
+updated: 2026-12-06
 governed_by:
   - architecture-roadmap
 depends_on:
@@ -352,7 +352,7 @@ Organization aggregation remains with Observatory and the organization host.
 **Exit criteria:**
 
 - [x] Every supporting view preserves the shared shell and evidence vocabulary.
-- [ ] Search identifies the matched normalized field from accepted Observatory evidence.
+- [x] Search identifies the matched normalized field from accepted Observatory evidence.
 - [ ] Consumer publication refreshes deterministically through one pinned workflow.
 
 **Current evidence:**
@@ -364,12 +364,16 @@ Organization aggregation remains with Observatory and the organization host.
   `/intelligence/` overview from `/intelligence/now/`, preserves cross-view URL
   context, exposes every route as an action output, and proves partial adoption
   plus aggregate supporting-view orchestration.
-- Field-attributed Search matches remain an ordered contract follow-up in
-  Observatory #24 and Relay #102; Relay will not infer them from opaque
-  `search_text`. Observatory #5 still owns full conformance evidence; Relay #75
+- Observatory #24 is closed with owner-defined expectations. The
+  [Relay #102 candidate acceptance](docs/evidence/2026-12-06-search-attribution-acceptance.md)
+  qualifies the existing field-attributed renderer and browser at functional
+  source `907757d62657fd4fbe9348b253396d51b28837f4`, preserving explicit unavailable
+  attribution for opaque `search_text`. Review/merge of that bounded candidate
+  remains pending; no new index or runtime repin is introduced.
+  Observatory #5 still owns full conformance evidence; Relay #75
   renders that accepted evidence as the separate `/hygiene/` contract matrix.
-- Workflow parity #90/#91 is merged. Issue #29 is closed; field attribution
-  remains explicitly separate in Observatory #24 and Relay #102.
+- Workflow parity #90/#91 is merged. Issue #29 stays closed; the linked #102
+  review reconciles its matched-field acceptance with current source/UI proof.
 - Issue #33 remains open for #106's final evidence reconciliation and current
   canary verification. Its four preceding checkpoints are closed; migration
   implementation is no longer the next task.
@@ -468,8 +472,8 @@ authority.
    publication closeout. These are separate evidence gates, not renderer rebuilds.
 6. Select required remaining route capabilities through #101's entry criteria;
    record any nonblocking/post-v1 disposition explicitly in the owning issues.
-   Field-attributed Search remains Observatory #24 then Relay #102 even though
-   the supporting-view parent #29 is closed.
+   Observatory #24 is complete; Relay #102's linked source/UI qualification is
+   ready for review even though the supporting-view parent #29 is closed.
 7. Complete #101 integration/release acceptance, then the remaining Pace #13
    adoption waves without duplicating the ADR and roadmap campaigns.
 
