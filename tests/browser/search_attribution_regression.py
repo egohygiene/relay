@@ -49,12 +49,17 @@ def build(output: Path, site_script: Path | None = None):
     substituted = search.site.escaped(json.dumps(embedded, ensure_ascii=False, separators=(",", ":"), allow_nan=False))
     assert original in page
     (directory / "search/incompatible.html").write_text(page.replace(original, substituted, 1), encoding="utf-8")
+    legacy_cr = snapshot()
+    legacy_cr["views"]["search"]["records"][-1]["search_text"] = "opaque a\rb"
+    (directory / "search/legacy-cr.html").write_text(search.render_page(
+        snapshot=legacy_cr, summary=summary(), repository="example/repository", source_commit="1" * 40), encoding="utf-8")
     return page
 
 
 def run(output: Path, *, keep_going=False, site_script: Path | None = None):
     from playwright.sync_api import sync_playwright
 
+    renderer_sha256 = hashlib.sha256((ACTION_ROOT / "scripts/render_repository_intelligence_search.py").read_bytes()).hexdigest()
     static_html = build(output, site_script)
     report = {"scope": "synthetic owner-vector production renderer/browser fixture; unsealed; no publication",
               "checks": [], "failures": [], "page_errors": [], "console_errors": [],
@@ -77,6 +82,7 @@ def run(output: Path, *, keep_going=False, site_script: Path | None = None):
     try:
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(executable_path=shutil.which("chromium"))
+            report["browser_version"] = browser.version
             context = browser.new_context(reduced_motion="reduce")
             page = context.new_page()
             page.on("pageerror", lambda error: report["page_errors"].append(str(error)))
@@ -165,12 +171,57 @@ def run(output: Path, *, keep_going=False, site_script: Path | None = None):
                     input.value=String.fromCharCode(0xd800); input.dispatchEvent(new Event('input',{bubbles:true}));} """)
                 assert len(report["page_errors"]) == error_count, report["page_errors"][error_count:]
                 assert page.locator("[data-search-contract-error]").is_visible()
+                assert page.locator("[data-filter-results]").text_content() == "Search unavailable for this query"
+                assert not page.locator("[data-no-results]").is_visible()
                 assert rows.locator(":visible").count() == 0
                 query.fill("")
                 assert not page.locator("[data-search-contract-error]").is_visible()
                 assert rows.nth(0).is_visible()
 
             check("malformed Unicode query fails closed without aborting the page and recovers on clear", invalid_query)
+
+            def line_break_query():
+                raw = "a\tb\nc"
+                # The input cannot display LF, so matching must retain the raw
+                # URL value until an actual edit rather than use sanitized text.
+                page.goto(target + "?q=a%09b%0Ac", wait_until="networkidle")
+                expected = page.evaluate("q => EgoHygieneSearchFieldsV1.matchRecord(JSON.parse(document.querySelectorAll('article[data-search-record]')[4].dataset.searchRecord), q)", raw)
+                assert expected == {"matched": True, "attribution_status": "available", "matched_fields": ["title"]}
+                assert page.evaluate("new URL(location.href).searchParams.get('q')") == raw
+                assert page.locator("[data-search-contract-error]").is_visible()
+                assert "exact text is used" in page.locator("[data-search-contract-error]").text_content()
+                assert page.locator("[data-filter-results]").text_content() == "1 matching records"
+                assert not page.locator("[data-no-results]").is_visible()
+                assert page.locator("article[data-search-record]:visible").count() == 1
+                assert rows.nth(4).locator("[data-search-attribution]").text_content() == "Matched fields: Title."
+                stored = page.evaluate("JSON.parse(localStorage.getItem('egohygiene.repository-intelligence.resume.v1:example/repository'))")
+                assert stored["q"] == raw
+                page.locator('[data-filter-extra="freshness"]').select_option("current")
+                assert page.evaluate("new URL(location.href).searchParams.get('q')") == raw
+                assert rows.nth(4).is_visible()
+                page.reload(wait_until="networkidle")
+                assert rows.nth(4).is_visible()
+                assert page.locator("[data-filter-results]").text_content() == "1 matching records"
+                page.locator("[data-filter-reset]").click()
+                assert not page.locator("[data-search-contract-error]").is_visible()
+                assert rows.nth(4).is_visible()
+                assert page.evaluate("new URL(location.href).searchParams.get('q')") is None
+                page.goto(target + "?q=a%0Db", wait_until="networkidle")
+                assert page.locator("[data-search-contract-error]").is_visible()
+                query.fill("review")
+                assert not page.locator("[data-search-contract-error]").is_visible()
+                assert rows.nth(0).is_visible()
+
+            check("valid line-break URL queries match exact owner text through reload and facets until edit or clear", line_break_query)
+
+            def legacy_control_character():
+                page.goto(target + "legacy-cr.html?q=a%0Db", wait_until="networkidle")
+                assert rows.nth(7).is_visible()
+                assert rows.nth(7).locator("[data-search-attribution]").text_content() == "Matched normalized text; field attribution unavailable in this snapshot."
+                assert page.locator("[data-filter-results]").text_content() == "1 matching records"
+                page.goto(target, wait_until="networkidle")
+
+            check("legacy opaque matching uses exact decoded aggregate rather than HTML-normalized attribute bytes", legacy_control_character)
 
             def incompatible_record():
                 page.goto(target + "incompatible.html", wait_until="networkidle")
@@ -249,11 +300,11 @@ def run(output: Path, *, keep_going=False, site_script: Path | None = None):
     finally:
         server.shutdown()
         server.server_close()
-    report["source_sha256"] = {str(path.relative_to(ACTION_ROOT)): hashlib.sha256(path.read_bytes()).hexdigest()
-                               for path in [ACTION_ROOT / "assets/site.js", ACTION_ROOT / "assets/site.css",
-                                            ACTION_ROOT / "scripts/render_repository_intelligence_search.py"]}
-    if site_script is not None:
-        report["source_sha256"]["assets/site.js"] = hashlib.sha256(site_script.read_bytes()).hexdigest()
+    report["source_sha256"] = {
+        "assets/site.js": hashlib.sha256((output / "intelligence/site.js").read_bytes()).hexdigest(),
+        "assets/site.css": hashlib.sha256((output / "intelligence/site.css").read_bytes()).hexdigest(),
+        "scripts/render_repository_intelligence_search.py": renderer_sha256,
+    }
     report["script_override"] = site_script is not None
     report["fixture_html_sha256"] = hashlib.sha256(static_html.encode()).hexdigest()
     report["status"] = "passed" if not any(report[name] for name in ("failures", "page_errors", "console_errors", "unexpected_requests")) else "failed"

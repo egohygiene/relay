@@ -417,6 +417,9 @@
     ]);
     const storageKey = `egohygiene.repository-intelligence.resume.v1:${repository}`;
     const query = document.querySelector("[data-filter-query]");
+    let preservedSearchQuery = null;
+    const queryText = () => route === "search" && preservedSearchQuery !== null
+        ? preservedSearchQuery : query?.value || "";
     const state = document.querySelector("[data-filter-state]");
     const kind = document.querySelector("[data-filter-kind]");
     const reset = document.querySelector("[data-filter-reset]");
@@ -443,7 +446,7 @@
             localStorage.setItem(storageKey, JSON.stringify({
                 route,
                 commit,
-                q: route === "search" ? query?.value || "" : query?.value.trim() || "",
+                q: route === "search" ? queryText() : query?.value.trim() || "",
                 state: state?.value || "all",
                 kind: kind?.value || "all",
                 filters: Object.fromEntries(extraFilters.map((filter) => [
@@ -532,7 +535,13 @@
     );
 
     const params = new URLSearchParams(location.search);
-    if (query) query.value = params.get("q") || "";
+    if (query) {
+        const supplied = params.get("q") || "";
+        query.value = supplied;
+        // A single-line HTML control removes CR/LF. Preserve the supplied URL
+        // value for matching until an actual edit; the control is display only.
+        if (route === "search" && query.value !== supplied) preservedSearchQuery = supplied;
+    }
     if (state && [...state.options].some((option) => option.value === params.get("state"))) {
         state.value = params.get("state");
     }
@@ -719,12 +728,12 @@
     }
 
     const apply = ({ updateUrl = true } = {}) => {
-        const needle = query?.value.trim().toLocaleLowerCase() || "";
+        const needle = queryText().trim().toLocaleLowerCase();
         let attributedNeedle = "";
         let invalidSearchQuery = false;
         if (route === "search" && searchContract) {
             try {
-                attributedNeedle = searchContract.normalizeQuery(query?.value || "");
+                attributedNeedle = searchContract.normalizeQuery(queryText());
             } catch {
                 invalidSearchQuery = true;
             }
@@ -753,8 +762,8 @@
                     if (attributed && invalidSearchQuery) throw new TypeError("Search query is incompatible");
                     const recordNeedle = attributed ? attributedNeedle : needle;
                     const result = attributed
-                        ? searchContract.matchRecord(record, query?.value || "")
-                        : { matched: matchesText, attribution_status: "unavailable", matched_fields: [] };
+                        ? searchContract.matchRecord(record, queryText())
+                        : { matched: !needle || record.search_text.includes(needle), attribution_status: "unavailable", matched_fields: [] };
                     matchesText = result.matched;
                     if (attribution) {
                         if (result.attribution_status === "unavailable") {
@@ -802,10 +811,12 @@
         }
         const searchContractError = document.querySelector("[data-search-contract-error]");
         if (searchContractError) {
-            searchContractError.hidden = !incompatibleSearch;
+            searchContractError.hidden = !incompatibleSearch && preservedSearchQuery === null;
             searchContractError.textContent = invalidSearchQuery
                 ? "This text query cannot be searched. Clear or change it; static evidence remains available without JavaScript."
-                : "Some records could not be searched with this browser's contract. Their static evidence remains available without JavaScript.";
+                : incompatibleSearch
+                    ? "Some records could not be searched with this browser's contract. Their static evidence remains available without JavaScript."
+                    : "The URL query includes line breaks. Its exact text is used until you edit or clear this field.";
         }
         for (const chapter of document.querySelectorAll(".ri-roadmap-chapter")) {
             chapter.hidden = !chapter.querySelector("[data-roadmap-quest]:not([hidden])");
@@ -836,11 +847,14 @@
             selectedFrom || selectedTo ||
             Object.values(selectedExtras).some((value) => value !== "all")
         );
-        if (output) output.value = filtering ? `${visible} matching records` : "Showing the full view";
-        if (empty) empty.hidden = !filtering || visible > 0;
+        const queryUnavailable = route === "search" && invalidSearchQuery;
+        if (output) output.value = queryUnavailable
+            ? "Search unavailable for this query"
+            : filtering ? `${visible} matching records` : "Showing the full view";
+        if (empty) empty.hidden = queryUnavailable || !filtering || visible > 0;
         if (updateUrl) {
             const next = new URL(location.href);
-            setOrDelete(next, "q", route === "search" ? query?.value || "" : needle);
+            setOrDelete(next, "q", route === "search" ? queryText() : needle);
             setOrDelete(next, "state", selectedState, "all");
             setOrDelete(next, "kind", selectedKind, "all");
             for (const [name, selected] of Object.entries(selectedExtras)) {
@@ -855,13 +869,17 @@
         document.dispatchEvent(new CustomEvent("ri:filters-applied"));
     };
 
-    query?.addEventListener("input", () => apply());
+    query?.addEventListener("input", () => {
+        preservedSearchQuery = null;
+        apply();
+    });
     state?.addEventListener("change", () => apply());
     kind?.addEventListener("change", () => apply());
     for (const filter of extraFilters) filter.addEventListener("change", () => apply());
     journeyDateFrom?.addEventListener("change", () => apply());
     journeyDateTo?.addEventListener("change", () => apply());
     reset?.addEventListener("click", () => {
+        preservedSearchQuery = null;
         if (query) query.value = "";
         if (state) state.value = "all";
         if (kind) kind.value = "all";
@@ -1349,6 +1367,7 @@
             event.preventDefault();
             query.focus();
         } else if (event.key === "Escape" && document.activeElement === query && query) {
+            preservedSearchQuery = null;
             query.value = "";
             query.blur();
             apply();
