@@ -443,7 +443,7 @@
             localStorage.setItem(storageKey, JSON.stringify({
                 route,
                 commit,
-                q: query?.value.trim() || "",
+                q: route === "search" ? query?.value || "" : query?.value.trim() || "",
                 state: state?.value || "all",
                 kind: kind?.value || "all",
                 filters: Object.fromEntries(extraFilters.map((filter) => [
@@ -720,8 +720,16 @@
 
     const apply = ({ updateUrl = true } = {}) => {
         const needle = query?.value.trim().toLocaleLowerCase() || "";
-        const attributedNeedle = route === "search" && searchContract
-            ? searchContract.normalizeQuery(query?.value || "") : "";
+        let attributedNeedle = "";
+        let invalidSearchQuery = false;
+        if (route === "search" && searchContract) {
+            try {
+                attributedNeedle = searchContract.normalizeQuery(query?.value || "");
+            } catch {
+                invalidSearchQuery = true;
+            }
+        }
+        const hasTextQuery = Boolean(needle || attributedNeedle || invalidSearchQuery);
         const selectedState = state?.value || "all";
         const selectedKind = kind?.value || "all";
         const selectedExtras = Object.fromEntries(extraFilters.map((filter) => [
@@ -742,6 +750,7 @@
                     // Unversioned opaque records retain their existing filter.
                     // Only the versioned fields select the owner's frozen rules.
                     const attributed = Object.prototype.hasOwnProperty.call(record, "search_fields");
+                    if (attributed && invalidSearchQuery) throw new TypeError("Search query is incompatible");
                     const recordNeedle = attributed ? attributedNeedle : needle;
                     const result = attributed
                         ? searchContract.matchRecord(record, query?.value || "")
@@ -765,8 +774,10 @@
                     }
                 } catch {
                     incompatibleSearch = true;
-                    matchesText = !needle;
-                    if (attribution) attribution.textContent = "Field attribution is incompatible with this browser; canonical source evidence is retained.";
+                    matchesText = !hasTextQuery;
+                    if (attribution) attribution.textContent = invalidSearchQuery
+                        ? "Field attribution unavailable for this query. Clear or change the text."
+                        : "Field attribution is incompatible with this browser; canonical source evidence is retained.";
                 }
             }
             const matchesExtras = Object.entries(selectedExtras).every(([name, expected]) => {
@@ -790,7 +801,12 @@
             if (matches) visible += 1;
         }
         const searchContractError = document.querySelector("[data-search-contract-error]");
-        if (searchContractError) searchContractError.hidden = !incompatibleSearch;
+        if (searchContractError) {
+            searchContractError.hidden = !incompatibleSearch;
+            searchContractError.textContent = invalidSearchQuery
+                ? "This text query cannot be searched. Clear or change it; static evidence remains available without JavaScript."
+                : "Some records could not be searched with this browser's contract. Their static evidence remains available without JavaScript.";
+        }
         for (const chapter of document.querySelectorAll(".ri-roadmap-chapter")) {
             chapter.hidden = !chapter.querySelector("[data-roadmap-quest]:not([hidden])");
         }
@@ -816,7 +832,7 @@
             mapLink.closest("li").hidden = Boolean(target?.hidden);
         }
         const filtering = Boolean(
-            needle || selectedState !== "all" || selectedKind !== "all" ||
+            hasTextQuery || selectedState !== "all" || selectedKind !== "all" ||
             selectedFrom || selectedTo ||
             Object.values(selectedExtras).some((value) => value !== "all")
         );

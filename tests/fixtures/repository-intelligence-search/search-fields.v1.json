@@ -1,0 +1,880 @@
+{
+  "schema": "egohygiene.observatory.search-fields-test-vectors/v1",
+  "cases": [
+    {
+      "name": "approved-fields-and-whole-query",
+      "record": {
+        "title": "Review Evidence",
+        "key": "OBS-Q02",
+        "kind": "roadmap_step",
+        "state": "active",
+        "repository": "egohygiene/observatory",
+        "search_text": "review evidence obs-q02 roadmap_step active egohygiene/observatory",
+        "search_fields": {
+          "schema": "egohygiene.observatory.repository-intelligence-search-fields/v1",
+          "contract_version": "1.0.0-alpha.1",
+          "fields": [
+            {
+              "field": "title",
+              "text": "review evidence"
+            },
+            {
+              "field": "key",
+              "text": "obs-q02"
+            },
+            {
+              "field": "kind",
+              "text": "roadmap_step"
+            },
+            {
+              "field": "state",
+              "text": "active"
+            },
+            {
+              "field": "repository",
+              "text": "egohygiene/observatory"
+            }
+          ]
+        }
+      },
+      "queries": [
+        {
+          "query": " REVIEW ",
+          "normalized": "review",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title"
+            ]
+          }
+        },
+        {
+          "query": "OBS-Q02",
+          "normalized": "obs-q02",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "key"
+            ]
+          }
+        },
+        {
+          "query": "roadmap_step",
+          "normalized": "roadmap_step",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "kind"
+            ]
+          }
+        },
+        {
+          "query": "active",
+          "normalized": "active",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "state"
+            ]
+          }
+        },
+        {
+          "query": "egohygiene/observatory",
+          "normalized": "egohygiene/observatory",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "repository"
+            ]
+          }
+        },
+        {
+          "query": "evidence obs-q02",
+          "normalized": "evidence obs-q02",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title",
+              "key"
+            ]
+          }
+        },
+        {
+          "query": "obs-q02 roadmap_step active",
+          "normalized": "obs-q02 roadmap_step active",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "key",
+              "kind",
+              "state"
+            ]
+          }
+        },
+        {
+          "query": "active egohygiene/observatory",
+          "normalized": "active egohygiene/observatory",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "state",
+              "repository"
+            ]
+          }
+        },
+        {
+          "query": "review active",
+          "normalized": "review active",
+          "expected": {
+            "matched": false,
+            "attribution_status": "available",
+            "matched_fields": []
+          }
+        },
+        {
+          "query": "absent",
+          "normalized": "absent",
+          "expected": {
+            "matched": false,
+            "attribution_status": "available",
+            "matched_fields": []
+          }
+        },
+        {
+          "query": "",
+          "normalized": "",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": []
+          }
+        },
+        {
+          "query": "\t\u0085\u001f ",
+          "normalized": "",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "null-title",
+      "record": {
+        "title": null,
+        "key": "N-1",
+        "kind": "issue",
+        "state": "open",
+        "repository": "example/project",
+        "search_text": "n-1 issue open example/project",
+        "search_fields": {
+          "schema": "egohygiene.observatory.repository-intelligence-search-fields/v1",
+          "contract_version": "1.0.0-alpha.1",
+          "fields": [
+            {
+              "field": "title",
+              "text": ""
+            },
+            {
+              "field": "key",
+              "text": "n-1"
+            },
+            {
+              "field": "kind",
+              "text": "issue"
+            },
+            {
+              "field": "state",
+              "text": "open"
+            },
+            {
+              "field": "repository",
+              "text": "example/project"
+            }
+          ]
+        }
+      },
+      "queries": [
+        {
+          "query": "n-1",
+          "normalized": "n-1",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "key"
+            ]
+          }
+        },
+        {
+          "query": "n-1 issue",
+          "normalized": "n-1 issue",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "key",
+              "kind"
+            ]
+          }
+        },
+        {
+          "query": "null",
+          "normalized": "null",
+          "expected": {
+            "matched": false,
+            "attribution_status": "available",
+            "matched_fields": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "repeated-and-overlapping",
+      "record": {
+        "title": "A A",
+        "key": "a",
+        "kind": "issue",
+        "state": "open",
+        "repository": "example/project",
+        "search_text": "a a a issue open example/project",
+        "search_fields": {
+          "schema": "egohygiene.observatory.repository-intelligence-search-fields/v1",
+          "contract_version": "1.0.0-alpha.1",
+          "fields": [
+            {
+              "field": "title",
+              "text": "a a"
+            },
+            {
+              "field": "key",
+              "text": "a"
+            },
+            {
+              "field": "kind",
+              "text": "issue"
+            },
+            {
+              "field": "state",
+              "text": "open"
+            },
+            {
+              "field": "repository",
+              "text": "example/project"
+            }
+          ]
+        }
+      },
+      "queries": [
+        {
+          "query": "a a",
+          "normalized": "a a",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title",
+              "key"
+            ]
+          }
+        },
+        {
+          "query": "a a a",
+          "normalized": "a a a",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title",
+              "key"
+            ]
+          }
+        },
+        {
+          "query": "a",
+          "normalized": "a",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title",
+              "key",
+              "repository"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "hostile-text",
+      "record": {
+        "title": "<ScRiPt>fetch('https://invalid.example/secret')</ScRiPt> & \"x\"",
+        "key": "H-1",
+        "kind": "issue",
+        "state": "open",
+        "repository": "example/project",
+        "search_text": "<script>fetch('https://invalid.example/secret')</script> & \"x\" h-1 issue open example/project",
+        "search_fields": {
+          "schema": "egohygiene.observatory.repository-intelligence-search-fields/v1",
+          "contract_version": "1.0.0-alpha.1",
+          "fields": [
+            {
+              "field": "title",
+              "text": "<script>fetch('https://invalid.example/secret')</script> & \"x\""
+            },
+            {
+              "field": "key",
+              "text": "h-1"
+            },
+            {
+              "field": "kind",
+              "text": "issue"
+            },
+            {
+              "field": "state",
+              "text": "open"
+            },
+            {
+              "field": "repository",
+              "text": "example/project"
+            }
+          ]
+        }
+      },
+      "queries": [
+        {
+          "query": "<SCRIPT>",
+          "normalized": "<script>",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title"
+            ]
+          }
+        },
+        {
+          "query": "secret",
+          "normalized": "secret",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title"
+            ]
+          }
+        },
+        {
+          "query": "\"x\" h-1",
+          "normalized": "\"x\" h-1",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title",
+              "key"
+            ]
+          }
+        },
+        {
+          "query": "javascript:",
+          "normalized": "javascript:",
+          "expected": {
+            "matched": false,
+            "attribution_status": "available",
+            "matched_fields": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "whitespace-is-significant",
+      "record": {
+        "title": "\u001c  A\tB\nC  ",
+        "key": " W-1 ",
+        "kind": "issue",
+        "state": "open",
+        "repository": "example/project\u0085",
+        "search_text": "a\tb\nc    w-1  issue open example/project",
+        "search_fields": {
+          "schema": "egohygiene.observatory.repository-intelligence-search-fields/v1",
+          "contract_version": "1.0.0-alpha.1",
+          "fields": [
+            {
+              "field": "title",
+              "text": "\u001c  a\tb\nc  "
+            },
+            {
+              "field": "key",
+              "text": " w-1 "
+            },
+            {
+              "field": "kind",
+              "text": "issue"
+            },
+            {
+              "field": "state",
+              "text": "open"
+            },
+            {
+              "field": "repository",
+              "text": "example/project\u0085"
+            }
+          ]
+        }
+      },
+      "queries": [
+        {
+          "query": "\u001c A\tB\u0085",
+          "normalized": "a\tb",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title"
+            ]
+          }
+        },
+        {
+          "query": "a b",
+          "normalized": "a b",
+          "expected": {
+            "matched": false,
+            "attribution_status": "available",
+            "matched_fields": []
+          }
+        },
+        {
+          "query": "c    w-1",
+          "normalized": "c    w-1",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title",
+              "key"
+            ]
+          }
+        },
+        {
+          "query": "c w-1",
+          "normalized": "c w-1",
+          "expected": {
+            "matched": false,
+            "attribution_status": "available",
+            "matched_fields": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "unicode-expansion-sigma-and-astral",
+      "record": {
+        "title": "\u0130 \u039f\u03a3 \u039f\u03a3\u0391 \u039f\u03a3\u0301 \ud83d\ude00 \ud801\udc00 \ua7cb",
+        "key": "U-1",
+        "kind": "issue",
+        "state": "open",
+        "repository": "example/project",
+        "search_text": "i\u0307 \u03bf\u03c2 \u03bf\u03c3\u03b1 \u03bf\u03c2\u0301 \ud83d\ude00 \ud801\udc28 \ua7cb u-1 issue open example/project",
+        "search_fields": {
+          "schema": "egohygiene.observatory.repository-intelligence-search-fields/v1",
+          "contract_version": "1.0.0-alpha.1",
+          "fields": [
+            {
+              "field": "title",
+              "text": "i\u0307 \u03bf\u03c2 \u03bf\u03c3\u03b1 \u03bf\u03c2\u0301 \ud83d\ude00 \ud801\udc28 \ua7cb"
+            },
+            {
+              "field": "key",
+              "text": "u-1"
+            },
+            {
+              "field": "kind",
+              "text": "issue"
+            },
+            {
+              "field": "state",
+              "text": "open"
+            },
+            {
+              "field": "repository",
+              "text": "example/project"
+            }
+          ]
+        }
+      },
+      "queries": [
+        {
+          "query": "\u0130",
+          "normalized": "i\u0307",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title"
+            ]
+          }
+        },
+        {
+          "query": "\u039f\u03a3",
+          "normalized": "\u03bf\u03c2",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title"
+            ]
+          }
+        },
+        {
+          "query": "\u039f\u03a3\u0391",
+          "normalized": "\u03bf\u03c3\u03b1",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title"
+            ]
+          }
+        },
+        {
+          "query": "\ud801\udc00 \ua7cb U-1",
+          "normalized": "\ud801\udc28 \ua7cb u-1",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title",
+              "key"
+            ]
+          }
+        },
+        {
+          "query": "\ua7cb",
+          "normalized": "\ua7cb",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title"
+            ]
+          }
+        },
+        {
+          "query": "\u0264",
+          "normalized": "\u0264",
+          "expected": {
+            "matched": false,
+            "attribution_status": "available",
+            "matched_fields": []
+          }
+        },
+        {
+          "query": "\ud83d\ude00",
+          "normalized": "\ud83d\ude00",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title"
+            ]
+          }
+        },
+        {
+          "query": "i",
+          "normalized": "i",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title",
+              "kind"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "bom-is-not-trimmed",
+      "record": {
+        "title": "\ufeffA",
+        "key": "B-1",
+        "kind": "issue",
+        "state": "open",
+        "repository": "example/project",
+        "search_text": "\ufeffa b-1 issue open example/project",
+        "search_fields": {
+          "schema": "egohygiene.observatory.repository-intelligence-search-fields/v1",
+          "contract_version": "1.0.0-alpha.1",
+          "fields": [
+            {
+              "field": "title",
+              "text": "\ufeffa"
+            },
+            {
+              "field": "key",
+              "text": "b-1"
+            },
+            {
+              "field": "kind",
+              "text": "issue"
+            },
+            {
+              "field": "state",
+              "text": "open"
+            },
+            {
+              "field": "repository",
+              "text": "example/project"
+            }
+          ]
+        }
+      },
+      "queries": [
+        {
+          "query": "\ufeffA",
+          "normalized": "\ufeffa",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title"
+            ]
+          }
+        },
+        {
+          "query": "\ufeff",
+          "normalized": "\ufeff",
+          "expected": {
+            "matched": true,
+            "attribution_status": "available",
+            "matched_fields": [
+              "title"
+            ]
+          }
+        },
+        {
+          "query": "\ufeffB-1",
+          "normalized": "\ufeffb-1",
+          "expected": {
+            "matched": false,
+            "attribution_status": "available",
+            "matched_fields": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "legacy-opaque-record",
+      "record": {
+        "title": "Review Evidence",
+        "key": "OBS-Q02",
+        "kind": "roadmap_step",
+        "state": "active",
+        "repository": "egohygiene/observatory",
+        "search_text": "review evidence obs-q02 roadmap_step active egohygiene/observatory"
+      },
+      "queries": [
+        {
+          "query": "review",
+          "normalized": "review",
+          "expected": {
+            "matched": true,
+            "attribution_status": "unavailable",
+            "matched_fields": []
+          }
+        },
+        {
+          "query": "evidence obs-q02",
+          "normalized": "evidence obs-q02",
+          "expected": {
+            "matched": true,
+            "attribution_status": "unavailable",
+            "matched_fields": []
+          }
+        },
+        {
+          "query": "absent",
+          "normalized": "absent",
+          "expected": {
+            "matched": false,
+            "attribution_status": "unavailable",
+            "matched_fields": []
+          }
+        },
+        {
+          "query": "",
+          "normalized": "",
+          "expected": {
+            "matched": true,
+            "attribution_status": "unavailable",
+            "matched_fields": []
+          }
+        }
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "name": "duplicate-field",
+      "path": [
+        "search_fields",
+        "fields",
+        1,
+        "field"
+      ],
+      "value": "title",
+      "schema_rejects": true
+    },
+    {
+      "name": "unapproved-provider-body",
+      "path": [
+        "search_fields",
+        "fields",
+        0,
+        "field"
+      ],
+      "value": "body",
+      "schema_rejects": true
+    },
+    {
+      "name": "out-of-order-field",
+      "path": [
+        "search_fields",
+        "fields",
+        0,
+        "field"
+      ],
+      "value": "repository",
+      "schema_rejects": true
+    },
+    {
+      "name": "extra-attribution-member",
+      "path": [
+        "search_fields",
+        "private_body"
+      ],
+      "value": "PRIVATE-SENTINEL",
+      "schema_rejects": true
+    },
+    {
+      "name": "extra-field-member",
+      "path": [
+        "search_fields",
+        "fields",
+        0,
+        "source_body"
+      ],
+      "value": "PRIVATE-SENTINEL",
+      "schema_rejects": true
+    },
+    {
+      "name": "unknown-version",
+      "path": [
+        "search_fields",
+        "contract_version"
+      ],
+      "value": "99.0.0",
+      "schema_rejects": true
+    },
+    {
+      "name": "wrong-owner-schema",
+      "path": [
+        "search_fields",
+        "schema"
+      ],
+      "value": "foreign/search",
+      "schema_rejects": true
+    },
+    {
+      "name": "null-attribution-is-not-absence",
+      "path": [
+        "search_fields"
+      ],
+      "value": null,
+      "schema_rejects": true
+    },
+    {
+      "name": "missing-field",
+      "path": [
+        "search_fields",
+        "fields",
+        4
+      ],
+      "delete": true,
+      "schema_rejects": true
+    },
+    {
+      "name": "non-string-field",
+      "path": [
+        "search_fields",
+        "fields",
+        0,
+        "text"
+      ],
+      "value": null,
+      "schema_rejects": true
+    },
+    {
+      "name": "aggregate-disagrees",
+      "path": [
+        "search_text"
+      ],
+      "value": "PRIVATE-SENTINEL",
+      "schema_rejects": false
+    },
+    {
+      "name": "canonical-disagrees",
+      "path": [
+        "title"
+      ],
+      "value": "PRIVATE-SENTINEL",
+      "schema_rejects": false
+    },
+    {
+      "name": "normalized-field-disagrees",
+      "path": [
+        "search_fields",
+        "fields",
+        0,
+        "text"
+      ],
+      "value": "PRIVATE-SENTINEL",
+      "schema_rejects": false
+    },
+    {
+      "name": "missing-canonical-title",
+      "path": [
+        "title"
+      ],
+      "delete": true,
+      "schema_rejects": false
+    },
+    {
+      "name": "empty-required-key",
+      "path": [
+        "key"
+      ],
+      "value": "",
+      "schema_rejects": false
+    },
+    {
+      "name": "surrogate-canonical-title",
+      "path": [
+        "title"
+      ],
+      "value": "\ud800",
+      "schema_rejects": false
+    }
+  ]
+}
