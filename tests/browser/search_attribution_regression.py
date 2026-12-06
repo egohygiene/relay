@@ -188,6 +188,7 @@ def run(output: Path, *, keep_going=False, site_script: Path | None = None):
                 expected = page.evaluate("q => EgoHygieneSearchFieldsV1.matchRecord(JSON.parse(document.querySelectorAll('article[data-search-record]')[4].dataset.searchRecord), q)", raw)
                 assert expected == {"matched": True, "attribution_status": "available", "matched_fields": ["title"]}
                 assert page.evaluate("new URL(location.href).searchParams.get('q')") == raw
+                assert query.input_value() == "a\tb↵c"
                 assert page.locator("[data-search-contract-error]").is_visible()
                 assert "exact text is used" in page.locator("[data-search-contract-error]").text_content()
                 assert page.locator("[data-filter-results]").text_content() == "1 matching records"
@@ -207,6 +208,7 @@ def run(output: Path, *, keep_going=False, site_script: Path | None = None):
                 assert rows.nth(4).is_visible()
                 assert page.evaluate("new URL(location.href).searchParams.get('q')") is None
                 page.goto(target + "?q=a%0Db", wait_until="networkidle")
+                assert query.input_value() == "a␍b"
                 assert page.locator("[data-search-contract-error]").is_visible()
                 query.fill("review")
                 assert not page.locator("[data-search-contract-error]").is_visible()

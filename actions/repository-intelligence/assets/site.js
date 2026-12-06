@@ -540,7 +540,10 @@
         query.value = supplied;
         // A single-line HTML control removes CR/LF. Preserve the supplied URL
         // value for matching until an actual edit; the control is display only.
-        if (route === "search" && query.value !== supplied) preservedSearchQuery = supplied;
+        if (route === "search" && query.value !== supplied) {
+            preservedSearchQuery = supplied;
+            query.value = supplied.replace(/\r/g, "␍").replace(/\n/g, "↵");
+        }
     }
     if (state && [...state.options].some((option) => option.value === params.get("state"))) {
         state.value = params.get("state");
@@ -816,7 +819,7 @@
                 ? "This text query cannot be searched. Clear or change it; static evidence remains available without JavaScript."
                 : incompatibleSearch
                     ? "Some records could not be searched with this browser's contract. Their static evidence remains available without JavaScript."
-                    : "The URL query includes line breaks. Its exact text is used until you edit or clear this field.";
+                    : "URL line breaks are shown as ↵ and ␍. Their exact text is used until you edit or clear this field.";
         }
         for (const chapter of document.querySelectorAll(".ri-roadmap-chapter")) {
             chapter.hidden = !chapter.querySelector("[data-roadmap-quest]:not([hidden])");
