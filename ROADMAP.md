@@ -592,13 +592,13 @@ locally before pull-request presentation and through a read-only CI backstop.
 
 <!-- roadmap-step
 id: REL-JOURNAL-001
-status: active
+status: complete
 depends_on: [REL-Q01]
 issues: [15, 95]
 -->
 #### REL-JOURNAL-001 — Ship the evidence-bound repository journal
 
-**State:** `active`
+**State:** `complete`
 **Depends on:** `REL-Q01`
 
 **Outcome:** Repositories can schedule or manually dispatch an inspectable
@@ -614,7 +614,7 @@ Copilot adapter remains available for explicit later activation.
 - [x] Read-only no-billing and separately authorized Copilot reusable workflows
   are cataloged; Relay owns a scheduled/manual deterministic canary caller.
 - [x] PR #96 is merged and the implementation is verified on current `main`.
-- [ ] A default-branch manual canary and the first scheduled execution retain
+- [x] A default-branch manual canary and the first scheduled execution retain
   valid summaries, artifacts, provenance, permissions, and sanitized logs.
 
 **Current evidence:**
@@ -624,10 +624,18 @@ Copilot adapter remains available for explicit later activation.
   matches the reviewed head. Deterministic and reviewed-manual modes are the
   present no-billing path; organization Copilot connection is an optional later
   activation rather than an implementation prerequisite.
-- Default-branch manual run 35485517452 retained sanitized failure evidence and
-  exposed that valid live evidence could exceed the deterministic candidate
-  item ceiling. A bounded follow-up selects across sections and reports the
-  limit as partial before live acceptance is retried.
+- PR #97 corrected the candidate ceiling; manual run
+  [35486443830](https://github.com/egohygiene/relay/actions/runs/35486443830)
+  passed at `c1ff5e5230262048909b72afa83ef7ded4443072` and was accepted in #95.
+- The first scheduled run
+  [35601346275](https://github.com/egohygiene/relay/actions/runs/35601346275)
+  passed the same read-only render, summary, and artifact path. Its logs remain
+  inspectable; its artifact and the accepted manual artifact have expired.
+- The [2026-12-06 live acceptance review](docs/evidence/repository-journal-live-acceptance-2026-12-06.md)
+  verifies those run receipts and the retained scheduled run 46491397856 at
+  `5de708368b42601e140c58f4ab8f305fe2dc5c82`: all seven artifact files replay
+  byte for byte. Successful execution preserves honest `partial` evidence,
+  including source permissions, pagination, and the candidate summary ceiling.
 - Release publication and movement of the `v1` alias remain outside this track.
 
 ### Roadmap-to-issue handoff
