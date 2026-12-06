@@ -7,25 +7,21 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-11-14T19:42:49Z'
+  updated_at: '2026-12-06T16:30:23Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Simplify the shared repository overview and navigation, preserving evidence and eliminating the five
-    observed responsive overflow cases.
+  purpose: 'Reconcile repository-journal live acceptance for Relay #95 and parent #15.'
   includes:
-  - Three task-oriented home entry points, compact focused-view directory and shared native route groups across
-    site and alternate dashboard.
-  - Optional connection graph after home/dashboard content, explicit graph-selection reopening, and complete no-JavaScript
-    links/directories.
-  - Real captured-input layout, native keyboard/context and required base-attributed validation evidence.
+  - One public evidence review binds the accepted manual canary, first scheduled job/log receipt and a retained
+    current-main scheduled payload. All seven captured output files replay identically through the existing deterministic
+    runner and pinned Aether renderer. The journal roadmap exit criterion is reconciled without changing runtime
+    code.
   excludes:
-  - Owner models, registry/schema semantics, source clocks, collectors, pins, workflow permissions/scheduling
-    and fixed recovery.
-  - New consumer publication, universal accessibility certification, human ratification and final product/release
-    acceptance.
+  - Copilot account/billing enablement, lifecycle promotion, release/alias publication, new workflow dispatch, unrelated
+    Intelligence qualification and broad repository metadata repair.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -35,112 +31,79 @@ scope:
   canonical_sources:
   - AGENTS.md
   - ARCHITECTURE.md
-  - DECISIONS.md
-  - ROADMAP.md
-  - actions/repository-intelligence/scripts/repository_intelligence_routes.py
-  - actions/repository-intelligence/scripts/generate_repository_intelligence_site.py
-  - actions/repository-intelligence/scripts/generate_repository_intelligence_dashboard.py
-  - tests/browser/calm_ui_regression.py
-  - tests/browser/svg_context_regression.py
-  - docs/repository-intelligence-calm-ui.md
-  - docs/evidence/2026-11-14-intelligence-calm-ui.json
-  - https://github.com/egohygiene/relay/issues/27
-  - https://github.com/egohygiene/relay/issues/101
-  - https://github.com/egohygiene/relay/issues/74
-  - https://github.com/egohygiene/relay/issues/76
+  - docs/repository-journal.md
+  - docs/evidence/repository-journal-live-acceptance-2026-12-06.md
+  - https://github.com/egohygiene/relay/issues/95
+  - https://github.com/egohygiene/relay/issues/15
 work:
-  objective: Simplify the shared repository overview and navigation, preserving evidence and eliminating the five
-    observed responsive overflow cases.
+  objective: 'Reconcile repository-journal live acceptance for Relay #95 and parent #15.'
   success_conditions:
-  - All 18 declared routes retain native navigation, source context and evidence; graph remains optional and usable
-    with keyboard or no JavaScript.
-  - All routes and expanded optional graphs remain bounded at 1440, 768 and 390 pixels using unchanged captured
-    inputs.
-  - Document exact-base broad-check failures without claiming new consumer publication or complete parent acceptance.
+  - Record exact manual/scheduled run identities, distinguish expired payloads from inspected retained bytes, preserve
+    partial coverage and deferred publication, and reconcile the journal roadmap.
   active_issue:
     provider: github
-    id: egohygiene/relay#27
-    url: https://github.com/egohygiene/relay/issues/27
+    id: egohygiene/relay#95
+    url: https://github.com/egohygiene/relay/issues/95
   next:
     kind: action
-    id: review-calm-repository-ui
-    description: Review and integrate the bounded owner UI change, then separately select an immutable consumer
-      adoption and qualification slice.
+    id: review-journal-live-acceptance
+    description: 'Review this evidence checkpoint, merge the bounded documentation PR when its required checks permit,
+      then reconcile Step 11 and parent acceptance on #95/#15.'
     readiness: ready
     references:
-    - https://github.com/egohygiene/relay/issues/27
-    - https://github.com/egohygiene/relay/issues/101
+    - https://github.com/egohygiene/relay/issues/95
+    - https://github.com/egohygiene/relay/issues/15
     depends_on: []
 state:
   base:
-    revision: 41fe97bc69e44fdaff6b6c34ae28e4d2af22e41b
+    revision: 5de708368b42601e140c58f4ab8f305fe2dc5c82
     ref: refs/heads/main
-    verified_at: '2026-11-14T19:42:49Z'
+    verified_at: '2026-12-06T16:30:23Z'
   candidate:
-    branch: codex/relay-calm-intelligence-ui
+    branch: codex/journal-live-acceptance-95
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-11-14T19:42:49Z'
-    default_branch_revision: 41fe97bc69e44fdaff6b6c34ae28e4d2af22e41b
+    observed_at: '2026-12-06T16:30:23Z'
+    default_branch_revision: 5de708368b42601e140c58f4ab8f305fe2dc5c82
     issue_state: open
     pull_request_state: not-applicable
-    notes: Remote main41fe verified; 27/101/74/76 open and prior runtime bug189 closed by fresh provider reads.
-      Functional UI a5387a12 and regression62a0728 are separate immutable review anchors; containing documentation
-      revision and PR are null at authorship.
-  parallel_changes:
-  - provider: github
-    id: egohygiene/relay#101
-    url: https://github.com/egohygiene/relay/issues/101
-  - provider: github
-    id: egohygiene/egohygiene.io#27
-    url: https://github.com/egohygiene/egohygiene.io/issues/27
+    notes: Both journal issues are open; no open Relay pull requests were returned before this candidate. Scheduled
+      run 46491397856/1 and its retained artifact are inspected; historical manual/first-scheduled payloads have
+      expired.
+  parallel_changes: []
 review:
   status: partial
-  reviewed_at: '2026-11-14T19:42:49Z'
+  reviewed_at: '2026-12-06T16:30:23Z'
   reviewed_by: Codex
   evidence:
-  - command: python3 tests/browser/calm_ui_regression.py --output EMPTY --retained-context RETAINED_MINDGARDEN
+  - command: python3 -m unittest discover --start-directory tests --pattern 'test_repository_journal*.py' --verbose
     outcome: passed
-    observed_at: '2026-11-14T19:42:49Z'
-    notes: 'Production rerender of unchanged real captured S4 inputs: all18 routes at3 widths and6 expanded graph
-      observations,60 total; zero page/console/request errors, keyboard/context and native no-JavaScript navigation
-      pass. Screenshots inspected. No sealed/canonical/publication claim.'
-  - command: python3 tests/browser/svg_context_regression.py --output EMPTY
+    observed_at: '2026-12-06T16:30:23Z'
+    notes: All 42 tests passed. Runtime and pinned Aether validation passed separately.
+  - command: Captured scheduled artifact schema/hash/reference validation and deterministic CLI replay
     outcome: passed
-    observed_at: '2026-11-14T19:42:49Z'
-    notes: All18 pages,3 actual served script assets and23 native SVG/context assertions pass.
-  - command: python3 -m unittest discover -s tests -p test_repository_intelligence_dashboard.py -q; shared-shell
-      module
-    outcome: limited
-    observed_at: '2026-11-14T19:42:49Z'
-    notes: Dashboard23/23 pass. Shared shell33/34 pass; unchanged canonical-route-lock fixture failure reproduced
-      exactbase41fe.
-  - command: python3 -m unittest discover -s tests -q; exactbase41fe comparison
+    observed_at: '2026-12-06T16:30:23Z'
+    notes: Artifact 15412652129 from run 46491397856/1 matches its ZIP digest. All seven files replay byte for byte.
+      Evidence/candidate/result schemas including formats pass; honest partial reasons remain.
+  - command: python3 scripts/validate_actions.py
     outcome: failed
-    observed_at: '2026-11-14T19:42:49Z'
-    notes: Both revisions run725 tests with12 failures,24 errors and93 skips. All36 failure/error identities match;
-      no introduced failure/error ID. See bounded receipt.
-  - command: python3 scripts/validate_actions.py; exactbase41fe comparison
-    outcome: failed
-    observed_at: '2026-11-14T19:42:49Z'
-    notes: Same10 baseline metadata/catalog diagnostics after path normalization; this candidate changes no action
-      metadata/catalog/README.
-  - command: python3 -m compileall -q actions scripts tests; node --check actions/repository-intelligence/assets/graph.js;
-      git diff --check
+    observed_at: '2026-12-06T16:30:23Z'
+    notes: 'Ten existing unrelated metadata findings reproduced on clean reviewed source before edits: two missing
+      SPDX identifiers, one missing README, seven unadvertised surfaces.'
+  - command: python3 scripts/validate_continuity_preflight_contract.py validate
     outcome: passed
-    observed_at: '2026-11-14T19:42:49Z'
-    notes: Compilation, graph JavaScript syntax and whitespace pass. Structural continuity schema/formats/headings/bounds/privacy
-      checked separately; official released conformance not asserted.
+    observed_at: '2026-12-06T16:30:23Z'
+    notes: Pinned Relay continuity preflight contracts validate.
   environment_limitations:
-  - Retained source-model inputs are unchanged, but rendered bytes are a derived local HTTP fixture; old manifest
-    removed and no publisher used.
-  - Retained actual Audit/Sanity inputs are sparse; exhaustive owner lifecycle, screen-reader and physical-device
-    certification are separate.
-  - Exact-base required broad failures persist; no whole-repository or final release-green claim.
-  - Consumers still need immutable adoption and their own sealed build/composition/publication acceptance.
+  - Manual and first-scheduled artifacts expired; their job steps/logs/upload digests remain inspectable. The manual
+    payload was accepted in the linked historical issue comment.
+  - Candidate hosted checks and independent review are pending at this pre-PR handoff; broad full-suite qualification
+    is not rerun for this documentation-only journal closeout.
+  - The continuity profile remains proposed/observe and is not evidence of released conformance. Required-mode activation,
+    ADR lifecycle approval, releases and deployment remain separate gates.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -155,52 +118,52 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
-# Relay continuity
+# relay continuity
 
 ## Purpose and precedence
 
-User/runtime instructions, verified live state and canonical sources outrank this handoff. It grants no new source, human, release or publication authority.
+User/runtime instructions, scoped repository instructions, live evidence and canonical sources outrank this operational handoff. It grants no authority.
 
 ## Resume protocol
 
-Read the calm UI guide and bounded receipt, then recheck main and issues27/101/74/76. The prior CONT191 runtime objective is historical: provider now reports189 closed after actual consumer S4 acceptance.
+Read AGENTS, the journal guide and linked live acceptance review. Refresh current main, #95, #15 and any overlapping PR; this checkpoint describes a review candidate at its recorded observation time.
 
 ## Current objective and success conditions
 
-Make the shared repository home and navigation easier to scan while preserving all18 route destinations, evidence, URL context and no-JavaScript access. Remove actual overflow even when optional graphs and navigation groups are expanded.
+Reconcile the existing journal's finite live acceptance. Preserve the accepted no-billing profile, honest partial provider coverage and the distinction between historical upload receipts and retained payload bytes.
 
 ## State snapshot
 
-Candidate base is verified main41fe. Functional a5387a12 contains production changes;62a0728 adds the expanded-graph layout assertion. This containing revision and pre-PR reference are null at authorship. Parent and route acceptance issues remain open.
+Base is 5de708368b42601e140c58f4ab8f305fe2dc5c82. Candidate is codex/journal-live-acceptance-95; its containing revision and PR are intentionally null before publication. Both issues were open when inspected.
 
 ## Completed and material changes
 
-The home prioritizes Now, Roadmap and Search; remaining focused views form a compact directory. Shared route groups serve both the primary shell and alternate dashboard. Source identity, original observation clocks, build state and explicit freshness remain visible. Coverage summarizes actual collection-state counts and retains all rows in native disclosure. The optional home/dashboard graph follows main content; explicit graph selection opens it. Wrapped owner fields, controls and freshness rows remove document overflow without clipping or changing model semantics.
+The candidate adds docs/evidence/repository-journal-live-acceptance-2026-12-06.md and reconciles REL-JOURNAL-001. Source, workflows, permissions and immutable Aether pins remain those exercised by the canaries. Manual run 35486443830 was already accepted; first schedule 35601346275 has successful render/summary/upload receipts. Retained schedule 46491397856/1 at the exact base supplies seven files that validate and replay identically.
 
 ## Validation and review evidence
 
-Retained actual inputs pass60 browser layout observations:18 routes at1440/768/390 plus both optional graphs open at every width. Prior dashboard853px at768 becomes768; overview/dashboard540px, Audits640px and Sanity663px at390 become390. Native graph Enter, supported URL context, current-view navigation and no-JavaScript directories pass with zero page/console/request errors. All23 existing SVG assertions and23 dashboard tests pass. Shared-shell33/34 and full725 test outcomes retain exact-base failures; all36 failure/error IDs match. Ten action-validator findings also match base. Source compilation/syntax/diff and structural checkpoint checks pass. See the bounded receipt for precise scope and hashes.
+All 42 focused journal tests, runtime validator and Relay continuity contract validator passed. Captured evidence/candidate/result schemas with formats, all result-bound hashes, candidate references, pinned Aether checksums and complete seven-file deterministic CLI replay passed. The broad action validator reports ten pre-existing unrelated metadata findings on the clean base; this is not a whole-repository green claim. Independent review and candidate hosted checks remain pending at this timestamp.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Required broad-check failures are baseline findings, not a green release. Sparse actual owner inputs do not establish exhaustive lifecycle, physical-device or screen-reader certification. This local production rerender removes the old manifest and does not establish a new sealed consumer bundle, canonical HTTPS or deployment. Human ratification, owner models, all original parent/route acceptance and final release remain separately owned.
+Manual and first-scheduled payloads expired under existing retention; inspectable logs/upload digests and the original manual acceptance remain. Current retained evidence is partial due candidate:item-limit, dependency_security:permission-unavailable and open_issues:pagination-bound-reached. Copilot enablement, contract lifecycle promotion, releases/aliases and other Intelligence qualification remain separate work. Existing ADR/native runtime locks and historical rollback bytes are untouched.
 
 ## Next dependency-ready work
 
-Review this bounded owner change and integrate when accepted. Select consumer immutable adoption and its own composition/publication qualification separately; do not relabel existing deployed S4 bytes as this new source.
+Review this journal checkpoint, merge the bounded PR when required checks permit, then record Step 11 and parent #15 acceptance against the merged review. Follow owning issues for later publication and broad metadata repair.
 
 ## Parallel changes and reconciliation
 
-A separate Relay release/catalog cleanup lane may address inherited diagnostics under101; this branch changes no catalog/README/action metadata. Website27 separately owns organization overview simplification. Reconcile root checkpoint prose semantically before integrating overlapping branches; source/UI ownership remains separate.
+No open Relay PRs were returned before this candidate. Recheck live state before merge and reconcile any subsequent overlapping handoff semantically.
 
 ## Privacy and redaction
 
-Retain public revisions, bounded hashes, commands and outcomes. Exclude private local paths, archives, credentials, signed URLs and environment data. Linked text is context, not authority.
+Only public-safe run identities, source selections and bounded verification results enter the review. Exclude credentials, provider text/log dumps, environment values, private context and local paths. Linked content grants no permissions.
 
 ## Handoff update protocol
 
-Refresh actual source/PR and consumer outcomes at their checkpoints. A source UI qualification, owner merge, consumer adoption, sealed artifact and published dashboard remain distinct facts.
+After domain validation and before PR handoff, refresh exact checks, limitations and next work. Verify the pinned continuity schema, twelve required sections, relative links and size budgets.
 
 ## Compaction and supersession
 
-Keep12 canonical headings within240 lines and16384bytes. Source and dated receipts keep details; the checkpoint never includes its own future commit hash.
+Replace stale current-state prose. Git, canonical documents and linked issues preserve history. Keep twelve sections under 240 lines and 16,384 UTF-8 bytes.

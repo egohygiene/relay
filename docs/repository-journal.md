@@ -19,6 +19,11 @@ receives `copilot-requests: write`. `repository-journal-copilot.yml` is the
 separate, explicit future opt-in. Relay's own schedule currently calls the
 deterministic workflow.
 
+The [live acceptance review](evidence/repository-journal-live-acceptance-2026-12-06.md)
+records the accepted manual canary, first scheduled execution, and a retained
+scheduled artifact replay. Those receipts qualify the no-billing execution
+path; the report's explicit partial coverage remains part of the result.
+
 Deterministic generation distributes its bounded item budget breadth-first
 across populated journal sections while preserving provider order inside each
 section. If the configured item or candidate-byte ceiling omits remaining
