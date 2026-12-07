@@ -99,8 +99,10 @@ Failed admission cannot promote a baseline or replace a valid retention lease.
 
 ## Review limits
 
-This change is source preparation. Tests, builds, native runtime acquisition or
-execution, renderer runs, CI, browser checks and consumer publication are
-deferred by the user. Static syntax and peer review do not prove normalization,
-cross-runtime matching, complete bundle equality or retained artifact behavior.
-No deployment, recovery, scheduling or human decision state changes here.
+The helper's native acquisition/upgrade and retained-pair execution remain
+separate qualification work. The [Search UI acceptance review](evidence/2026-12-06-search-attribution-acceptance.md)
+now proves the existing supplied-snapshot renderer, owner Python/browser
+matching, real browser behavior and synthetic complete-bundle equality. Those
+receipts do not establish native collector acquisition, retained artifact
+promotion, hosted publication or release. No deployment, recovery, scheduling
+or human decision state changes here.

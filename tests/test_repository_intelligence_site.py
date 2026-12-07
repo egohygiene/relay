@@ -97,7 +97,8 @@ class RepositoryIntelligenceSiteTests(unittest.TestCase):
         self.snapshot["views"]["health"] = health_fixture["views"]["health"]
         self.snapshot["graph"] = json.loads((REPOSITORY_ROOT / "tests/fixtures/repository-intelligence-health/graph.json").read_bytes())
 
-    def build(self, relative: str, *, include_snapshot: bool = True) -> Path:
+    def build(self, relative: str, *, include_snapshot: bool = True,
+              generator_revision: str = GENERATOR_COMMIT, generator_version: str = "1.2.0") -> Path:
         output = self.repository / relative
         output.mkdir(parents=True)
         dashboard = dashboard_builder.build_dashboard(
@@ -113,10 +114,10 @@ class RepositoryIntelligenceSiteTests(unittest.TestCase):
             source_commit=self.source_commit,
             generated_at=AS_OF,
             timestamp_source="consumer-source-commit",
-            generator_version="1.2.0",
+            generator_version=generator_version,
             generator_repository="egohygiene/relay",
-            generator_ref=GENERATOR_COMMIT,
-            generator_commit=GENERATOR_COMMIT,
+            generator_ref=generator_revision,
+            generator_commit=generator_revision,
             generator_immutable=True,
             consumer_visibility="public",
         )
@@ -190,8 +191,8 @@ class RepositoryIntelligenceSiteTests(unittest.TestCase):
                 output_root=output,
                 repository="example/repository",
                 consumer_revision=self.source_commit,
-                generator_revision=GENERATOR_COMMIT,
-                generator_version="1.2.0",
+                generator_revision=generator_revision,
+                generator_version=generator_version,
                 source_epoch=self.source_epoch,
             ),
         )
@@ -201,9 +202,9 @@ class RepositoryIntelligenceSiteTests(unittest.TestCase):
             repository="example/repository",
             repository_visibility="public",
             source_commit=self.source_commit,
-            generator_version="1.2.0",
-            generator_source_ref=GENERATOR_COMMIT,
-            generator_source_commit=GENERATOR_COMMIT,
+            generator_version=generator_version,
+            generator_source_ref=generator_revision,
+            generator_source_commit=generator_revision,
             generator_immutable=True,
             source_epoch=self.source_epoch,
         )
