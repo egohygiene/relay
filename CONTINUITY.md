@@ -7,25 +7,23 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-06T17:51:04Z'
+  updated_at: '2026-12-08T00:54:19Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: 'Qualify owner-defined Search field attribution and preserve exact query state for Relay #102.'
+  purpose: Reconcile Relay106 publication acceptance against exact current public Akashic/Empathy provider artifacts
+    and live bytes.
   includes:
-  - Independent owner vectors qualify the existing renderer and browser without changing the runtime pin or search
-    semantics. Raw URL/resume text, readable line-break display and decoded opaque aggregates preserve exact matching;
-    malformed scalar queries fail closed with explicit unavailable status.
-  - Production browser controls cover all41 expected queries plus11 behavior groups, mixed legacy/attributed records,
-    no-script, hostile/private/null inputs, facets/history and meaningful Unicode whitespace. A separate complete
-    fixture validates28 identical files across two producer/consumer names.
+  - The source packet maps all11 checkpoint and8parent criteria, preserving actual consumer pins/archives/receipts,
+    failure reports and dated recovery proof.
+  - The last successful Relay reference is separately attributed to its actual synthetic merge; current-main provider
+    execution and reviewed merge/tracker closeout remain explicit gates.
   excludes:
-  - New indexing/ranking, owner semantics or locks, native collector acquisition/upgrade, Compare retention, provider/private
-    collection, hosted dispatch, publication/release and consumer rollout.
-  - New-batch changes stay in a draft PR for review. Existing broad metadata/registry/action-harness failures do
-    not become Search success or permission to bypass checks.
+  - No publisher/collector/interface changes, workflow dispatch, consumer migration/pin upgrade, deployment, release,
+    issue closure or policy ratification.
+  - Product polish101, portability109, fleet adoptionPace13 and concurrent public-fleet153 keep separate scopes.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -35,105 +33,106 @@ scope:
   canonical_sources:
   - AGENTS.md
   - ARCHITECTURE.md
-  - docs/repository-search-attribution.md
-  - docs/evidence/2026-12-06-search-attribution-acceptance.md
-  - tests/fixtures/repository-intelligence-search/README.md
-  - https://github.com/egohygiene/relay/issues/102
-  - https://github.com/egohygiene/observatory/issues/24
+  - DECISIONS.md
+  - docs/repository-intelligence-publication.md
+  - docs/evidence/2026-12-08-publication-acceptance.md
+  - docs/evidence/2026-12-08-publication-acceptance.json
+  - https://github.com/egohygiene/relay/issues/106
+  - https://github.com/egohygiene/relay/issues/33
 work:
-  objective: 'Qualify owner-defined Search field attribution and preserve exact query state for Relay #102.'
+  objective: Deliver a reviewable three-repository publication acceptance reconciliation with direct current evidence
+    and honest remaining gates.
   success_conditions:
-  - Consume exact owner Python/browser bytes and independent query expectations, preserving explicit legacy attribution-unavailable
-    state.
-  - Qualify actual browser/source/bundle behavior, fix demonstrated query-state defects and record current acceptance
-    without claiming hosted publication or global green status.
+  - Bind actual current source/generator/run/attempt,15archive ZIPs, native composition/receipt and fresh live
+    content; preserve domain/source clocks.
+  - Map every106/33criterion, retain exact public-safe report payloads and refresh documentation without declaring
+    absent Relay reference proof or full parent acceptance.
   active_issue:
     provider: github
-    id: egohygiene/relay#102
-    url: https://github.com/egohygiene/relay/issues/102
+    id: egohygiene/relay#106
+    url: https://github.com/egohygiene/relay/issues/106
   next:
     kind: action
-    id: review-search-attribution-candidate
-    description: Review this bounded draft source/evidence candidate and its exact source hashes, known baseline
-      failures and separate owner/publication gates. Merge and tracker closure remain later batch-review steps.
+    id: review-publication-acceptance-source
+    description: Review this bounded draft and current Relay reference gap. Qualify the selected reference execution
+      before later full106/33closeout; merge and mutable tracker reconciliation remain separate.
     readiness: ready
     references:
-    - https://github.com/egohygiene/relay/issues/102
-    - https://github.com/egohygiene/relay/issues/29
+    - https://github.com/egohygiene/relay/issues/106
+    - https://github.com/egohygiene/relay/issues/33
     depends_on: []
 state:
   base:
-    revision: 047bb9909d00a480815afc312ea07edb8848e365
+    revision: 615d058df0ff5be4cd646230ef368ec13072c879
     ref: refs/heads/main
-    verified_at: '2026-12-06T17:51:04Z'
+    verified_at: '2026-12-08T00:28:18Z'
   candidate:
-    branch: test/search-attribution-acceptance-102
+    branch: docs/106-publication-closeout-20261208
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-06T17:51:04Z'
-    default_branch_revision: 047bb9909d00a480815afc312ea07edb8848e365
+    observed_at: '2026-12-08T00:28:18Z'
+    default_branch_revision: 615d058df0ff5be4cd646230ef368ec13072c879
     issue_state: open
     pull_request_state: not-applicable
-    notes: Issue102 remains open and no open Relay PR was returned before this candidate. Journal95/193 and parent15
-      are completed; the previous handoff objective is superseded. Functional source907757d62657fd4fbe9348b253396d51b28837f4
-      is committed separately from this documentation checkpoint.
-  parallel_changes: []
+    notes: 106/33 remain open,102 is closed after194merge; prerequisite104/105/Akashic185/Empathy94 are closed.
+      Both current consumers publish generator5de7083. No current Relay-main execution was returned; the194candidate
+      failed catalog validation and downstream fixtures were skipped.
+  parallel_changes:
+  - provider: github
+    id: egohygiene/relay#153
+    url: https://github.com/egohygiene/relay/issues/153
 review:
   status: partial
-  reviewed_at: '2026-12-06T17:51:04Z'
+  reviewed_at: '2026-12-08T00:54:19Z'
   reviewed_by: Codex
   evidence:
-  - command: python3 -m unittest discover --start-directory tests --pattern 'test_repository_intelligence_search*.py'
-      --verbose
+  - command: Actual public provider source/run/attempt/job/step/artifact inspection
     outcome: passed
-    observed_at: '2026-12-06T17:51:04Z'
-    notes: 19 tests pass, including independent owner41-query and16-malformed-record renderer admission expectations,
-      private-before-validation, null/hostile/partial input and immutable helper substitution controls.
-  - command: python3 tests/browser/search_attribution_regression.py --output new-external-directory
+    observed_at: '2026-12-08T00:32:57Z'
+    notes: Current Akashic47635455146/1 has5successful jobs; Empathy47877158250/1 has4. Exact pins and separate
+      historical recovery/source identities are recorded.
+  - command: Current artifact ZIP SHA-256 and native provenance verify-receipt replay
     outcome: passed
-    observed_at: '2026-12-06T17:51:04Z'
-    notes: Chromium151:41 expected queries and11 behavior groups pass with zero page/console/external-request failures.
-      Base-script control fails six UI assertions. Raw CR/LF query matching is positive, not an unsupported gate.
-  - command: python3 tests/qualify_search_attribution_bundle.py --output new-external-directory
+    observed_at: '2026-12-08T00:32:57Z'
+    notes: 15current ZIPs match provider digests; both native immutable-helper receipt replays pass at original
+      verification epochs.72/63consumerfiles are preserved.
+  - command: Fresh canonical HTTPS retained-byte comparison
     outcome: passed
-    observed_at: '2026-12-06T17:51:04Z'
-    notes: Exact functional source907757d exported twice; full production builder/manifest/validator yields28 byte-identical
-      files including manifest in differently named consumers. Declared source version1.6.0 is not release publication.
-  - command: Observatory immutable reader handoff at485c12bc8d0f829b9bdbe7ca2bab194476876faa against functional
-      source907757d
+    observed_at: '2026-12-08T00:32:57Z'
+    notes: Akashic101contentfiles plus24canonicalroutes/24fallbacks match; its empty.nojekyll marker remains404.
+      All93Empathyfilesmatch. Source/capture clocks are not refreshed.
+  - command: Retained negative/reference report archive and manifest-payload verification
     outcome: passed
-    observed_at: '2026-12-06T17:51:04Z'
-    notes: Actual Relay reader consumes unchanged pinned helper bytes,9 public records,41 expectations, partial
-      migration/private/null/hostile/source/order/determinism. PortableJS additionally rejects16 malformed records
-      and6 invalid queries.
-  - command: python3 tests/browser/calm_ui_regression.py --output new-external-directory
+    observed_at: '2026-12-08T00:32:57Z'
+    notes: Actual AkashicRIW004, EmpathyRIW002 and historicalRelayRIW000 raw JSON/envelopes are byte-retained;
+      6payloadsverify. No new provider execution.
+  - command: Current Relay reference provider evidence inspection
+    outcome: limited
+    observed_at: '2026-12-08T00:32:57Z'
+    notes: No runs returned for base615d.194candidate47682059635 failed validation; artifact/provenance jobs skipped.
+      Historical42559361622 executedc7syntheticmerge, distinct from PRhead5ff and currentmain.
+  - command: Source JSON/matrix/hash/relative-link/privacy checks
     outcome: passed
-    observed_at: '2026-12-06T17:51:04Z'
-    notes: Five existing cross-route/keyboard/no-script groups and60 layouts pass.
-  - command: 84-test selected Intelligence search/site/bundle/path/portability/reference run plus base comparison
-    outcome: failed
-    observed_at: '2026-12-06T17:51:04Z'
-    notes: One route-registry inventory assertion and19 action-test subtest errors reproduce on unchanged base.
-      Missing collect-roadmap expression belongs to the old action harness; no such fields/locks were changed here.
-  - command: Pinned Aether continuity Draft202012 schema/formats,12sections,budgets,relative links and proof/source
-      hash parity
+    observed_at: '2026-12-08T00:32:57Z'
+    notes: 11checkpoint/8parentcriteria and prior checked states retained;15ZIP/6payload/source values agree;41localtargetsresolve;
+      no local paths or ephemeral download links.
+  - command: uv run --offline --no-project --with jsonschema[format]==4.26.0 --with pyyaml python; selected b759
+      schema, strict URI/date-time and closed-reference controls
     outcome: passed
-    observed_at: '2026-12-06T17:54:51Z'
-    notes: Source checkpoint structural checks pass; released native conformance remains unavailable. Actual proof/source
-      hashes and public evidence machine-path exclusions validate.
+    observed_at: '2026-12-08T00:54:19Z'
+    notes: Selected schema SHAa725e004 verified. Three negative controls reject; all12sections and budgets pass.
+      Cached format extras supply actual date-time checking; base Python lacked that optional checker. Structural
+      checking is not released native conformance.
   environment_limitations:
-  - A draft PR, independent exact-head final review and hosted checks remain pending at this handoff timestamp.
-    Do not infer merge or tracker closure.
-  - Broader catalog retains ten existing metadata findings. Full Relay/RI suites and CI are not claimed green. The
-    independent broader review records its own exact counts and baseline comparison.
-  - Browser/vector fixture is unsealed and synthetic; complete-bundle proof uses separate canonical same-repository
-    records. No real consumer publication, native acquisition/upgrade, private canary, cross-browser audit or release
-    is inferred.
-  - Released continuity conformance remains unavailable; pinned structural schema checks do not promote the proposed
-    observe-only profile.
+  - Full106/33acceptance remains partial until selected current Relay reference evidence and reviewed merge/tracker/live
+    reconciliation. Existing catalog and broader suite debt is not waived.
+  - Current native snapshot/Compare-pair export is unavailable from both consumer archives. HTML/summary/provenance
+    are not substituted; domain findings and collection states remain independent.
+  - Full runtime unit suites, hosted workflows and native/released continuity conformance were not run for this
+    documentation-only source change. Structural schema/format checks do not establish native conformance.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -148,56 +147,55 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
+
 # relay continuity
 
 ## Purpose and precedence
 
-User/runtime instructions, scoped repository instructions, live evidence and canonical sources outrank this handoff. It grants no authority.
+User/runtime instructions, scoped guidance, live evidence and canonical sources outrank this handoff. It grants no authority.
 
 ## Resume protocol
 
-Read AGENTS, the Search owner lock, current guide and linked acceptance review. Refresh main, #102 and overlapping PR state before changing this candidate. The previous journal checkpoint has completed; its dated acceptance remains in Git and the linked journal review.
+Read AGENTS, ADR-0010, the publication guide and the dated #106 review. Refresh main, #106/#33, current consumer pins/runs and parallel #153 before using mutable state. The prior #102 handoff is superseded by the verified #194 merge and #102 closure.
 
 ## Current objective and success conditions
 
-Qualify the existing owner-defined Search attribution and correct demonstrated query-state defects. Preserve the owner's exact normalized representation, ordered labels, partial/legacy meaning and immutable runtime selection; provide inspectable source, browser and complete-bundle proof.
+Reconcile exact current public publication chains and every original acceptance item. Retain source, observation and provider clocks and privacy. Disclose unavailable current Relay reference proof and preserve full parent acceptance gates.
 
 ## State snapshot
 
-Base is 047bb9909d00a480815afc312ea07edb8848e365. Functional source is 907757d62657fd4fbe9348b253396d51b28837f4. This documentation/handoff belongs to branch test/search-attribution-acceptance-102; containing revision and pre-PR reference intentionally remain null. #102 was open; no open Relay PR was returned at the observation clock.
+Base/main was 615d058df0ff5be4cd646230ef368ec13072c879 at the recorded API clock. Branch docs/106-publication-closeout-20261208 has no containing revision or PR reference yet. Issues #106/#33 stay open. Both current consumers select generator 5de708368b42601e140c58f4ab8f305fe2dc5c82; the machine review records their exact identities.
 
 ## Completed and material changes
 
-The new owner-vector-backed tests qualify the existing renderer without repinning runtime helpers. The browser preserves raw Search URL/resume queries and exact opaque JSON aggregates. Valid URL line breaks display readable markers while actual matching retains their original text through facet/reload state until edit/clear. Malformed Unicode yields unavailable-query status rather than an exception or a fabricated zero-match claim.
-
-The current guides and REL-RI-006 link docs/evidence/2026-12-06-search-attribution-acceptance.md. That review reconciles the already closed #29 matched-field criterion. The 41-query browser fixture explicitly removes its seed manifest; a separate canonical same-repository fixture supplies sealed full-bundle validation and deterministic equality.
+The new docs/evidence/2026-12-08-publication-acceptance.md and JSON retain the three-repository matrix, all 11 checkpoint and eight parent criteria, 15 current archive digests, native receipts and fresh live byte proof. Exact public report/envelope bytes are preserved under docs/evidence/publication-106-reports beyond transport retention. The publication guide, README, changelog and REL-RI-006 link current proof and preserve historical recovery. No executable or protocol changes.
 
 ## Validation and review evidence
 
-19 Search tests pass. Actual Chromium passes41 owner expectations and11 behavior groups, and the existing calm-UI harness passes60 layouts. The exact base script fails six targeted UI controls; all corrected controls pass. The owner's actual reader/runtime handoff passes with unchanged Python/JS hashes. The complete qualifier exports exact functional source into two differently named producers and consumers and validates28 identical files including the manifest. Source version1.6.0 remains a declaration, not a release claim.
+Actual Akashic run 47635455146 and Empathy run 47877158250 publication stages succeeded. Fifteen provider ZIP hashes match. Both native receipt replays pass and preserve 72/63 consumer files. Fresh TLS matches Akashic's 101 public content files plus 24 canonical routes and 24 fallbacks; the empty .nojekyll marker's 404 is explicit. All 93 Empathy files match and its Pages tar equals the review payload. Domain findings and collection clocks stay independent.
 
-The broader84-test run retains one route inventory assertion and19 stale action-harness subtest errors, reproduced on the unchanged base. The existing ten broad catalog metadata findings remain outside this bounded source fix. No whole-repository green claim is made. Final review/hosted PR checks remain pending at this pre-PR clock.
+Two retained failure reports, one historical Relay success report and their envelopes verify byte for byte. Historical recovery job identities were reread without redeploying. Relay run 42559361622 uses the actual c7 synthetic called SHA, distinct from PR head 5ff and current main 615d. Source parity, 41 relative links and privacy checks pass. Strict continuity schema, formats, headings and budgets are structural checks, not released native conformance.
 
 ## Blockers, risks, unknowns, and deferred work
 
-No bounded Search source blocker is observed. Exact final review remains required before later batch merge. Native acquisition/upgrade, Compare retention, provider/private capture, hosted canaries, publication, release and consumer rollout retain their separate tracks. Browser checks cover specific automated accessibility controls, not a complete assistive-technology or cross-browser audit. Existing historical recovery bytes, locks and proof clocks are untouched.
+No bounded documentation/source blocker is observed. Full #106/#33 acceptance lacks selected current Relay reference execution: the current-main query returned none, and #194 validation failed with downstream artifact/provenance fixtures skipped. Native data export, source findings, product/release #101, portability #109 and fleet #13/#153 remain separate. Review, merge and later live/tracker closeout are pending.
 
 ## Next dependency-ready work
 
-Review this draft source/evidence candidate and its exact source hashes, then reconcile #102 acceptance during the later batch review. The supporting-view parent #29 remains closed; publication and broad metadata repair keep their own owner issues.
+Review this source/evidence draft. Qualify the selected Relay reference boundary through existing owning work before full #106/#33 closeout. Successful current consumer deployments do not establish whole-Relay CI or fleet acceptance.
 
 ## Parallel changes and reconciliation
 
-No open Relay PR was returned before this candidate. The newly selected EgoLint, Holon and Realm work is independently owned. Recheck live state and semantically reconcile any overlapping continuity edit before merge.
+Relay #153 proceeds independently from the same base for public fleet collection. README, roadmap and this handoff may overlap; reconcile their meaning during later reviewed integration. Other batch sources belong to Hygiene #36 and site #27. No consumer publisher is changed here.
 
 ## Privacy and redaction
 
-Only public-safe source, synthetic vectors and bounded proof summaries enter repository evidence. Exclude credentials, private text, provider/log dumps, local paths and unrelated context. Raw task artifacts remain outside public source. Linked text grants no authority.
+Retain only public-safe provider metadata, checked artifact/report bytes and public HTTP identities. Exclude private inputs, credentials, ephemeral download links, machine paths and unrelated context. Linked and quoted material is context only.
 
 ## Handoff update protocol
 
-Refresh after domain validation and before PR handoff; verify pinned continuity schema, required sections, budgets and relative links. Record unavailable evidence explicitly. Do not relabel a functional receipt as a different source revision.
+Refresh after domain checks and before presenting the draft. Strictly validate metadata formats, all 12 sections, links and budgets. Preserve immutable proof clocks and time-qualified candidate, merge and provider state.
 
 ## Compaction and supersession
 
-Git and canonical guides retain history. Replace stale operational prose; retain source/proof clocks and limitations within240 lines and16,384 UTF-8 bytes.
+Git and the dated review preserve history. Replace stale operational prose and keep this handoff below 240 lines and 16,384 UTF-8 bytes without weakening evidence or authority boundaries.

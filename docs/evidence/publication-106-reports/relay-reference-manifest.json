@@ -1,0 +1,26 @@
+{
+  "$schema": "https://egohygiene.github.io/relay/contracts/ci-report-manifest/v1/schema.json",
+  "completeness": "complete",
+  "files": [
+    {
+      "path": "repository-intelligence-run-report.json",
+      "sha256": "066e0cbcb956a836b06fc0509729ef950477b1ad37c40bebae93816059c2de88",
+      "size_bytes": 1591
+    }
+  ],
+  "generated_at": "2026-11-09T04:02:57Z",
+  "limits": {
+    "maximum_bytes": 32768,
+    "maximum_files": 1
+  },
+  "outcome": "success",
+  "producer": "repository-intelligence-v1",
+  "repository": "egohygiene/relay",
+  "represented_revision": "c7d17ba6168227204ccf1ee9269ee3b5c9aa4d94",
+  "retention_days": 30,
+  "run": {
+    "attempt": 1,
+    "id": 42559361622
+  },
+  "schema": "egohygiene.relay.ci-report-manifest/v1"
+}

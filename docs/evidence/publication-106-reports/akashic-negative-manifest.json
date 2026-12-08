@@ -1,0 +1,26 @@
+{
+  "$schema": "https://egohygiene.github.io/relay/contracts/ci-report-manifest/v1/schema.json",
+  "completeness": "partial",
+  "files": [
+    {
+      "path": "repository-intelligence-run-report.json",
+      "sha256": "2cc091181a44b9786e0686c6748e973a7fe01ecc7982d34af70aa8fd09b728d8",
+      "size_bytes": 1537
+    }
+  ],
+  "generated_at": "2026-12-06T09:04:49Z",
+  "limits": {
+    "maximum_bytes": 32768,
+    "maximum_files": 1
+  },
+  "outcome": "failure",
+  "producer": "repository-intelligence-v1",
+  "repository": "egohygiene/akashic",
+  "represented_revision": "4982c4bf5affdf306909285c4d680b1fcbb95e8c",
+  "retention_days": 30,
+  "run": {
+    "attempt": 1,
+    "id": 47631096721
+  },
+  "schema": "egohygiene.relay.ci-report-manifest/v1"
+}

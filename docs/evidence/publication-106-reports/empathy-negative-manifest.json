@@ -1,0 +1,26 @@
+{
+  "$schema": "https://egohygiene.github.io/relay/contracts/ci-report-manifest/v1/schema.json",
+  "completeness": "partial",
+  "files": [
+    {
+      "path": "repository-intelligence-run-report.json",
+      "sha256": "ae67fb0ba92a7621e5d3aca924899ee440067a6720b335b30f296e6598c32831",
+      "size_bytes": 1561
+    }
+  ],
+  "generated_at": "2026-11-14T04:07:31Z",
+  "limits": {
+    "maximum_bytes": 32768,
+    "maximum_files": 1
+  },
+  "outcome": "failure",
+  "producer": "repository-intelligence-v1",
+  "repository": "egohygiene/empathy",
+  "represented_revision": "498aef8e64d876118d63db81823552e205e0b0b4",
+  "retention_days": 30,
+  "run": {
+    "attempt": 1,
+    "id": 43555036637
+  },
+  "schema": "egohygiene.relay.ci-report-manifest/v1"
+}

@@ -172,6 +172,10 @@ retains a sanitized success or actionable-failure report for 30 days before
 reasserting a failure. See the complete
 [event, trust, retention, and recovery contract](docs/repository-intelligence-publication.md#reusable-workflow-trust-and-event-contract).
 
+The [current publication review](docs/evidence/2026-12-08-publication-acceptance.md)
+binds actual Akashic/Empathy artifacts, receipts and live bytes while retaining
+the separate current Relay reference-execution and final acceptance gates.
+
 Both entry points produce the same framework-free, visibility-aware subtree.
 The subtree root is the Repository Intelligence overview, `/now/` is the
 focused current-state view, and the previous analytics experience remains
