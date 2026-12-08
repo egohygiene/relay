@@ -81,6 +81,22 @@ failure-observation tests. Native existing artifact admission remains the owner
 for snapshot/fleet semantics. Actual hosted run/artifact proof is recorded only
 after it occurs; local control metadata is never provider evidence.
 
+## First actual candidate attempt
+
+Actual manual [run 47986156604/1](https://github.com/egohygiene/relay/actions/runs/47986156604)
+at source `c2647d77036c441213577a04198d9a277568bad6` passed the no-authority
+policy and source checkout, then failed the builder's existing output-path
+contract before normalization. Its configured output omitted the required
+`intelligence` subtree suffix. Compare/retention and the fleet job did not run;
+that failed attempt supplies no successful seed evidence.
+
+The corrected source selects
+`.cache/repository-intelligence-seed-site/intelligence`. A regression now calls
+the real builder path validator on the workflow's configured directories and
+proves the failed prior value is rejected. The original guard and failed
+attempt remain unchanged. A later successful run must supply its own actual
+source, clocks and ordinary artifact IDs; it cannot reuse this failure as proof.
+
 Decision impact: reference existing Relay ADR0007/0010 and the existing
 snapshot retention/Compare artifact contracts. ADR not required: this connects
 their already defined ordinary-artifact behavior to an existing read-only

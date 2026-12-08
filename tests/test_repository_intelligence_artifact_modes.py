@@ -4,6 +4,7 @@
 """Read-only artifact-mode gates and the original site workflow boundary."""
 
 import datetime
+import importlib.util
 import json
 import os
 from pathlib import Path
@@ -94,6 +95,17 @@ class ArtifactModes(unittest.TestCase):
         self.assertNotIn("upload-pages-artifact", body)
         self.assertNotIn("deploy-pages", body)
         self.assertNotIn("secrets: inherit", body)
+
+    def test_seed_layout_passes_the_actual_builder_contract(self):
+        spec = importlib.util.spec_from_file_location("seed_output_contract", ROOT / "actions/repository-intelligence/scripts/prepare_output_directory.py")
+        native = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(native)
+        inputs = next(row for row in self.workflow["jobs"]["snapshot_seed"]["steps"] if row.get("id") == "seed_collection")["with"]
+        with tempfile.TemporaryDirectory() as temporary:
+            actual = native.validate_directory_layout(Path(temporary), inputs["output-directory"], inputs["work-directory"], ".reports")
+            self.assertEqual(actual["output-directory"].name, "intelligence")
+            with self.assertRaisesRegex(ValueError, "must end with the intelligence subtree"):
+                native.validate_directory_layout(Path(temporary), ".cache/repository-intelligence-seed-site", inputs["work-directory"], ".reports")
 
     def test_fleet_carries_one_closed_request_without_consumer_checkout_or_extra_authority(self):
         fleet = self.workflow["jobs"]["fleet"]

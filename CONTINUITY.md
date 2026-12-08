@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-08T04:16:38.357119Z'
+  updated_at: '2026-12-08T04:26:54.928652Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -41,6 +41,7 @@ scope:
   - docs/repository-intelligence-compare-artifact.md
   - docs/repository-intelligence-snapshot-retention.md
   - https://github.com/egohygiene/relay/issues/152
+  - docs/evidence/snapshot-seed-first-provider-attempt-2026-12-08.json
 work:
   objective: Connect one genuine normalized public snapshot seed to the existing registered artifact-only Relay
     workflow.
@@ -71,16 +72,20 @@ state:
   candidate:
     branch: feat/152-retained-seed-20261208
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/relay#198
+      url: https://github.com/egohygiene/relay/pull/198
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-08T04:16:38.357119Z'
+    observed_at: '2026-12-08T04:26:54.928652Z'
     default_branch_revision: 5af71bda51fd5ae72996b591f7a460c966f462d2
     issue_state: open
-    pull_request_state: not-applicable
-    notes: Native provider readback confirms main5af and no PR for this candidate. Parent197 remains a separate
-      draft; actual hosted seed/fleet execution has not occurred in this checkpoint.
+    pull_request_state: draft
+    notes: Root reports PR198 open/draft atc264. Actual manual run47986156604/1 at that head passed policy/checkout
+      and failed output-path validation before normalization; zero artifacts. This local correction has not been
+      pushed or rerun.
   parallel_changes:
   - provider: github
     id: egohygiene/relay#197
@@ -93,13 +98,14 @@ state:
     url: https://github.com/egohygiene/egohygiene.io/issues/27
 review:
   status: partial
-  reviewed_at: '2026-12-08T04:16:38.357119Z'
+  reviewed_at: '2026-12-08T04:26:54.928652Z'
   reviewed_by: Codex
   evidence:
   - command: python -m unittest discover -s tests -p test_repository_intelligence_artifact_modes.py
     outcome: passed
-    observed_at: '2026-12-08T04:16:38.357119Z'
-    notes: Seven mode/trust/retention/default/upload gates; local control metadata only, not hosted evidence.
+    observed_at: '2026-12-08T04:26:54.928652Z'
+    notes: Eight local controls now include the actual native output-directory contract; the failed old path is
+      rejected and corrected workflow path accepted.
   - command: python -m unittest discover -s tests -p test_repository_intelligence_workflow.py and test_repository_intelligence_workflow_gates.py
     outcome: passed
     observed_at: '2026-12-08T04:16:38.357119Z'
@@ -108,10 +114,12 @@ review:
     outcome: failed
     observed_at: '2026-12-08T04:16:38.357119Z'
     notes: Same eight preexisting SPDX/discovery findings; no new mode permission/catalog finding.
-  - command: Actual registered workflow execution and ordinary artifact acquisition
-    outcome: not-run
-    observed_at: '2026-12-08T04:16:38.357119Z'
-    notes: Root must review/push source and dispatch; no run/artifact/provider receipt is fabricated.
+  - command: Actual registered workflow run47986156604/1 and jobs/log/artifact inspection
+    outcome: failed
+    observed_at: '2026-12-08T04:26:54.928652Z'
+    notes: Policy and checkout passed; source collection failed before normalization because output lacked the required
+      intelligence suffix. Compare/upload skipped; ordinary artifact count0. The new patch preserves the guard;
+      retry remains not-run.
   environment_limitations: *id001
 privacy:
   classification: public-repository
@@ -143,7 +151,7 @@ Connect one genuine normalized public snapshot seed to the existing registered a
 
 ## State snapshot
 
-Base db2469f is the open identity/visual parent, not current main5af71bd. This pre-PR candidate leaves its own revision/reference null. A provider run has not yet occurred.
+Base db2469f is the open identity/visual parent, not current main5af71bd. PR198 was created atc264; this correction leaves its own revision null. Actual manual run47986156604/1 failed before normalization and produced zero artifacts.
 
 ## Completed and material changes
 
@@ -151,15 +159,15 @@ The existing registered workflow adds explicit Relay-only artifact modes while i
 
 ## Validation and review evidence
 
-Seven mode controls,12 prior workflow methods and seven failure/permission methods pass. The default generate job parses equal to its parent except its mode condition. Dispatch remains within25 inputs. Catalog validation retains exactly eight existing findings. Strict continuity/schema/formats and local links are verified separately.
+Eight mode/input controls,12 prior workflow methods and seven failure/permission methods pass. The default generate job parses equal to its parent except its mode condition. Dispatch remains within25 inputs. Catalog validation retains exactly eight existing findings. Strict continuity/schema/formats and local links are verified separately.
 
 ## Blockers, risks, unknowns, and deferred work
 
-The seed and fleet runtime pins must be available and reviewed before root dispatches. Hosted run/attempt/artifact identity, actual native replay and chain proof remain pending. A candidate-branch artifact does not satisfy the website default-branch selector. No deployed UI, live Compare, recovery, release, private/multi-org, full AT or parent acceptance is claimed. Existing106/33 and older fleet/publication clocks remain separately authoritative.
+The seed and fleet runtime pins must be available and reviewed before root dispatches. The first real attempt is preserved in the provider-attempt record: policy/checkout passed, then the existing output-layout guard rejected the missing intelligence suffix before normalization. The corrected workflow path is tested through that actual guard. A successful independent retry/artifact, native replay and chain proof remain pending. A candidate-branch artifact does not satisfy the website default-branch selector. No deployed UI, live Compare, recovery, release, private/multi-org, full AT or parent acceptance is claimed. Existing106/33 and older fleet/publication clocks remain separately authoritative.
 
 ## Next dependency-ready work
 
-Root reviews and pushes this source plus the pinned fleet action, dispatches snapshot-seed on the exact candidate ref, and records the real successful attempt and downloaded three-file artifact before selecting a fleet plan.
+Root reviews and pushes this output-path correction, dispatches a new snapshot-seed attempt on the exact candidate ref, and records the real successful attempt and downloaded three-file artifact before selecting a fleet plan.
 
 ## Parallel changes and reconciliation
 

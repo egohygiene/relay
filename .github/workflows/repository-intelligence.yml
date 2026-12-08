@@ -404,7 +404,7 @@ jobs:
           source-commit: "${{ github.sha }}"
           default-branch: "${{ github.event.repository.default_branch }}"
           work-directory: .cache/repository-intelligence-seed
-          output-directory: .cache/repository-intelligence-seed-site
+          output-directory: .cache/repository-intelligence-seed-site/intelligence
           collect-journey: "true"
           journey-maximum-commits: "8"
           activity-since: 1 day ago

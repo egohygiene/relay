@@ -1,0 +1,111 @@
+{
+  "schema": "local.relay-snapshot-seed-provider-attempt/v1",
+  "observed_at_utc": "2026-12-08T04:26:17.636702+00:00",
+  "run": {
+    "id": 47986156604,
+    "url": "https://github.com/egohygiene/relay/actions/runs/47986156604",
+    "source_commit": "c2647d77036c441213577a04198d9a277568bad6",
+    "attempt": 1,
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "failure",
+    "started_at": "2026-12-08T04:23:18Z",
+    "updated_at": "2026-12-08T04:23:50Z"
+  },
+  "jobs": [
+    {
+      "id": 147207009435,
+      "name": "Validate explicit ordinary artifact mode",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate mode and public Relay carrier before checkout or source lookup",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147207011630,
+      "name": "Generate Repository Intelligence site artifact",
+      "conclusion": "skipped",
+      "steps": []
+    },
+    {
+      "id": 147207069711,
+      "name": "Retain one real normalized public snapshot seed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Pre Harden runner",
+          "conclusion": "success"
+        },
+        {
+          "name": "Harden runner",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout the actual represented public source with complete history",
+          "conclusion": "success"
+        },
+        {
+          "name": "Collect and normalize the actual bounded Git source",
+          "conclusion": "failure"
+        },
+        {
+          "name": "Retain the original normalized pair with no historical baseline",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Require the real snapshot upload and its independent receipt",
+          "conclusion": "skipped"
+        },
+        {
+          "name": "Post Checkout the actual represented public source with complete history",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Harden runner",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147207071731,
+      "name": "Retain the exact public fleet handoff",
+      "conclusion": "skipped",
+      "steps": []
+    }
+  ],
+  "failure": {
+    "stage": "builder output layout validation before native normalization",
+    "actual_error": "output-directory must end with the intelligence subtree",
+    "prior_value": ".cache/repository-intelligence-seed-site",
+    "corrected_value": ".cache/repository-intelligence-seed-site/intelligence",
+    "native_guard_unchanged": true
+  },
+  "regression": {
+    "name": "test_seed_layout_passes_the_actual_builder_contract",
+    "source": "tests/test_repository_intelligence_artifact_modes.py",
+    "outcome": "passed",
+    "control": "Failed prior path is rejected by the actual native validator; corrected workflow path is accepted."
+  },
+  "successful_seed_artifact": null,
+  "provider_log_sha256": "0a3dc150ac2184771220a6157785a29f43a307c9eea4398b1f07d2ae6075c2ef",
+  "scope": "Actual failed provider attempt preserved; corrected source requires an independent later successful attempt."
+}
