@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-08T04:59:40.836338Z'
+  updated_at: '2026-12-08T11:47:58Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -18,6 +18,8 @@ scope:
   includes:
   - Exact private plan retention with legacy file/inline/envelope compatibility, actual provider upload and exact
     native replay.
+  - Reconcile only root continuity while preserving the reviewed fleet and already merged normalized-seed source
+    bytes.
   excludes:
   - No new schema, registry, normalizer, private discovery, publisher, Pages upload or deployment.
   - Actual branch artifacts remain outside the unchanged canonical-main website selector; no live export or recovery
@@ -38,35 +40,41 @@ scope:
   - docs/public-fleet-artifact-delivery.md
   - docs/evidence/public-fleet-plan-binding-2026-12-08.json
   - docs/evidence/public-fleet-provider-2026-12-08.json
+  - SYSTEM.md
+  - .github/workflows/repository-intelligence.yml
+  - docs/repository-intelligence-snapshot-seed.md
+  - docs/evidence/snapshot-seed-provider-success-2026-12-08.json
 work:
-  objective: Qualify exact public fleet invocation and the genuine ordinary retained-seed-to-fleet artifact handoff
-    for Relay153.
+  objective: Integrate the reviewed fleet candidate with the normalized-seed workflow already on main, preserving
+    exact source and evidence boundaries.
   success_conditions:
   - Exact original plan bytes are retained before lookup; privacy/shape/path/checksum controls fail closed.
   - A genuine successful ordinary fleet upload binds the real retained seed and one explicit unavailable public
     selection.
   - Native replay reproduces hosted canonical fleet bytes while branch/main and recovery-control boundaries remain
     explicit.
+  - Every non-continuity tracked blob equals the exact union of reviewed fleet source and merged main; only this
+    handoff is reconciled.
   active_issue:
     provider: github
     id: egohygiene/relay#153
     url: https://github.com/egohygiene/relay/issues/153
   next:
     kind: action
-    id: review-ordinary-fleet-and-canonical-main-integration
-    description: Review the exact genuine branch fleet proof and integrate through the existing canonical-main
-      source boundary before retained-model publication acceptance.
+    id: complete-fleet-then-navigation-integration
+    description: Complete the reviewed PR199 merge into main, then reconcile sibling navigation PR200 before canonical-main
+      export and publication acceptance.
     readiness: ready
     references:
     - https://github.com/egohygiene/relay/pull/199
-    - https://github.com/egohygiene/relay/issues/153
+    - https://github.com/egohygiene/relay/pull/200
     - https://github.com/egohygiene/egohygiene.io/issues/27
     depends_on: []
 state:
   base:
-    revision: db2469f10fc4bf75dd7ff9dbb73467d8322a94dd
-    ref: refs/heads/feat/intelligence-branding-20261208
-    verified_at: '2026-12-08T04:15:54.162831Z'
+    revision: 1145324aa988eb59c4de9bda3c3cece1b5383285
+    ref: refs/heads/main
+    verified_at: '2026-12-08T11:47:58Z'
   candidate:
     branch: feat/153-connected-fleet-20261208
     revision: null
@@ -77,47 +85,47 @@ state:
     handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-08T04:59:40.836338Z'
-    default_branch_revision: 5af71bda51fd5ae72996b591f7a460c966f462d2
+    observed_at: '2026-12-08T11:47:58Z'
+    default_branch_revision: 1145324aa988eb59c4de9bda3c3cece1b5383285
     issue_state: open
     pull_request_state: draft
-    notes: Fresh public main5af andissue153 open readbacks; draft199 observed at9d2b187. Actual root-owned fleet47989660833/1
-      succeeded fromcarrier52767 withordinaryartifact16134774896. This later source handoff adds documentation
-      only.
+    notes: 'Readback window11:45-11:47UTC: main1145324 includes merged PR197/ece3dfed and PR198/1145324. PR199 remains
+      open/draft at a3f493c with main as target; issue153 was open. This local merge candidate has not been pushed
+      or merged on GitHub and cannot name its own eventual revision.'
   parallel_changes:
   - provider: github
     id: egohygiene/relay#197
     url: https://github.com/egohygiene/relay/pull/197
   - provider: github
-    id: egohygiene/relay#152
-    url: https://github.com/egohygiene/relay/issues/152
+    id: egohygiene/relay#198
+    url: https://github.com/egohygiene/relay/pull/198
   - provider: github
-    id: egohygiene/relay#101
-    url: https://github.com/egohygiene/relay/issues/101
+    id: egohygiene/relay#200
+    url: https://github.com/egohygiene/relay/pull/200
   - provider: github
     id: egohygiene/egohygiene.io#27
     url: https://github.com/egohygiene/egohygiene.io/issues/27
 review:
   status: partial
-  reviewed_at: '2026-12-08T04:59:40.836338Z'
+  reviewed_at: '2026-12-08T11:47:58Z'
   reviewed_by: Codex
   evidence:
   - command: python -m unittest discover -s tests -p test_public_fleet_plan_binding.py -v
     outcome: passed
-    observed_at: '2026-12-08T04:15:54.162831Z'
-    notes: 10 focused methods
+    observed_at: '2026-12-08T11:47:58Z'
+    notes: 10 focused methods; rerun on the exact merged source during continuity reconciliation
   - command: python -m unittest discover -s tests -p test_public_fleet_artifact.py -v
     outcome: passed
-    observed_at: '2026-12-08T04:15:54.162831Z'
-    notes: 3 focused methods
+    observed_at: '2026-12-08T11:47:58Z'
+    notes: 3 focused methods; rerun on the exact merged source during continuity reconciliation
   - command: python scripts/validate_actions.py
     outcome: failed
     observed_at: '2026-12-08T04:15:54.162831Z'
     notes: The same eight unrelated metadata/discovery findings remain; no new fleet action finding
   - command: git diff --check
     outcome: passed
-    observed_at: '2026-12-08T04:15:54.162831Z'
-    notes: Scoped source whitespace check
+    observed_at: '2026-12-08T11:47:58Z'
+    notes: Candidate conflict resolution whitespace check; no source edits outside continuity
   - command: Actual successful provider run/attempt/artifact metadata and raw ZIP/file hashes
     outcome: passed
     observed_at: '2026-12-08T04:59:40.836338Z'
@@ -133,10 +141,22 @@ review:
     outcome: passed
     observed_at: '2026-12-08T04:59:40.836338Z'
     notes: jsonschema[format]4.26 validates the actual manifest; native owner assembly validates the fleet.
+  - command: Exact Git tree/index comparison against reviewed fleet a3f493c and merged main1145324
+    outcome: passed
+    observed_at: '2026-12-08T11:47:58Z'
+    notes: All579 non-continuity tracked blobs retain the exact reviewed source union; the only content conflict
+      is CONTINUITY.md.
+  - command: Fresh GitHub PR197/198/199, issue153 and main-ref readback
+    outcome: passed
+    observed_at: '2026-12-08T11:47:58Z'
+    notes: 197/198 merged;199 open/draft at a3f493c targeting main1145324. Original provider and model clocks remain
+      unchanged; no issue closure or publication acceptance inferred.
   environment_limitations:
   - Genuine branch artifact and captured-input native replay do not qualify the unchanged canonical-main website
     selector, live publication, release or provider recovery.
   - Existing eight unrelated catalog findings remain; full CI/private/multi-org/AT acceptance is not claimed.
+  - This integration reconciles only continuity; new provider/publication/full-CI or ADR approval evidence is not
+    supplied.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -163,15 +183,15 @@ Read the fleet action and delivery guide, inspect exact branch/main/PR state, th
 
 ## Current objective and success conditions
 
-Retain one exact public data-only plan before acquisition and qualify the genuine ordinary artifact handoff from one real normalized seed. Keep canonical website publication separate.
+Reconcile the reviewed fleet implementation with the normalized-seed workflow already merged to main. Retain exact original plan and source bytes, genuine provider evidence and the separate canonical website publication boundary.
 
 ## State snapshot
 
-Base is draft197 db2469f10fc4bf75dd7ff9dbb73467d8322a94dd; functional helper/action source is71d3e4b2ec637751e71255618fbf9026b44e6cd8. Main5af remains separately observed. Draft199 was observed at9d2b187; this later documentation follow-up keeps its own eventual revision null.
+Main1145324aa988eb59c4de9bda3c3cece1b5383285 contains merged PR197/ece3dfed and PR198/1145324. PR199 was open/draft at a3f493ce5d5490ea3df6bb15319d325fb2399d1a and targeted main at11:47UTC. This merge candidate preserves a3f493c and main1145324 as parents; its own eventual revision is null in this file. Functional helper/action source remains71d3e4b2ec637751e71255618fbf9026b44e6cd8; no GitHub push or merge of199 is claimed.
 
 ## Completed and material changes
 
-[The action](actions/repository-intelligence-fleet-artifact/README.md) binds original UTF-8 file/inline/envelope bytes privately, with explicit UTC and checksums, outside the consumer checkout. Its stdlib helper rejects private/unknown callers before paths, conflicting inputs, duplicate JSON, unsafe/large/FIFO files and invalid clocks. Original content survives a later file change. No raw plan checksum enters public action outputs. Existing canonical membership, schemas, runtime locks and native assembly stay unchanged.
+[The action](actions/repository-intelligence-fleet-artifact/README.md) binds original UTF-8 file/inline/envelope bytes privately, with explicit UTC and checksums, outside the consumer checkout. Its stdlib helper rejects private/unknown callers before paths, conflicting inputs, duplicate JSON, unsafe/large/FIFO files and invalid clocks. Original content survives a later file change. No raw plan checksum enters public action outputs. Existing canonical membership, schemas, runtime locks and native assembly stay unchanged. The [normalized-seed workflow](.github/workflows/repository-intelligence.yml) and [seed provider proof](docs/evidence/snapshot-seed-provider-success-2026-12-08.json) arrive unchanged from merged main; only root continuity required semantic conflict resolution.
 
 ## Validation and review evidence
 
@@ -185,11 +205,11 @@ The real normalized seed47986805057/1/artifact16135970225 feeds the successful o
 
 ## Next dependency-ready work
 
-Review the ordinary fleet proof and source drafts, then integrate through the existing canonical-main path and qualify retained-model export/receipt through the unchanged organization publisher. The genuine branch pipeline supplies source evidence without granting merge or publication authority.
+Complete the reviewed199 merge into main, then reconcile sibling navigation200. Subsequent retained-model export/receipt and publication qualification use the unchanged canonical-main organization boundary. The genuine branch pipeline supplies source evidence without granting publication authority or closing the broader parents.
 
 ## Parallel changes and reconciliation
 
-Base draft197 carries shared identity/visual work; Relay152 owns normalized retention, Relay101 navigation, and website27 retained-model UI/export. Keep source slices separate and reconcile root continuity semantically on integration.
+Merged197 carries shared identity/visual work and merged198 adds normalized retention. The199 candidate adds the reviewed fleet source without changing its immutable functional pins; navigation200 remains the next sibling integration. Website27 retains UI/export ownership. Preserve the distinct source slices and their dated evidence during reconciliation.
 
 ## Privacy and redaction
 

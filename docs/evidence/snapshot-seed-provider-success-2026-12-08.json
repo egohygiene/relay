@@ -1,0 +1,426 @@
+{
+  "schema": "local.relay-snapshot-seed-provider-proof/v1",
+  "observed_at_utc": "2026-12-08T04:36:25.681193+00:00",
+  "run": {
+    "id": 47986805057,
+    "html_url": "https://github.com/egohygiene/relay/actions/runs/47986805057",
+    "head_sha": "ed18ef48da6a943c50ff4797a2b41da9d1755d99",
+    "head_branch": "feat/152-retained-seed-20261208",
+    "event": "workflow_dispatch",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "run_started_at": "2026-12-08T04:28:19Z",
+    "updated_at": "2026-12-08T04:30:04Z"
+  },
+  "repository": {
+    "id": 1321918958,
+    "full_name": "egohygiene/relay",
+    "public": true
+  },
+  "jobs": [
+    {
+      "id": 147209137453,
+      "name": "Validate explicit ordinary artifact mode",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate mode and public Relay carrier before checkout or source lookup",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147209139729,
+      "name": "Generate Repository Intelligence site artifact",
+      "conclusion": "skipped",
+      "steps": []
+    },
+    {
+      "id": 147209190477,
+      "name": "Retain one real normalized public snapshot seed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Pre Harden runner",
+          "conclusion": "success"
+        },
+        {
+          "name": "Harden runner",
+          "conclusion": "success"
+        },
+        {
+          "name": "Checkout the actual represented public source with complete history",
+          "conclusion": "success"
+        },
+        {
+          "name": "Collect and normalize the actual bounded Git source",
+          "conclusion": "success"
+        },
+        {
+          "name": "Retain the original normalized pair with no historical baseline",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require the real snapshot upload and its independent receipt",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Checkout the actual represented public source with complete history",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Harden runner",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147209192448,
+      "name": "Retain the exact public fleet handoff",
+      "conclusion": "skipped",
+      "steps": []
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16135970225,
+      "name": "repository-intelligence-snapshot-v1-1321918958-ed18ef48da6a943c50ff4797a2b41da9d1755d99-47986805057-1",
+      "digest": "sha256:3e1e2ab36fa5afd8cdf7980992585f43a8591b8102e40aa954f644298583b15c",
+      "size_in_bytes": 5816,
+      "expired": false,
+      "created_at": "2026-12-08T04:29:58Z",
+      "expires_at": "2027-01-07T04:29:56Z",
+      "workflow_run": {
+        "id": 47986805057,
+        "repository_id": 1321918958,
+        "head_repository_id": 1321918958,
+        "head_branch": "feat/152-retained-seed-20261208",
+        "head_sha": "ed18ef48da6a943c50ff4797a2b41da9d1755d99"
+      }
+    },
+    {
+      "id": 16135561811,
+      "name": "repository-intelligence-compare-receipt-v1-1321918958-47986805057-1",
+      "digest": "sha256:0e65cb449321e92c8078196548b02b77fd4359f0338267e493296701a6c9e19e",
+      "size_in_bytes": 881,
+      "expired": false,
+      "created_at": "2026-12-08T04:29:59Z",
+      "expires_at": "2027-01-07T04:29:58Z",
+      "workflow_run": {
+        "id": 47986805057,
+        "repository_id": 1321918958,
+        "head_repository_id": 1321918958,
+        "head_branch": "feat/152-retained-seed-20261208",
+        "head_sha": "ed18ef48da6a943c50ff4797a2b41da9d1755d99"
+      }
+    }
+  ],
+  "archive_members": [
+    "projection.json",
+    "snapshot.json",
+    "snapshot-bundle.json"
+  ],
+  "manifest_sha256": "05e70023633213919f9d530c6bd73858aa0cd5f173d03d5956728386f38c15c7",
+  "manifest": {
+    "boundary": {
+      "collection_coverage": {
+        "checks": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "decisions": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "deployments": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "git": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-08T04:28:27Z",
+          "reason": "truncated"
+        },
+        "history": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-08T04:28:27Z",
+          "reason": "incomplete"
+        },
+        "issues": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "pull_requests": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "releases": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "roadmap": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        }
+      },
+      "contract_version": "1.0.0-alpha.2",
+      "input_sha256": "fc632b367c281f5d4c5de766063800307569cc3438ba6eb0b5ed8d022d722b06",
+      "observed_at": "2026-12-08T04:28:27Z",
+      "projection_input_sha256": "8cac7a302d1ce2f7772e75009677c0078dfdd947fef63b65d4e89f7a6a50521e",
+      "projection_sha256": "8cac7a302d1ce2f7772e75009677c0078dfdd947fef63b65d4e89f7a6a50521e",
+      "repository": "egohygiene/relay",
+      "represented_commit": "ed18ef48da6a943c50ff4797a2b41da9d1755d99",
+      "snapshot_id": "egohygiene/relay@ed18ef48da6a943c50ff4797a2b41da9d1755d99",
+      "snapshot_sha256": "fc632b367c281f5d4c5de766063800307569cc3438ba6eb0b5ed8d022d722b06",
+      "upstream_digest": "sha256:14a07bbb40ba5b36600c1ec90af8274ad87cf2ef7db101668f708eed97208576"
+    },
+    "event_name": "workflow_dispatch",
+    "files": [
+      {
+        "path": "projection.json",
+        "sha256": "8cac7a302d1ce2f7772e75009677c0078dfdd947fef63b65d4e89f7a6a50521e",
+        "size_bytes": 16873
+      },
+      {
+        "path": "snapshot.json",
+        "sha256": "fc632b367c281f5d4c5de766063800307569cc3438ba6eb0b5ed8d022d722b06",
+        "size_bytes": 49995
+      }
+    ],
+    "normalization_profile": "legacy-adr",
+    "repository": "egohygiene/relay",
+    "repository_id": 1321918958,
+    "retained_at": "2026-12-08T04:28:27Z",
+    "run_attempt": 1,
+    "run_id": 47986805057,
+    "runtime_lock_sha256": "44e9b34d5c2531c5c8c4cae83111146f4e812a0188bb665288e69af4bfdfdb6c",
+    "schema": "egohygiene.relay.snapshot-artifact-bundle/v1",
+    "source_commit": "ed18ef48da6a943c50ff4797a2b41da9d1755d99",
+    "visibility": "public"
+  },
+  "upload_receipt": {
+    "artifact": {
+      "id": 16135970225,
+      "sha256": "3e1e2ab36fa5afd8cdf7980992585f43a8591b8102e40aa954f644298583b15c"
+    },
+    "baseline_artifact": null,
+    "baseline_state": "missing",
+    "current": {
+      "collection_coverage": {
+        "checks": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "decisions": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "deployments": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "git": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-08T04:28:27Z",
+          "reason": "truncated"
+        },
+        "history": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-08T04:28:27Z",
+          "reason": "incomplete"
+        },
+        "issues": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "pull_requests": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "releases": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "roadmap": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        }
+      },
+      "contract_version": "1.0.0-alpha.2",
+      "input_sha256": "fc632b367c281f5d4c5de766063800307569cc3438ba6eb0b5ed8d022d722b06",
+      "observed_at": "2026-12-08T04:28:27Z",
+      "projection_input_sha256": "8cac7a302d1ce2f7772e75009677c0078dfdd947fef63b65d4e89f7a6a50521e",
+      "projection_sha256": "8cac7a302d1ce2f7772e75009677c0078dfdd947fef63b65d4e89f7a6a50521e",
+      "repository": "egohygiene/relay",
+      "represented_commit": "ed18ef48da6a943c50ff4797a2b41da9d1755d99",
+      "snapshot_id": "egohygiene/relay@ed18ef48da6a943c50ff4797a2b41da9d1755d99",
+      "snapshot_sha256": "fc632b367c281f5d4c5de766063800307569cc3438ba6eb0b5ed8d022d722b06",
+      "upstream_digest": "sha256:14a07bbb40ba5b36600c1ec90af8274ad87cf2ef7db101668f708eed97208576"
+    },
+    "normalization_profile": "legacy-adr",
+    "observed_at": "2026-12-08T04:28:27Z",
+    "repository": "egohygiene/relay",
+    "retention": "uploaded",
+    "retention_days": 30,
+    "schema": "egohygiene.relay.snapshot-artifact-intake/v1",
+    "source_commit": "ed18ef48da6a943c50ff4797a2b41da9d1755d99",
+    "status": "unavailable",
+    "upload_outcome": "success"
+  },
+  "native_owner_replay": {
+    "native_owner_replay": "passed",
+    "native_owner_source": "db2469f10fc4bf75dd7ff9dbb73467d8322a94dd",
+    "profile": "legacy-adr",
+    "runtime_identity": {
+      "egolint_sha256": "0a5a6ddc760f7f7a741a2f3d2087d1d6c245b38bebabd578ac029ca8f2f372e3",
+      "lock_sha256": "44e9b34d5c2531c5c8c4cae83111146f4e812a0188bb665288e69af4bfdfdb6c"
+    },
+    "original_projection_normalizes_equal_to_snapshot": true,
+    "boundary_equal_to_actual_manifest_and_receipt": true,
+    "public_catalog_admission": {
+      "schema": "egohygiene.relay.public-catalog-admission/v1",
+      "owner": "egohygiene/hygiene",
+      "revision": "627b448f655afb2f4366654ba3ca3050389e464a",
+      "artifact_path": "catalog/public-repositories.json",
+      "artifact_sha256": "f398684be3786b580d36aa3b93bbada70b98f08bd06c7d0f3e3e5efa8d3844c1",
+      "schema_sha256": "eeb88b6a99de987500b946bd71c987e1fb7d0bd7350f466885c11ac7603c96d8",
+      "helper_sha256": "fd3bb2099f2b9040502f19a8e582e4c4100653bd6cf2ea640cc36338dcfc4273",
+      "observed_at": "2026-11-09T14:06:57Z",
+      "selected_sha256": "b5d15b78054ee35450a51427dd93c68b247f8848c06072158aa750ced1a87525"
+    },
+    "public_selected_repositories": [
+      "egohygiene/relay"
+    ],
+    "snapshot_sha256": "fc632b367c281f5d4c5de766063800307569cc3438ba6eb0b5ed8d022d722b06",
+    "projection_sha256": "8cac7a302d1ce2f7772e75009677c0078dfdd947fef63b65d4e89f7a6a50521e",
+    "manifest_sha256": "05e70023633213919f9d530c6bd73858aa0cd5f173d03d5956728386f38c15c7",
+    "source_commit": "ed18ef48da6a943c50ff4797a2b41da9d1755d99",
+    "observed_at": "2026-12-08T04:28:27Z",
+    "record_status": "unknown",
+    "entity_count": 9,
+    "event_count": 8,
+    "collection_coverage": {
+      "checks": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "decisions": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "deployments": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "git": {
+        "collection": "partial",
+        "freshness": "current",
+        "observed_at": "2026-12-08T04:28:27Z",
+        "reason": "truncated"
+      },
+      "history": {
+        "collection": "partial",
+        "freshness": "current",
+        "observed_at": "2026-12-08T04:28:27Z",
+        "reason": "incomplete"
+      },
+      "issues": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "pull_requests": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "releases": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "roadmap": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      }
+    },
+    "retention_eligible": true,
+    "comparison": "unavailable because no baseline selected",
+    "provider_upload_verified_separately": true,
+    "checked_at_utc": "2026-12-08T04:34:53.754847+00:00"
+  },
+  "actual_clocks_and_provider_intervals_verified": true,
+  "prior_failed_attempt": {
+    "run_id": 47986156604,
+    "source_commit": "c2647d77036c441213577a04198d9a277568bad6",
+    "conclusion": "failure",
+    "artifact_count": 0,
+    "remediation": "Correct required output subtree suffix; real validator regression preserves original failure."
+  },
+  "limits": [
+    "One seed only; no prior comparison, live publication, stable release or recovery claim.",
+    "Candidate-branch artifacts are genuine provider output but do not meet website canonical-main producer selection.",
+    "Native record_status remains unknown; two collection domains are fresh partial, seven remain uncollected.",
+    "No signed URLs, credentials or local machine paths are retained in this public evidence."
+  ]
+}
