@@ -116,7 +116,8 @@ def browser_check(output: Path):
                     assert dimensions["document"] <= dimensions["viewport"] + 1, result["layouts"][-1]
                     optional_graph = page.locator('[data-ri-graph-disclosure]')
                     if optional_graph.count():
-                        optional_graph.locator(':scope > summary').click()
+                        if not optional_graph.evaluate('element => element.open'):
+                            optional_graph.locator(':scope > summary').click()
                         expanded = page.evaluate("({viewport:innerWidth,document:document.documentElement.scrollWidth})")
                         result["layouts"].append({"route": path or "overview", "width": width,
                                                   "state": "optional graph expanded", **expanded})
@@ -127,11 +128,15 @@ def browser_check(output: Path):
             page.goto(origin + "/intelligence/?q=repository&entity=fixture-context", wait_until="networkidle")
             assert page.locator('.ri-overview-grid > article').count() == 3
             disclosure = page.locator('[data-ri-graph-disclosure]')
-            assert not disclosure.evaluate("element => element.open")
+            assert disclosure.evaluate("element => element.open")
+            assert page.locator('[aria-label="Repository evidence at a glance"]').is_visible()
+            assert page.locator('[data-ri-graph-svg]').is_visible()
             assert page.locator('#intelligence-heading').evaluate(
-                "element => element.compareDocumentPosition(document.querySelector('[data-ri-graph-disclosure]')) & Node.DOCUMENT_POSITION_FOLLOWING")
+                "element => element.compareDocumentPosition(document.querySelector('[data-ri-graph-disclosure]')) & Node.DOCUMENT_POSITION_PRECEDING")
             summary = disclosure.locator(":scope > summary")
             summary.focus()
+            page.keyboard.press("Enter")
+            assert not disclosure.evaluate("element => element.open")
             page.keyboard.press("Enter")
             assert disclosure.evaluate("element => element.open")
             svg_link = page.locator('[data-ri-graph-node="navigation:dependencies"] a')
@@ -140,7 +145,7 @@ def browser_check(output: Path):
             page.wait_for_url("**/intelligence/dependencies/**")
             assert page.evaluate("new URL(location.href).searchParams.get('q')") == "repository"
             assert page.evaluate("new URL(location.href).searchParams.get('entity')") == "fixture-context"
-            result["checks"].append("optional graph follows home content and keyboard disclosure/SVG Enter preserve context")
+            result["checks"].append("overview charts and map are initially visible; keyboard disclosure and SVG Enter preserve context")
             page.goto(origin + "/intelligence/?graph=navigation:dependencies", wait_until="networkidle")
             assert page.locator('[data-ri-graph-disclosure]').evaluate("element => element.open")
             result["checks"].append("explicit graph selection opens its native disclosure")
@@ -165,7 +170,10 @@ def browser_check(output: Path):
                         item.locator(":scope > summary").click()
                 assert static.locator('nav[data-preserve-context-links] a').count() == len(routes)
                 if not route:
-                    static.locator('[data-ri-graph-disclosure] > summary').click()
+                    disclosure = static.locator('[data-ri-graph-disclosure]')
+                    if disclosure.get_attribute('open') is None:
+                        disclosure.locator(':scope > summary').click()
+                    static.locator('.ri-graph-directories > details').first.locator(':scope > summary').click()
                     assert static.locator('[data-ri-graph-directory-node="navigation:dependencies"] strong a').is_visible()
                     static.locator('[data-ri-graph-directory-node="navigation:dependencies"] strong a').click()
                     static.wait_for_url("**/intelligence/dependencies/")

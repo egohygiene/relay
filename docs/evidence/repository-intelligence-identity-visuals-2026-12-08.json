@@ -1,0 +1,157 @@
+{
+  "kind": "bounded-source-verification",
+  "observed_at_utc": "2026-12-08T03:00:43.607568Z",
+  "repository": "egohygiene/relay",
+  "functional_revision": "ae37eb55d30e26a6df590efc39a8edcfe579825a",
+  "scope": "Existing Identity public selection transport, immediate repository overview and narrow organization browser-resource intake",
+  "source_sha256": {
+    "actions/repository-intelligence/scripts/apply_repository_identity.py": "8740e555df8bd05dcd7307ac988f7d818dce10972c0d08e5a8fef2b86bccbe76",
+    "actions/repository-intelligence/scripts/validate_repository_intelligence_bundle.py": "ca2b57ab8d98831043c33f0a06dee3ba7cc247696bfaf33f4691dc21ee99446a",
+    "actions/repository-intelligence/action.yml": "498829426480af62bb295ded70cb6af8cef6108fdb9fd483cf7d074a3f6287d1",
+    "actions/repository-intelligence/README.md": "2375308e6467f9470bcd213f276cdc97951e67a0d0e9dd51e4115dbde75ac9bf",
+    "tests/test_repository_intelligence_identity.py": "650f140eee7bf57c8ef677f53ea03e2c818f2259f4166d6bbb64540c0257cc24",
+    "actions/repository-intelligence/scripts/generate_repository_intelligence_site.py": "e744835c15b1260c5ac61ff64238b444e744a8609159ed140200be46fd77b233",
+    "actions/repository-intelligence/scripts/render_repository_intelligence_graph.py": "aeff33fdbb05758ea20bd62113be35f2cc8fe82247429fe6e5f10421df7d6bc0",
+    "actions/repository-intelligence/assets/site.css": "40d229586fab31109ba2aee8b4b18f182bc7337fc73fcc3e048612a8a532895c",
+    "actions/repository-intelligence/assets/graph.css": "c2f6c3058416596be8f16d9bdd0c85ecb8367ae1ffa3df3032e593db8b36529e",
+    "actions/repository-intelligence/assets/graph.js": "c7d6a3c6393faaf0b284e23fe49f5f64b10b649fb60b9caa161b87bcb7dc21d6",
+    "tests/test_repository_intelligence_overview.py": "5e2b6b27b7cf58259a7bf7cf66dbf9db526cd0ca23ac497b481b3892c1bcb9de",
+    "tests/browser/calm_ui_regression.py": "31cfb76b8f831805fadfcf93b03daf9e63a21ce3c3aa06388fd4e60c0b2d5ed1",
+    "actions/repository-intelligence-static-intake/scripts/static_intake.py": "d9f642a8b2509425918931f45b8028adb314418de2e8bad85173938421f59ccf",
+    "actions/repository-intelligence-static-intake/contracts/public-catalog-admission.hygiene-49639c1.v1.lock.json": "c7ed36734d8474bb11e866286e159c5af13fae0d69d64884db9d9973f786fe32",
+    "tests/test_static_intake_identity.py": "745c6ece2994809c1597202dffd422581e1f51899d6caf2a33b271c89ae483ff"
+  },
+  "checks": {
+    "identity_methods": 7,
+    "overview_methods": 7,
+    "existing_bundle_methods": 10,
+    "static_intake_methods": 9,
+    "native_public_packs": 5,
+    "native_outputs_rehashed": 122,
+    "native_local_bundle_canaries": 5,
+    "browser_route_heads": 90,
+    "browser_gallery_groups": 5,
+    "browser_layouts": 15,
+    "no_javascript": "passed",
+    "browser_errors": [],
+    "independent_native_owner_verify_exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "native_identity_owner": {
+    "binary_sha256": "c543e292cdf00bc543730f40ac92401d67529241176798da2df0b7b8269d3758",
+    "source_commit": "2501d5fc25d5216519be0dfdf211f1736c032b53",
+    "repositories": 5,
+    "source_repair_review": "Onlythreearchive token-renderingcalls nowpropagate existing Result errors with ?; no ownership or approval change"
+  },
+  "actual_packs": [
+    {
+      "repository": "egohygiene/identity",
+      "compiler_manifest_sha256": "9134ecefe53ff0d7374278a0cb9eb563fac5cc2182e3af6f689cf44157d62040",
+      "public_model_sha256": "e94b3f9c469bc690d15f81bedad0a85a4ebc3d413b65c5afa8cb941aba5d226e",
+      "source_digest": "368d3afef20b1a87e81decc67c28f56a420c630f8fa35bd1d1e9bf03460542dc",
+      "native_outputs_rehashed": 21,
+      "selected_public_images": 8,
+      "canonical_source_delta": [
+        ".identity/targets/profiles.json"
+      ],
+      "native_bundle_validation": "passed",
+      "represented_consumer_revision": "2501d5fc25d5216519be0dfdf211f1736c032b53",
+      "generator_revision": "ae37eb55d30e26a6df590efc39a8edcfe579825a",
+      "build_manifest_sha256": "f22277e49c8140919e2f26986f0aa73f947b4a21735716fbd78fce3e52c2ddd8"
+    },
+    {
+      "repository": "egohygiene/mantle",
+      "compiler_manifest_sha256": "1a15a9a1b0f82f4fdccf18f87c002f9debb9bce831eb9542dbfb34b936bafdd1",
+      "public_model_sha256": "60bf6f2977f667694a7ee0e2fef6da130a8c951ec3269b4616a6166e8f77e58e",
+      "source_digest": "1c66805c5d7c9106e4f34c341ef50a82e448c3a5d3fb2427088a527b3fd73936",
+      "native_outputs_rehashed": 25,
+      "selected_public_images": 8,
+      "canonical_source_delta": [
+        ".identity/targets/profiles.json"
+      ],
+      "native_bundle_validation": "passed",
+      "represented_consumer_revision": "dc6a6985e0da23cd026fb0b651372fe0e5116dd5",
+      "generator_revision": "ae37eb55d30e26a6df590efc39a8edcfe579825a",
+      "build_manifest_sha256": "2592f236cad3766f1cbb5ab377fe5e4374973fe8de3f6610ac82a91ac59ccf58"
+    },
+    {
+      "repository": "egohygiene/egolint",
+      "compiler_manifest_sha256": "08bb95119a14442eba66c4ba483f8a5fd1b3d94528fb72f7fba3e85672434761",
+      "public_model_sha256": "0f0c19f29c0f98a867ad21247dcc49b3c4bf5d30733130e80c629fd108834e67",
+      "source_digest": "dfc4abfed4c0db7604c3db2b3f15f2e281dac472501d38c2dce1996bd166f87f",
+      "native_outputs_rehashed": 25,
+      "selected_public_images": 8,
+      "canonical_source_delta": [
+        ".identity/targets/profiles.json"
+      ],
+      "native_bundle_validation": "passed",
+      "represented_consumer_revision": "89b5e586d02a522289144a3f02fbf0841314541c",
+      "generator_revision": "ae37eb55d30e26a6df590efc39a8edcfe579825a",
+      "build_manifest_sha256": "7873df7df45b5e8856293524b4316968f4050675b80f4dbe36eb0fe21e266157"
+    },
+    {
+      "repository": "egohygiene/empathy",
+      "compiler_manifest_sha256": "96f5fc5852b2393a86fa1c22de07cbd2db4b0f13da9eaa85b9b8b7777e6fc92b",
+      "public_model_sha256": "39feed16f4a406478da3ba6ca7725d760ee789c3e6b837b4ecc06021e3d3d30c",
+      "source_digest": "296d915aa8b54b5e600089393205490bff0a0b343bbeaa252f774738a78c4fde",
+      "native_outputs_rehashed": 26,
+      "selected_public_images": 9,
+      "canonical_source_delta": [],
+      "native_bundle_validation": "passed",
+      "represented_consumer_revision": "8d9857218236d6bb7065b8663aa5abe7abb8e63f",
+      "generator_revision": "ae37eb55d30e26a6df590efc39a8edcfe579825a",
+      "build_manifest_sha256": "6a0b18cbbcc160ace9589205f6af817a3bf9e415db785e8dc3ca487fe7df7d48"
+    },
+    {
+      "repository": "egohygiene/optiflow",
+      "compiler_manifest_sha256": "435444780996ddcf7a4e94b247107e027d79d954bdbb14b1d829a103eecb42cf",
+      "public_model_sha256": "ec095bd97659b74b5fd97a36cdad1661eda0cb22e101cfd2a8f4c6ffb217e616",
+      "source_digest": "89d917314881964947b616bdd10bf822051341e9e36271c10392fc04c27e5781",
+      "native_outputs_rehashed": 25,
+      "selected_public_images": 8,
+      "canonical_source_delta": [
+        ".identity/targets/profiles.json"
+      ],
+      "native_bundle_validation": "passed",
+      "represented_consumer_revision": "23f0c16936890f0b8a26c61dae7180040a59570c",
+      "generator_revision": "ae37eb55d30e26a6df590efc39a8edcfe579825a",
+      "build_manifest_sha256": "561664293f3d73b43c493bdaa772749ff3ab35791887aab36803d410efae4ca0"
+    }
+  ],
+  "static_intake": {
+    "source_sha256": "d9f642a8b2509425918931f45b8028adb314418de2e8bad85173938421f59ccf",
+    "actual_organization_export_sha256": "3e48f0fb709f96701f5f120d993826aa7e7a2535742e8ed6a0ea5e90de0713cd",
+    "site_files": 53,
+    "routes": 39,
+    "native_cli": "passed",
+    "deployment_authorized": false,
+    "compatibility_lock_sha256": "c7ed36734d8474bb11e866286e159c5af13fae0d69d64884db9d9973f786fe32",
+    "public_scope": "Existing producer-declared496/af9 contract; shared627 default unchanged"
+  },
+  "known_findings": [
+    {
+      "check": "existing site suite",
+      "passed": 33,
+      "failed": 1,
+      "finding": "test_hygiene_registry_lock_matches_repository_route_layout",
+      "classification": "Unchanged baseline reproduced in prior reviewed source; no route-lock gate change"
+    },
+    {
+      "check": "action catalog",
+      "findings": 8,
+      "classification": "Existing unrelated metadata findings retained"
+    }
+  ],
+  "limits": [
+    "Actual local Git histories and native candidate packs are not hosted publication or consumer adoption proof",
+    "Existing106/33 current Relay reference-workflow gate and153 hosted fleet acquisition/publication gate remain open",
+    "Default fallback does not establish project-brand adoption; undeclared or unapproved variants stay absent",
+    "No full CI, AT/device/performance, private/multi-org or stable-release claim; publishers and recovery pins unchanged"
+  ],
+  "decision_impact": "Reference existing RelayADR0007/0010 and websiteADR0017; bounded existing Identity contracts and static resources add no approval/model/registry/publisher authority; no duplicate ADR required"
+}

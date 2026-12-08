@@ -8,6 +8,13 @@ All notable changes to Relay are documented in this file. The format follows
 
 ### Added
 
+- Explicit public native Identity compiler/model consumption with selected logo
+  variants, all-route project browser icons and a keyboard-accessible asset gallery.
+- Immediate source-derived repository coverage/activity charts and a fitted,
+  initially open bounded relationship map, with static text alternatives.
+- Narrow organization browser identity resource admission: exact scoped manifest,
+  local dimension-checked icons, bounded notice and the existing restrictive CSP
+  plus only same-origin manifest loading. Publisher authority is unchanged.
 - A dated three-repository Intelligence publication acceptance review with
   verified current Akashic/Empathy artifacts, receipts and live bytes; retained
   failure/recovery proof and the current Relay reference-execution gap remain
@@ -69,6 +76,9 @@ All notable changes to Relay are documented in this file. The format follows
 
 ### Fixed
 
+- Organization static intake explicitly retains its producer-declared historical
+  public admission lock instead of inheriting an unrelated newer shared default;
+  original scope/privacy checks and the shared collector default remain unchanged.
 - Public fleet execution now retains verified owner modules, schemas and the
   native executable before use, preventing caller bytecode and post-check
   replacement. A fleet-only public catalog pin consumes the refreshed Hygiene

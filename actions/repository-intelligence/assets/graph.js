@@ -28,6 +28,7 @@
             const base = new URL(root.dataset.riGraphRoot || "./", location.href);
             if (base.origin !== location.origin || !base.pathname.endsWith("/")) continue;
             const maximumY = Math.max(height, Math.min(50000, Number(root.dataset.riGraphHeight) || height));
+            const nodePadding = root.dataset.riGraphLayout === "compact" ? 110 : 190;
             const directory = new Map([...root.querySelectorAll("[data-ri-graph-directory-node]")].map((node) => [node.dataset.riGraphDirectoryNode, node]));
             const nodes = new Map();
             for (const element of [...root.querySelectorAll("[data-ri-graph-node]")].slice(0, 112)) {
@@ -136,8 +137,8 @@
             const fit = () => {
                 const entries = visible();
                 if (!entries.length) return;
-                const minimumX = Math.min(...entries.map((node) => node.x)) - 190;
-                const maximumX = Math.max(...entries.map((node) => node.x)) + 190;
+                const minimumX = Math.min(...entries.map((node) => node.x)) - nodePadding;
+                const maximumX = Math.max(...entries.map((node) => node.x)) + nodePadding;
                 const minimumY = Math.min(...entries.map((node) => node.y)) - 80;
                 const maximum = Math.max(...entries.map((node) => node.y)) + 80;
                 camera = { x: (minimumX + maximumX) / 2, y: (minimumY + maximum) / 2,
@@ -206,7 +207,9 @@
             addEventListener("popstate", () => inspect(new URL(location.href).searchParams.get("graph") || "", false));
             root.classList.add("ri-graph--enhanced");
             controls.hidden = false;
-            inspect(new URL(location.href).searchParams.get("graph") || "", false);
+            const initialNode = new URL(location.href).searchParams.get("graph") || "";
+            if (root.dataset.riGraphInitial === "fit" && !initialNode) fit();
+            inspect(initialNode, false);
         } catch {
             // Static graph links and directories remain available after enhancement failure.
             const controls = root.querySelector("[data-ri-graph-controls]");

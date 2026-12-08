@@ -54,8 +54,9 @@ a publication host.
 ### Navigation branding
 
 The shared shell packages the organization mark and GitHub icon locally, with
-named, keyboard-focusable navigation links. Every routed page and the standalone
-dashboard uses the same organization favicon with a relative bundle path.
+named, keyboard-focusable navigation links. Without an explicit public Identity
+selection, every routed page and the standalone dashboard use the same
+organization favicon with a relative bundle path.
 Consumers receive these assets by selecting the reviewed immutable Relay
 revision and rebuilding; existing host branding outside the subtree is unchanged.
 
@@ -71,6 +72,55 @@ revision and rebuilding; existing host branding outside the subtree is unchanged
   Its source repository's [MIT notice](https://github.com/egohygiene/egohygiene/blob/5eaa26a1c82fbbc7a351b4cc774758161441f56f/LICENSE)
   is Copyright (c) 2026 Ego Hygiene; GitHub retains its trademark rights.
   CSS presents the unchanged dark mark in white against the shared dark header.
+
+### Consumer Identity packs
+
+The composite builder accepts the existing Identity compiler/public-model pair:
+
+```yaml
+with:
+  identity-manifest: assets/identity/.identity-manifest.json
+  identity-model: assets/identity/packages/renderer/brand-kit.view-model.json
+```
+
+Generate and validate both files with the consumer's reviewed immutable Identity
+compiler first. Their contracts are `identity.compiler-manifest/v1` and
+`identity.brand-kit-view-model/v1`; the adapter does not read `.identity/`,
+approve artwork, select a public master, or infer variants from filenames.
+The implemented public-download boundary is reviewed against Identity
+[`3f77b1b`](https://github.com/egohygiene/identity/tree/3f77b1b045b05e702686ba3375024d6f0f76d375),
+including its [compiler manifest](https://github.com/egohygiene/identity/blob/3f77b1b045b05e702686ba3375024d6f0f76d375/contracts/v1/compiler-manifest.schema.json),
+[public model](https://github.com/egohygiene/identity/blob/3f77b1b045b05e702686ba3375024d6f0f76d375/contracts/v1/brand-kit-view-model.schema.json),
+and [public selection semantics](https://github.com/egohygiene/identity/blob/3f77b1b045b05e702686ba3375024d6f0f76d375/docs/contracts/BRAND_KIT_RENDERER_V1.md#public-source-assets-and-selected-downloads).
+These are opt-in composite inputs; callers of a reusable workflow must explicitly
+forward any new input before they can select it.
+
+Both files must share the project/source digest, and the public model must name
+the exact consumer repository URL. Only its selected SVG/PNG downloads whose
+source master and native generated output both match are copied. Source/master
+hashes and derived image hashes remain distinct. A compiler manifest alone is
+insufficient: local generation can contain outputs that were never selected for
+public display. Unselected outputs never enter the generated payload.
+
+The native `web-favicon-svg`, `web-favicon-32` and `web-favicon-64` targets provide
+tab icons; at least one is required for this opt-in path. Selected PWA192/512 and
+maskable512 targets supply a scoped manifest, with `display: browser`, and the
+192 icon also supplies a touch icon. No new ICO or higher-resolution master is
+invented. All selected public image variants remain available in the linked
+`brand/identity-pack.html` gallery under their owner-supplied labels. No light,
+dark, lockup or usage role is inferred. The selected core mark, or a supplied web
+favicon, replaces the generic repository-shell monogram; the organization
+navigation mark retains its separate meaning.
+
+Every generated HTML head, including the compatibility dashboard, receives
+bundle-relative icon URLs. `brand/selection.json` records only public selected
+image bytes and source/model digests. It is transport evidence, not a new Identity
+registry or approval. The ordinary build manifest covers the entire derived set;
+the native bundle validator independently checks the closed selection, image
+bytes and derived gallery/manifest. The adapter supports portable ASCII asset
+paths, bounded PNGs and passive SVG; unsafe references, script, CSS, symlinks,
+wrong dimensions, missing public masters and hash mismatches refuse the opt-in
+build. Nothing is fetched or executed from the pack.
 
 ## Consumer contract
 
@@ -293,6 +343,8 @@ See [production Journey/Releases composition](../../docs/repository-journey-rele
 | `adr-known-external-decisions` | `[]` | JSON array of declared external ADR keys for native lineage checks; nonempty requires `collect-adrs`; no target acquisition |
 | `adr-runtime` | empty | Composite-only trusted prepared runtime outside the consumer; otherwise acquire pinned dependencies |
 | `observatory-snapshot`      | empty                            | Optional commit-matched public-safe Repository Intelligence read model    |
+| `identity-manifest` | empty | Optional existing Identity compiler manifest; requires matching `identity-model` outside output |
+| `identity-model` | empty | Optional public Identity Brand Kit model for this repository; selected web favicon required |
 | `observatory-hygiene` | empty | Optional exact owner conformance model; requires explicit `as-of` |
 | `observatory-audits` | empty | Optional exact owner audit model for `/audits/`; requires explicit `as-of` |
 | `observatory-sanity` | empty | Optional exact owner architecture review model for `/sanity/`; requires explicit `as-of` |

@@ -116,6 +116,19 @@ inputs:
       repository truth.
     required: false
     default: ""
+  identity-manifest:
+    description: >-
+      Optional repository-relative Identity compiler-manifest/v1 file. Requires
+      identity-model from the same generated source. Only matching public-selected
+      image outputs are admitted; omitted inputs preserve organization branding.
+    required: false
+    default: ""
+  identity-model:
+    description: >-
+      Optional repository-relative public Identity brand-kit-view-model/v1 file
+      for this repository; requires identity-manifest and a selected web favicon.
+    required: false
+    default: ""
   observatory-comparison:
     description: >-
       Optional repository-relative path to a public-safe Observatory Repository
@@ -338,6 +351,8 @@ runs:
         INPUT_OUTPUT_DIRECTORY: "${{ inputs.output-directory }}"
         INPUT_OBSERVATORY_COMPARISON: "${{ inputs.observatory-comparison }}"
         INPUT_OBSERVATORY_SNAPSHOT: "${{ inputs.observatory-snapshot }}"
+        INPUT_IDENTITY_MANIFEST: "${{ inputs.identity-manifest }}"
+        INPUT_IDENTITY_MODEL: "${{ inputs.identity-model }}"
         INPUT_OBSERVATORY_HYGIENE: "${{ inputs.observatory-hygiene }}"
         INPUT_OBSERVATORY_AUDITS: "${{ inputs.observatory-audits }}"
         INPUT_OBSERVATORY_SANITY: "${{ inputs.observatory-sanity }}"
@@ -487,6 +502,20 @@ runs:
             printf 'observatory-sanity and output-directory must not overlap\n' >&2
             exit 2
           fi
+        fi
+        if [[ -n "${INPUT_IDENTITY_MANIFEST}" || -n "${INPUT_IDENTITY_MODEL}" ]]; then
+          if [[ -z "${INPUT_IDENTITY_MANIFEST}" || -z "${INPUT_IDENTITY_MODEL}" ]]; then
+            printf 'identity-manifest and identity-model must be supplied together\n' >&2
+            exit 2
+          fi
+          validate_relative_path "identity-manifest" "${INPUT_IDENTITY_MANIFEST}"
+          validate_relative_path "identity-model" "${INPUT_IDENTITY_MODEL}"
+          for identity_input in "${INPUT_IDENTITY_MANIFEST}" "${INPUT_IDENTITY_MODEL}"; do
+            if [[ "${identity_input}/" == "${INPUT_OUTPUT_DIRECTORY}/"* ]]; then
+              printf 'identity inputs must remain outside output-directory\n' >&2
+              exit 2
+            fi
+          done
         fi
         if [[ -n "${INPUT_OBSERVATORY_SNAPSHOT}" ]]; then
           validate_relative_path "observatory-snapshot" "${INPUT_OBSERVATORY_SNAPSHOT}"
@@ -1028,6 +1057,8 @@ runs:
       shell: bash
       env:
         INPUT_OUTPUT_DIRECTORY: "${{ inputs.output-directory }}"
+        INPUT_IDENTITY_MANIFEST: "${{ inputs.identity-manifest }}"
+        INPUT_IDENTITY_MODEL: "${{ inputs.identity-model }}"
         RESOLVED_GENERATOR_COMMIT: "${{ steps.metadata.outputs.generator-commit }}"
         RESOLVED_GENERATOR_VERSION: "${{ steps.metadata.outputs.generator-version }}"
         RESOLVED_REPOSITORY: "${{ steps.metadata.outputs.repository }}"
@@ -1035,6 +1066,14 @@ runs:
         RESOLVED_SOURCE_EPOCH: "${{ steps.metadata.outputs.source-epoch }}"
       run: |
         set -euo pipefail
+        if [[ -n "${INPUT_IDENTITY_MANIFEST}" ]]; then
+          python3 "${GITHUB_ACTION_PATH}/scripts/apply_repository_identity.py" \
+            --repository-root "${GITHUB_WORKSPACE}" \
+            --output-root "${GITHUB_WORKSPACE}/${INPUT_OUTPUT_DIRECTORY}" \
+            --repository "${RESOLVED_REPOSITORY}" \
+            --identity-manifest "${INPUT_IDENTITY_MANIFEST}" \
+            --identity-model "${INPUT_IDENTITY_MODEL}"
+        fi
         python3 "${GITHUB_ACTION_PATH}/scripts/create_repository_intelligence_build_manifest.py" \
           --repository-root "${GITHUB_WORKSPACE}" \
           --output-root "${GITHUB_WORKSPACE}/${INPUT_OUTPUT_DIRECTORY}" \

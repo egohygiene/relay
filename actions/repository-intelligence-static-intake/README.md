@@ -67,9 +67,21 @@ review-only profile includes the existing 19 canonical organization Intelligence
 pages, their aliases and root redirect, plus `404.html`, empty `.nojekyll`, and
 local hashed assets. It excludes general website/store/business routes, CNAME,
 source maps, service workers, inline scripts and external markup/CSS resource origins.
-The same pinned public catalog used by native collection authenticates every
+The producer schema's exact historical public catalog authenticates every
 selected repository and the admission digest. An empty admitted selection is
 valid and supports the explicit unavailable skeleton.
+
+This intake explicitly selects the existing Hygiene `49639c1` / `af9c7186`
+public admission contract through
+[`public-catalog-admission.hygiene-49639c1.v1.lock.json`](contracts/public-catalog-admission.hygiene-49639c1.v1.lock.json).
+The lock is byte-identical to the prior selected Relay `d15cacd` lock and is
+hash-checked before use; the existing historical public mirror is independently
+authenticated by the shared native helper. A private helper instance selects
+these resources, leaving the shared collector's newer default unchanged.
+Otherwise that unrelated default update makes an unchanged producer contract
+fail before markup inspection. This compatibility selection does not refresh
+the old catalog or admit a new identity. The original owner/observation clocks,
+public roster and schema remain authoritative.
 
 The bounded intake allows at most 256 site files, 16 MiB per file and 64 MiB of
 site bytes. ZIP input is read in place with no extraction and has separate entry,
@@ -79,6 +91,32 @@ the exact restrictive CSP before resources and use the fixed canonical routes.
 Inline SVG and React style attributes have a bounded static profile. Local
 resources must name inventoried hashed assets; public hyperlinks may name only
 the admitted public GitHub repository roster or its project Pages destinations.
+
+### Browser identity metadata
+
+Existing exports with the original exact CSP remain accepted unchanged. An
+identity-enabled export may use that exact policy followed only by
+`; manifest-src 'self'`. This admits a local browser identity manifest while
+retaining the original network, object, frame, worker, form and script limits.
+No other CSP variation is accepted.
+
+The head may declare an `apple-touch-icon` pointing to an inventoried 180px PNG
+and one `manifest` link with no credential or cross-origin attributes. Browser
+manifests use `assets/identity/site-<sha256>.webmanifest`; their full digest must
+match the file name and export inventory. The closed metadata includes only a
+bounded name/short name, the exact mounted Intelligence overview as `id` and
+`start_url`, the exact target base as `scope`, `display: browser`, hex theme and
+background colors, and two local PNG icons at 192px and 512px. Each icon has
+`purpose: any` and a digest-named identity resource whose PNG header dimensions
+match its declared size. Image decoding and visual approval are separate checks.
+
+External resources, escaped mounts, arbitrary launch routes, maskable claims,
+shortcuts, related applications, service workers and installability metadata
+remain outside this profile. These restrictions do not prohibit a consumer's
+separately owned application identity; this action reviews only the bounded
+organization Intelligence export. A digest-named
+`assets/identity/notice-<sha256>.txt` may retain the selected artwork's notice;
+it must be bounded strict UTF-8 without NUL or other non-text controls.
 
 An asset digest authenticates bytes, not arbitrary JavaScript behavior. Static
 HTML/CSS checks and a bounded literal module-edge diagnostic do not prove that a bundle is safe to
@@ -101,7 +139,12 @@ The receipt explicitly records `producer-declared-not-replayed`,
 `script_execution=not-performed`, `browser_qualification=unavailable`,
 `hosting_transition=not-admitted`, and `deployment_authorized=false`.
 
-Native runs, export/browser qualification, malicious-fixture execution, full
-repository tests and CI remain deferred for this implementation checkpoint.
+The focused native profile tests are
+`python -m unittest discover -s tests -p test_static_intake_identity.py -v`.
+They cover all 39 routes, historical CSP compatibility, rehashed unsafe
+manifests, PNG dimension mismatches, credential-bearing head links, public
+scope denial and a changed compatibility lock. A source-qualified local export
+is still distinct from retained provider acquisition, publication, browser
+acceptance, recovery and full repository CI.
 
 Refs egohygiene/.github#41.

@@ -250,16 +250,25 @@ def _link(node: dict, content: str) -> str:
     return f'<a href="{site.escaped(node["href"])}"{context}>{content}</a>'
 
 
-def graph_body(snapshot: dict | None, repository: str, prefix: str = "", *, owner_views=None) -> str:
+def graph_body(snapshot: dict | None, repository: str, prefix: str = "", *, owner_views=None, compact=False) -> str:
     """Keep the same graph and evidence directories in static/no-script output."""
     model = graph_model(snapshot, repository, prefix, owner_views=owner_views)
     nodes, edges = model["nodes"], model["edges"]
     rows = {"view": 0, "repository": 0, "entity": 0}
     columns = {"repository": 0, "view": 1, "entity": 2}
     positions = {}
+    view_rows = (sum(node['kind'] == 'view' for node in nodes) + 5) // 6
     for node in nodes:
-        positions[node["id"]] = (180 + columns[node["kind"]] * 370, 100 + rows[node["kind"]] * 94)
+        index = rows[node['kind']]
+        if compact:
+            positions[node['id']] = ((600, 66) if node['kind'] == 'repository' else
+                                     (100 + index % 6 * 200, (180 if node['kind'] == 'view' else 210 + view_rows * 94) + index // 6 * 94))
+        else:
+            positions[node["id"]] = (180 + columns[node["kind"]] * 370, 100 + index * 94)
         rows[node["kind"]] += 1
+    canvas_height = (max(600, 80 + max(y for _x, y in positions.values())) if compact
+                     else max(600, 150 + max(rows.values()) * 94))
+    half_width, text_offset, label_limit = (85, 73, 22) if compact else (145, 132, 34)
     svg_nodes, directory, options = [], [], []
     for node in nodes:
         x, y = positions[node["id"]]
@@ -268,10 +277,10 @@ def graph_body(snapshot: dict | None, repository: str, prefix: str = "", *, owne
         attributes = (f'data-ri-graph-node="{site.escaped(node["id"])}" data-ri-graph-label="{site.escaped(node["label"])}" '
                       f'data-ri-graph-kind="{site.escaped(node["kind"])}" data-ri-graph-state="{site.escaped(node["state"])}" '
                       f'data-ri-graph-x="{x}" data-ri-graph-y="{y}" data-source-repository="{site.escaped(node["repository"])}"{entity}')
-        label = site.escaped(node["label"][:34] + ("…" if len(node["label"]) > 34 else ""))
-        content = (f'<rect x="{x - 145}" y="{y - 34}" width="290" height="68" rx="10"></rect>'
-                   f'<text x="{x - 132}" y="{y - 10}" class="ri-graph-node-kind">{site.escaped(node["kind"])} · {site.escaped(node["state"])}</text>'
-                   f'<text x="{x - 132}" y="{y + 15}" class="ri-graph-node-label">{label}</text>'
+        label = site.escaped(node["label"][:label_limit] + ("…" if len(node["label"]) > label_limit else ""))
+        content = (f'<rect x="{x - half_width}" y="{y - 34}" width="{half_width * 2}" height="68" rx="10"></rect>'
+                   f'<text x="{x - text_offset}" y="{y - 10}" class="ri-graph-node-kind">{site.escaped(node["kind"])} · {site.escaped(node["state"])}</text>'
+                   f'<text x="{x - text_offset}" y="{y + 15}" class="ri-graph-node-label">{label}</text>'
                    f'<title>{site.escaped(node["label"])} · {site.escaped(node["description"])}</title>')
         svg_nodes.append(f'<g class="ri-graph-node" {attributes}>{_link(node, content)}</g>')
         source = node.get("source_href")
@@ -303,7 +312,7 @@ def graph_body(snapshot: dict | None, repository: str, prefix: str = "", *, owne
                 if model["state"] == "partial" else "Nodes and declared arrows retain the represented snapshot's state, assertion and freshness.")
     bounded = '<p class="ri-graph-note">This graph is a bounded presentation. Follow the focused views and canonical sources for complete inventories.</p>' if model["truncated"] else ""
     return f'''{BEGIN}
-<section class="ri-section ri-repository-graph" data-ri-graph data-ri-graph-state="{site.escaped(model['state'])}" data-ri-graph-root="{site.escaped(prefix or './')}" data-ri-graph-height="{max(600, 150 + max(rows.values()) * 94)}" aria-labelledby="repository-graph-heading">
+<section class="ri-section ri-repository-graph" data-ri-graph data-ri-graph-state="{site.escaped(model['state'])}" data-ri-graph-root="{site.escaped(prefix or './')}" data-ri-graph-height="{canvas_height}" data-ri-graph-node-width="{half_width * 2}" data-ri-graph-layout="{'compact' if compact else 'columns'}" aria-labelledby="repository-graph-heading">
   <div class="ri-section-heading"><div><span class="ri-eyebrow">Repository navigation</span><h2 id="repository-graph-heading">Explore the connected views</h2></div><p>{boundary}</p></div>
   <p class="ri-graph-note">Dashed lines open views or group projected entities. Solid arrows are explicit relationships, directed source → target. Position never establishes dependency, causality, completion or approval.</p>
   <div class="ri-graph-controls" data-ri-graph-controls hidden><label>Inspect a node<select data-ri-graph-select><option value="">Choose a destination</option>{"".join(options)}</select></label><label><input type="checkbox" data-ri-graph-neighbors disabled>Selected connections only</label><div role="group" aria-label="Graph controls"><button type="button" data-ri-graph-action="in" aria-label="Zoom in">+</button><button type="button" data-ri-graph-action="out" aria-label="Zoom out">−</button><button type="button" data-ri-graph-action="fit">Fit graph</button><button type="button" data-ri-graph-action="reset">Reset</button><button type="button" data-ri-graph-action="left" aria-label="Pan left">←</button><button type="button" data-ri-graph-action="up" aria-label="Pan up">↑</button><button type="button" data-ri-graph-action="down" aria-label="Pan down">↓</button><button type="button" data-ri-graph-action="right" aria-label="Pan right">→</button></div></div>
@@ -311,20 +320,25 @@ def graph_body(snapshot: dict | None, repository: str, prefix: str = "", *, owne
   <div class="ri-graph-canvas"><svg viewBox="0 0 1200 600" role="group" aria-label="Repository Intelligence navigation graph" aria-describedby="repository-graph-instructions" data-ri-graph-svg><defs><marker id="ri-repository-graph-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z"></path></marker></defs><g aria-hidden="true">{"".join(svg_edges)}</g><g>{"".join(svg_nodes)}</g></svg></div>
   <p class="ri-graph-note" data-ri-graph-status role="status" aria-live="polite">{len(nodes)} public navigation/evidence nodes · {len(edges)} presentation/declared connections.</p>{bounded}
   <aside class="ri-panel ri-graph-inspector" data-ri-graph-inspector hidden aria-labelledby="repository-graph-selected"><h3 id="repository-graph-selected" data-ri-graph-selected>Inspect a node</h3><p data-ri-graph-selected-detail></p><div data-ri-graph-selected-links></div><ul data-ri-graph-selected-edges></ul></aside>
-  <div class="ri-graph-directories"><details open><summary>Node directory</summary><ul>{"".join(directory)}</ul></details><details open><summary>Relationship directory</summary><ul>{"".join(relationships)}</ul></details></div>
+  <div class="ri-graph-directories"><details><summary>Node directory</summary><ul>{"".join(directory)}</ul></details><details><summary>Relationship directory</summary><ul>{"".join(relationships)}</ul></details></div>
 </section>
 {END}'''
 
 
 def enhance_document(document: str, snapshot: dict | None, repository: str, prefix: str = "", *, owner_views=None) -> str:
-    body = graph_body(snapshot, repository, prefix, owner_views=owner_views)
+    body = graph_body(snapshot, repository, prefix, owner_views=owner_views, compact='data-ri-route="intelligence"' in document)
+    if 'data-ri-route="intelligence"' in document:
+        body = body.replace('data-ri-graph data-ri-graph-state', 'data-ri-graph data-ri-graph-initial="fit" data-ri-graph-state', 1)
+        height = re.search(r'data-ri-graph-height="([0-9]+)"', body).group(1)
+        body = body.replace('viewBox="0 0 1200 600"', f'viewBox="0 0 1200 {height}"', 1)
     optional = ('data-ri-route="intelligence"' in document
                 or '<main id="main-content" class="shell">' in document)
     if optional:
-        # Native disclosure preserves the complete static graph and directories.
-        # The focused Dependencies route keeps the graph immediately available.
-        body = body.replace(BEGIN, BEGIN + '\n<details class="ri-graph-disclosure" data-ri-graph-disclosure>'
-                            '<summary>Explore the connection graph <span>Optional map and evidence directories</span></summary>', 1)
+        # Overview starts with an open, bounded map; the analytics dashboard keeps
+        # its optional map after its own visualizations. Both retain native details.
+        opened = ' open' if 'data-ri-route="intelligence"' in document else ''
+        body = body.replace(BEGIN, BEGIN + f'\n<details class="ri-graph-disclosure" data-ri-graph-disclosure{opened}>'
+                            '<summary>Explore the connection graph <span>Linked views and declared evidence</span></summary>', 1)
         body = body.replace(END, '</details>\n' + END, 1)
     if BEGIN in document or END in document:
         if document.count(BEGIN) != 1 or document.count(END) != 1:
@@ -332,13 +346,18 @@ def enhance_document(document: str, snapshot: dict | None, repository: str, pref
         start, finish = document.index(BEGIN), document.index(END) + len(END)
         if start >= finish:
             raise ValueError("GRAPH_DOCUMENT")
-        document = document[:start] + document[finish:]
+        replacement = '<!-- REPOSITORY OVERVIEW MAP -->' if 'data-ri-route="intelligence"' in document else ''
+        document = document[:start] + replacement + document[finish:]
     markers = ('<main id="main-content" tabindex="-1">', '<main id="main-content" class="shell">')
     marker = next((value for value in markers if document.count(value) == 1), None)
     if marker is None or document.count('</main>') != 1:
         raise ValueError("GRAPH_DOCUMENT")
-    document = (document.replace('</main>', body + '</main>', 1) if optional
-                else document.replace(marker, marker + body, 1))
+    overview_marker = '<!-- REPOSITORY OVERVIEW MAP -->'
+    if 'data-ri-route="intelligence"' in document and document.count(overview_marker) == 1:
+        document = document.replace(overview_marker, body, 1)
+    else:
+        document = (document.replace('</main>', body + '</main>', 1) if optional
+                    else document.replace(marker, marker + body, 1))
     stylesheet = f'<link rel="stylesheet" href="{prefix}graph.css">'
     script = f'<script src="{prefix}graph.js" defer></script>'
     if stylesheet not in document:
