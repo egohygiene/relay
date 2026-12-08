@@ -255,6 +255,21 @@ unchanged catalog/route-lock findings. Consumer immutable-pin adoption, hosted
 publication and full101 acceptance remain separate; #106/#33 and #153 keep the
 reference/fleet gates below. Source-qualified visuals do not refresh evidence.
 
+**Ordinary snapshot seed carrier checkpoint (2026-12-07 America/New_York):**
+[#152](https://github.com/egohygiene/relay/issues/152) connects the existing native
+Compare/retention path to explicit modes in the already registered artifact-only
+workflow. The [seed guide](docs/repository-intelligence-snapshot-seed.md) defines
+one actual bounded Git capture, original projection/snapshot/manifest retention
+and independent upload receipt. Site remains the default; private/untrusted or
+unsupported artifact modes fail before checkout. Actual
+[run 47986805057/1](https://github.com/egohygiene/relay/actions/runs/47986805057)
+retained one genuine three-file snapshot and its independent upload receipt at
+source `ed18ef4`; original ZIP digests, manifest and native normalization replay
+are [verified](docs/evidence/snapshot-seed-provider-success-2026-12-08.json).
+A first seed is sufficient for the partial fleet but leaves historical Compare
+unavailable and canonical record status unknown. Candidate-branch artifacts do
+not replace the website's canonical-main producer gate.
+
 **Public fleet source checkpoint (2026-12-07 America/New_York):**
 [#153](https://github.com/egohygiene/relay/issues/153) now qualifies the existing
 assembler with Hygiene's refreshed public projection, actual fresh Relay Git,

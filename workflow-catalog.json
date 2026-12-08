@@ -782,7 +782,7 @@
       "id": "repository-intelligence",
       "path": ".github/workflows/repository-intelligence.yml",
       "owner": "egohygiene/relay",
-      "purpose": "Build, provenance-check, and upload the complete routed Repository Intelligence site under a read-only event/trust contract, then preserve a sanitized run report for success or actionable failure.",
+      "purpose": "Build, provenance-check, and upload the complete routed Repository Intelligence site under a read-only event/trust contract, then preserve a sanitized run report for success or actionable failure. Explicit Relay-only snapshot-seed/fleet modes retain ordinary normalized data artifacts; site remains the default and no mode deploys.",
       "audience": "reusable",
       "status": "beta",
       "triggers": [
@@ -790,7 +790,8 @@
         "workflow_dispatch"
       ],
       "permissions": {
-        "contents": "read"
+        "contents": "read",
+        "actions": "read"
       },
       "timeout_minutes": 15,
       "concurrency": {
@@ -801,9 +802,23 @@
         "mode": "fail-closed",
         "partial_success": false,
         "retry": "fresh-run",
-        "description": "Unsupported event trust, invalid inputs, checkout, generation, provenance, or site-upload failures suppress partial site bytes; the workflow attempts a fixed-retention sanitized run report before reasserting failure. Cancellation and artifact-service outages cannot guarantee preservation."
+        "description": "Unsupported event trust, invalid inputs, checkout, generation, provenance, or site-upload failures suppress partial site bytes; the workflow attempts a fixed-retention sanitized run report before reasserting failure. Cancellation and artifact-service outages cannot guarantee preservation. Explicit artifact modes validate public Relay carrier/event/mode/retention before checkout, fail on unknown mode and require real upload/receipt outputs; their action-owned receipts remain separate from canonical snapshot bytes."
       },
       "inputs": [
+        {
+          "name": "artifact-mode",
+          "type": "string",
+          "required": false,
+          "default": "site",
+          "description": "Existing site mode by default; snapshot-seed and fleet are explicit public Relay artifact-only dogfood modes with contents/actions read permission."
+        },
+        {
+          "name": "fleet-request-json",
+          "type": "string",
+          "required": false,
+          "default": "",
+          "description": "Closed invocation containing exact plan_json, plan_sha256 and as_of strings, used only for explicit fleet mode."
+        },
         {
           "name": "output-directory",
           "type": "string",
@@ -996,6 +1011,60 @@
           "type": "string",
           "required": true,
           "description": "SHA-256 of the exact generic report manifest bound to this run."
+        },
+        {
+          "name": "snapshot-artifact-id",
+          "type": "string",
+          "required": false,
+          "description": "Exact ordinary artifact ID after a successful normalized seed upload."
+        },
+        {
+          "name": "snapshot-artifact-digest",
+          "type": "string",
+          "required": false,
+          "description": "Exact upload ZIP SHA-256 of the normalized seed."
+        },
+        {
+          "name": "snapshot-baseline-lease",
+          "type": "string",
+          "required": false,
+          "description": "Canonical snapshot:projection digest lease from seed retention; no prior comparison is inferred."
+        },
+        {
+          "name": "snapshot-observed-at",
+          "type": "string",
+          "required": false,
+          "description": "Actual UTC clock captured in this attempt before fresh source collection."
+        },
+        {
+          "name": "fleet-artifact-id",
+          "type": "string",
+          "required": false,
+          "description": "Exact ordinary public fleet artifact ID."
+        },
+        {
+          "name": "fleet-artifact-digest",
+          "type": "string",
+          "required": false,
+          "description": "Actual upload ZIP SHA-256 separate from canonical digests."
+        },
+        {
+          "name": "fleet-manifest-sha256",
+          "type": "string",
+          "required": false,
+          "description": "Exact native public handoff manifest digest."
+        },
+        {
+          "name": "fleet-sha256",
+          "type": "string",
+          "required": false,
+          "description": "Exact canonical fleet JSON digest."
+        },
+        {
+          "name": "fleet-as-of",
+          "type": "string",
+          "required": false,
+          "description": "Original checked fleet evaluation boundary."
         }
       ],
       "consumer_ref": "egohygiene/relay/.github/workflows/repository-intelligence.yml@v1"

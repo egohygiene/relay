@@ -1,5 +1,10 @@
 # Immutable Compare artifact handoff — Relay #152
 
+The existing registered workflow's optional
+[snapshot seed carrier](repository-intelligence-snapshot-seed.md) connects one
+real native capture to this ordinary artifact path. Its first seed keeps
+Compare unavailable; it does not claim two-snapshot or live publication proof.
+
 The existing [offline retention CLI](repository-intelligence-snapshot-retention.md)
 already admits exact original projection/snapshot pairs, computes the pinned
 Observatory comparison and protects local pointer refresh with an explicit
