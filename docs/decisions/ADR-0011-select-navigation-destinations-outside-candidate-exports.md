@@ -47,6 +47,9 @@ the existing repository directory for exact root destinations, and the existing
 repository-publications catalog for its explicitly listed child routes. A trusted
 controller selects each immutable source revision/path and SHA-256 separately
 from the candidate export at both review and publication preparation seams.
+A separately selected navigation assessment clock may admit newer owner source
+observations without rewriting older model/publication clocks. Its omission
+retains the existing model clock; a future assessment is denied.
 
 Relay projects only admissible public identities before inspecting row URLs or
 provenance. It derives child paths from the immutable Hygiene repository route

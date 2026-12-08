@@ -161,5 +161,18 @@
     "Eight unrelated catalog findings and one prior Hygiene route-lock mismatch remain separately recorded; full CI, AT, device/performance and release acceptance are not claimed.",
     "106/33 reference workflow and153 hosted acquisition/publication/recovery retain their separate evidence clocks and owner acceptance.",
     "ADR-0011 is proposed with null approval."
-  ]
+  ],
+  "navigation_clock_follow_up": {
+    "functional_revision": "125aefb25deda5d0544234db4f1da41291127699",
+    "navigation_cases": 10,
+    "peer_static_cases": 24,
+    "consumer_adoption_revision": "a764906476e1e34ec4717583c17119e965be9f7b",
+    "consumer_seams": "Both review CLI and retained publisher owner snapshots admit prior53/44/genuinecustom exports with independently selected sources and navigation assessment. Model/publication clocks remain original.",
+    "candidate_pr": {
+      "url": "https://github.com/egohygiene/relay/pull/200",
+      "state": "open",
+      "draft": true,
+      "observed_at": "2026-12-08T04:56:25Z"
+    }
+  }
 }

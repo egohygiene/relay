@@ -33,6 +33,9 @@ file hashes. Empty pairs retain the original external-link profile. The
 [navigation guide](../../docs/repository-intelligence-connected-navigation.md)
 describes the privacy, canonical-route and bounded-query rules. These inputs
 grant no deployment authority and their raw hashes/counts do not enter receipts.
+Optional `navigation-as-of` binds their separate reviewed UTC assessment clock;
+it requires a selected source, rejects future clocks, and defaults to the
+unchanged model `as_of`. It does not refresh model or publication evidence.
 
 The outputs are `review-directory`, `site-directory`, `receipt-path`,
 `receipt-sha256`, and `publication` (always `review-only`). The directory contains

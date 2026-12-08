@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-08T04:37:57.309209Z'
+  updated_at: '2026-12-08T04:56:47.320383Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -53,9 +53,9 @@ work:
     url: https://github.com/egohygiene/relay/issues/101
   next:
     kind: action
-    id: qualify-connected-owner-selection-and-fresh 30-export
-    description: Review exact source 652711, then bind independent directory/publication source hashes at both existing
-      organization intake seams and qualify the fresh 30 export.
+    id: qualify-fresh30-selected-owner-export
+    description: Review Relay125a and separate consumer a764 adoption, then qualify fresh30 sealed export through
+      the independently bound owner seams.
     readiness: ready
     references:
     - https://github.com/egohygiene/relay/issues/101
@@ -70,16 +70,19 @@ state:
   candidate:
     branch: feat/101-connected-navigation-20261208
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/relay#200
+      url: https://github.com/egohygiene/relay/pull/200
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-08T04:35:49Z'
+    observed_at: '2026-12-08T04:56:25Z'
     default_branch_revision: 5af71bda51fd5ae72996b591f7a460c966f462d2
     issue_state: open
-    pull_request_state: not-applicable
-    notes: Fresh public repository/main/101/106/33/153/open-PR readback. Parent 197 remains open/draft at db2469f;
-      no PR for this branch when observed.
+    pull_request_state: draft
+    notes: 'Fresh main/101 readback at04:56:14Z and PR200 readback at04:56:25Z: main5af,101open,200open/draft at125aefb.
+      Other parent/issues retain separately dated prior observations.'
   parallel_changes:
   - provider: github
     id: egohygiene/relay#197
@@ -98,7 +101,7 @@ state:
     url: https://github.com/egohygiene/egohygiene.io/issues/27
 review:
   status: partial
-  reviewed_at: '2026-12-08T04:37:57.309209Z'
+  reviewed_at: '2026-12-08T04:56:47.320383Z'
   reviewed_by: Codex
   evidence:
   - command: Focused static navigation 9/repository navigation 9/static identity 9/public scope 5/repository identity7
@@ -115,8 +118,8 @@ review:
   - command: Actual bundle local Chromium all-page returns, keyboard/module/context/mobile/no-JavaScript checks
     outcome: passed
     observed_at: '2026-12-08T04:35:24.259172+00:00'
-    notes: 19return anchors,3 layouts,zero errors; external target activation observed with navigation prevented, not
-      live cross-host proof.
+    notes: 19return anchors,3 layouts,zero errors; external target activation observed with navigation prevented,
+      not live cross-host proof.
   - command: Native CLI historical53/44 and actual custom 4032 export replay
     outcome: passed
     observed_at: '2026-12-08T04:34:12.641132+00:00'
@@ -131,6 +134,11 @@ review:
     outcome: passed
     observed_at: '2026-12-08T04:35:49Z'
     notes: Public/main 5af; 101/106/33/153 open; 197 open draft db246; candidate branch has no PR when observed.
+  - command: Optional independent navigation clock controls and both consumer retained-owner seams
+    outcome: passed
+    observed_at: '2026-12-08T04:52:33.022560Z'
+    notes: Follow-up125aefb:10 navigation controls pass; peer independently24static cases. Actual53/44/custom exports
+      pass CLI+retained125a owner with freshdirectory and explicit navigation clock; originalmodel00:16:30Z unchanged.
   environment_limitations: *id001
 privacy:
   classification: public-repository
@@ -154,7 +162,7 @@ User/runtime and scoped instructions, live provider facts and canonical owners o
 
 ## Resume protocol
 
-Read ARCHITECTURE/SYSTEM/DECISIONS/ROADMAP, the connected-navigation guide and exact verification record. Refresh main/issues/PRs and compare the selected197 base with source 652711 before integration.
+Read ARCHITECTURE/SYSTEM/DECISIONS/ROADMAP, the connected-navigation guide and exact verification record. Refresh main/issues/PRs and compare the selected 197 base with source 125aefb before integration.
 
 ## Current objective and success conditions
 
@@ -162,7 +170,7 @@ Qualify explicit public org returns and independently selected exact repository 
 
 ## State snapshot
 
-Selected base db2469f10fc4bf75dd7ff9dbb73467d8322a94dd is draft 197; default main remains 5af71bda51fd5ae72996b591f7a460c966f462d2 when observed. Functional source 652711b0eae7f01dffad6ddc12df67bab6cd93c6 is distinct from this later metadata handoff; its own revision/pre-PR reference remain null.
+Selected base db2469f10fc4bf75dd7ff9dbb73467d8322a94dd is draft 197; default main remains 5af71bda51fd5ae72996b591f7a460c966f462d2 when observed. Original functional source 652711b0eae7f01dffad6ddc12df67bab6cd93c6 and optional navigation-clock follow-up 125aefb25deda5d0544234db4f1da41291127699 are distinct from this metadata handoff. Candidate 200 is open/draft when observed; this handoff revision remains null.
 
 ## Completed and material changes
 
@@ -174,17 +182,17 @@ Selected base db2469f10fc4bf75dd7ff9dbb73467d8322a94dd is draft 197; default mai
 
 ## Blockers, risks, unknowns, and deferred work
 
-Fresh 30 sealed export, immutable selection/hash adoption at both organization intake seams and actual published cross-host flow remain integration checks. Eight unrelated catalog findings/one prior Hygiene route-lock mismatch remain; no guard bypass or full CI/AT/device/performance/release claim. #101 remains broader than this checkpoint.
+Fresh 30 sealed export and actual published cross-host flow remain integration checks. Separate .github source candidate a764906 binds independent directory/publications refs/hashes and navigation assessment at both existing seams; its source qualification is not publication. Eight unrelated catalog findings/one prior Hygiene route-lock mismatch remain; no guard bypass or full CI/AT/device/performance/release claim. #101 remains broader than this checkpoint.
 
 #106/#33 current reference-workflow proof and #153 genuine hosted acquisition/publication/recovery remain separately owned/time-qualified. Existing 00:16:30Z model snapshots, historical Audit/Sanity frames and restoration pins are not refreshed by navigation. Other lanes may supply new provider evidence separately; this record cannot transfer their clocks.
 
 ## Next dependency-ready work
 
-Review source 652711, then select exact owner directory/publication resources at the two existing organization seams and qualify the fresh 30 export. Consumer immutable generator adoption remains within each existing publisher.
+Review source 125aefb and the separate .github a764906 adoption, then qualify the fresh 30 export. Consumer immutable generator adoption remains within each existing publisher.
 
 ## Parallel changes and reconciliation
 
-Draft 197 is the selected parent; 198 owns retained seed and 199 fleet delivery. Organization 15/website 27 own directory/compositor integration. No fleet/snapshot code is aggregated into this navigation lane; source pins remain separate.
+Draft 200 records the candidate and draft 197 is the selected parent; 198 owns retained seed and 199 fleet delivery. Organization 15/website 27 own directory/compositor integration. No fleet/snapshot code is aggregated into this navigation lane; source pins remain separate.
 
 ## Privacy and redaction
 

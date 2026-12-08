@@ -53,6 +53,14 @@ explicit publication surfaces. The directory authorizes only a root; it cannot
 grant every child route by implication. Source-declared, reachable and published
 remain separate owner-defined states in the UI.
 
+The optional `navigation-as-of` selects a separately reviewed UTC assessment
+clock for these source observations. It requires a selected navigation input,
+cannot be in the future, and defaults to the export's existing `as_of` when
+omitted. A controller can therefore use a newer directory with an older model
+without changing the model, original publication times or historical assessment.
+Retain that clock beside the independently selected source references and hashes
+at both controller seams.
+
 Only exact selected paths are admitted on custom domains. There is no
 hostname-wide permission, URL fetch, arbitrary redirect query, credential,
 nonstandard port or path-escape support. Repository deep-link keys match the
