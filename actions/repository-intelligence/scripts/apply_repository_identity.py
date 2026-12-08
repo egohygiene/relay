@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import html
+import importlib.util
 import json
 from pathlib import Path, PurePosixPath
 import posixpath
@@ -29,6 +30,10 @@ PATH = re.compile(r"[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*")
 MAX_IMAGE_BYTES = 4 * 1024 * 1024
 MAX_TOTAL_BYTES = 16 * 1024 * 1024
 MAX_IMAGES = 64
+_navigation_spec = importlib.util.spec_from_file_location("identity_navigation_composition",
+    Path(__file__).with_name("apply_repository_navigation.py"))
+navigation_composition = importlib.util.module_from_spec(_navigation_spec)
+_navigation_spec.loader.exec_module(navigation_composition)
 MEDIA = {"image/svg+xml": ".svg", "image/png": ".png"}
 FAVICONS = {"web-favicon-svg": ("image/svg+xml", "any"),
             "web-favicon-32": ("image/png", "32x32"),
@@ -355,7 +360,10 @@ def bundle_files(output_root: Path, repository: str | None = None) -> set[str]:
     require(sum(map(len, images.values())) <= MAX_TOTAL_BYTES)
     require(any(record["target_id"] in FAVICONS for record in records))
     files = derived_files(receipt, images)
+    navigation = navigation_composition.selection(output_root, repository)
     for name, value in files.items():
+        if navigation is not None and name.endswith(".html"):
+            value = navigation_composition.decorate_page(value, name, navigation)
         require(local_file(output_root, name, MAX_IMAGE_BYTES) == value,
                 "Identity derived payload does not match its retained selection")
     return set(files)

@@ -40,6 +40,7 @@ class StaticIntakeNavigationTests(unittest.TestCase):
             navigation_publications=raw, navigation_publications_sha256=expected or intake.sha256(raw))
 
     def test_exact_public_declared_route_and_entity_context_admit(self):
+        self.link("https://akashic.egohygiene.io/intelligence/work/?q=dependency&state=open&evidence=source&entity=issue-31")
         manifest, lock = self.validate()
         self.assertEqual(len(manifest["routes"]), 39)
         self.assertFalse(intake.receipt(manifest, lock, manifest_sha256="a" * 64,
@@ -95,6 +96,24 @@ class StaticIntakeNavigationTests(unittest.TestCase):
             policy = copy.deepcopy(self.policy); policy["publications"].append(hidden)
             manifest, result_lock = self.validate(policy)
             self.assertEqual(original, intake.receipt(manifest, result_lock, manifest_sha256="a" * 64, archive_sha256=None))
+
+    def test_hidden_duplicate_provenance_is_ignored_after_identity_filter(self):
+        files = self.fixture.payload()
+        original, lock = self.validate()
+        receipt = intake.receipt(original, lock, manifest_sha256="a" * 64, archive_sha256=None)
+        prefix = '{"schema":"egohygiene.website.repository-publications/v1","visibility":"public","publications":[' + intake.encoded(self.policy["publications"][0]).decode().strip()
+        for hidden in ('{"repository":"secret/private","visibility":"public","configuration_url":{},"configuration_url":"bad"}',
+                       '{"repository":"egohygiene/akashic","visibility":"private","configuration_url":{},"configuration_url":"bad"}'):
+            raw = (prefix + "," + hidden + "]}\n").encode()
+            result, result_lock = intake.validate(files, set(), manifest_sha256=intake.sha256(files["export-manifest.json"]),
+                producer_commit=PRODUCER, target_origin=ORIGIN, target_base=BASE,
+                navigation_publications=raw, navigation_publications_sha256=intake.sha256(raw))
+            self.assertEqual(receipt, intake.receipt(result, result_lock, manifest_sha256="a" * 64, archive_sha256=None))
+        raw = intake.encoded(self.policy).replace(b'"configuration_url":', b'"configuration_url":{},"configuration_url":', 1)
+        with self.assertRaises(ValueError):
+            intake.validate(files, set(), manifest_sha256=intake.sha256(files["export-manifest.json"]),
+                producer_commit=PRODUCER, target_origin=ORIGIN, target_base=BASE,
+                navigation_publications=raw, navigation_publications_sha256=intake.sha256(raw))
 
     def directory(self):
         def source(repository, path):

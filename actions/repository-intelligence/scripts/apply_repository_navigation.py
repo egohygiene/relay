@@ -122,13 +122,39 @@ def bundle_files(output: Path, repository: str | None = None) -> set[str]:
     return {RECEIPT, ASSET, STYLESHEET} if selection(output, repository) is not None else set()
 
 
+def decorate_page(content: bytes, relative: str, selected: dict) -> bytes:
+    """Compose one exact optional transport decoration over canonical HTML."""
+    require(selected.get("visibility") == "public")
+    base = organization_url(selected["organization_dashboard_url"])
+    repository = selected["repository"]
+    view = "intelligence" if relative == "index.html" else relative.split("/", 1)[0]
+    view = "identity_intelligence" if view == "identity" else view
+    if view not in VIEWS:
+        view = "intelligence"  # Brand gallery belongs to the repository overview.
+    href = return_href(base, repository, view)
+    prefix = posixpath.relpath(".", posixpath.dirname(relative) or ".")
+    prefix = "" if prefix == "." else prefix + "/"
+    content = content.decode("utf-8")
+    body = re.search(r"<body(?:\s[^>]*)?>", content)
+    require(body is not None and content.count("</body>") == 1 and content.count("</head>") == 1)
+    link = ('<nav class="ri-organization-return" aria-label="Organization navigation">'
+            '<a data-organization-return data-organization-dashboard="' + html.escape(base, quote=True)
+            + '" data-source-repository="' + html.escape(repository, quote=True)
+            + '" data-organization-view="' + view + '" href="' + html.escape(href, quote=True)
+            + '">Organization overview <span aria-hidden="true">↗</span></a></nav>')
+    content = content[:body.end()] + link + content[body.end():]
+    content = content.replace("</head>", '<link rel="stylesheet" href="' + prefix + STYLESHEET + '"></head>')
+    content = content.replace("</body>", '<script defer src="' + prefix + ASSET + '"></script></body>')
+    return content.encode("utf-8")
+
+
 def apply_navigation(repository_root: Path, output_root: Path, repository: str, visibility: str,
                      dashboard_url: str) -> dict:
     require(visibility == "public", "Public organization navigation requires a public consumer")
     base = organization_url(dashboard_url)
     root = repository_root.resolve(strict=True)
     output = output_root.absolute()
-    require(output != root and root in output.parents and output.is_dir() and output.name == "intelligence")
+    require(".." not in output.parts and output != root and root in output.parents and output.is_dir())
     current = root
     for part in output.relative_to(root).parts:
         current /= part
@@ -138,29 +164,12 @@ def apply_navigation(repository_root: Path, output_root: Path, repository: str, 
     for page in sorted(output.rglob("*.html")):
         require(not page.is_symlink() and page.stat().st_size <= 16 * 1024 * 1024 and len(pages) < 256)
         relative = page.relative_to(output).as_posix()
-        view = "intelligence" if relative == "index.html" else relative.split("/", 1)[0]
-        view = "identity_intelligence" if view == "identity" else view
-        if view not in VIEWS:
-            view = "intelligence"  # Brand gallery belongs to the repository overview.
-        href = return_href(base, repository, view)
-        prefix = posixpath.relpath(".", posixpath.dirname(relative) or ".")
-        prefix = "" if prefix == "." else prefix + "/"
-        content = page.read_text(encoding="utf-8")
-        body = re.search(r"<body(?:\s[^>]*)?>", content)
-        require(body is not None and content.count("</body>") == 1 and content.count("</head>") == 1)
-        link = ('<nav class="ri-organization-return" aria-label="Organization navigation">'
-                '<a data-organization-return data-organization-dashboard="' + html.escape(base, quote=True)
-                + '" data-source-repository="' + html.escape(repository, quote=True)
-                + '" data-organization-view="' + view + '" href="' + html.escape(href, quote=True)
-                + '">Organization overview <span aria-hidden="true">↗</span></a></nav>')
-        content = content[:body.end()] + link + content[body.end():]
-        content = content.replace("</head>", '<link rel="stylesheet" href="' + prefix + STYLESHEET + '"></head>')
-        content = content.replace("</body>", '<script defer src="' + prefix + ASSET + '"></script></body>')
-        pages[page] = content
+        pages[page] = decorate_page(page.read_bytes(), relative,
+            {"repository": repository, "visibility": "public", "organization_dashboard_url": base})
     require(pages)
     receipt = {"schema": SCHEMA, "repository": repository, "visibility": "public", "organization_dashboard_url": base}
     for page, content in pages.items():
-        page.write_text(content, encoding="utf-8")
+        page.write_bytes(content)
     for name in (ASSET, STYLESHEET):
         (output / name).write_bytes((Path(__file__).resolve().parents[1] / "assets" / name).read_bytes())
     (output / RECEIPT).write_text(json.dumps(receipt, sort_keys=True, indent=2) + "\n", encoding="utf-8")

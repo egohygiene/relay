@@ -10,6 +10,7 @@ import tempfile
 import unittest
 
 import test_repository_intelligence_site as baseline
+import test_repository_intelligence_identity as identity_baseline
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("repository_navigation_test",
@@ -68,6 +69,18 @@ class RepositoryNavigationTests(unittest.TestCase):
                 self.apply(output, visibility=visibility)
         self.assertEqual(before, {p.relative_to(output).as_posix(): p.read_bytes() for p in output.rglob("*") if p.is_file()})
 
+    def test_output_cannot_escape_through_dotdot_or_symlink(self):
+        outside = Path(self.temp.name) / "outside"; outside.mkdir()
+        page = outside / "index.html"; page.write_text('<html><head></head><body>Outside</body></html>')
+        before = page.read_bytes()
+        for output in (self.root / "../outside", outside):
+            with self.subTest(output=output), self.assertRaises(ValueError):
+                self.apply(output)
+        alias = self.root / "alias"; alias.symlink_to(outside, target_is_directory=True)
+        with self.assertRaises(ValueError): self.apply(alias)
+        self.assertEqual(before, page.read_bytes())
+        self.assertEqual(["index.html"], sorted(path.name for path in outside.iterdir()))
+
     def test_context_cannot_change_selected_repo_host_or_become_a_redirect(self):
         selected = {"repository": "example/repository", "organization_dashboard_url": ORG}
         valid = navigation.return_href(ORG, "example/repository", "work")
@@ -94,6 +107,26 @@ class RepositoryNavigationTests(unittest.TestCase):
         second = self.pages(other); self.apply(second, root=other)
         files = lambda root: {p.relative_to(root).as_posix(): p.read_bytes() for p in root.rglob("*") if p.is_file()}
         self.assertEqual(files(first), files(second))
+        third = other / "nested/custom-output"
+        third.mkdir(parents=True)
+        (third / "index.html").write_text('<html><head></head><body>Portable</body></html>')
+        self.apply(third, root=other)
+        self.assertTrue(navigation.selection(third, "example/repository"))
+
+    def test_identity_gallery_retains_exact_native_bytes_with_bound_navigation(self):
+        fixture = identity_baseline.RepositoryIdentityTests(methodName="runTest")
+        fixture.setUp(); self.addCleanup(fixture.doCleanups)
+        output = fixture.pages(fixture.root)
+        identity_baseline.identity.apply_pack(fixture.root, output, fixture.manifest_path,
+                                             fixture.model_path, "example/repository")
+        self.apply(output, root=fixture.root)
+        files = identity_baseline.identity.bundle_files(output, "example/repository")
+        self.assertIn("brand/identity-pack.html", files)
+        gallery = output / "brand/identity-pack.html"
+        self.assertIn('data-organization-return', gallery.read_text())
+        gallery.write_text(gallery.read_text().replace("Identity pack", "Unchecked replacement", 1))
+        with self.assertRaises(ValueError):
+            identity_baseline.identity.bundle_files(output, "example/repository")
 
     def test_full_native_bundle_and_extra_or_unbound_reference_denial(self):
         fixture = baseline.RepositoryIntelligenceSiteTests(methodName="runTest")
