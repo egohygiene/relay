@@ -43,10 +43,12 @@ into public action outputs. The existing collector still performs authoritative
 public membership and complete artifact-plan validation before provider lookup.
 
 See [the complete transport contract](../../docs/public-fleet-artifact-delivery.md)
-and [source replay qualification](../../docs/public-fleet-assembler.md). Actual
-current canary publications do not supply the required standalone Compare pair;
-the qualified local site preview uses the exact native fleet without a hosted
-manifest. No producer identity is synthesized or borrowed from another run.
+and [source replay qualification](../../docs/public-fleet-assembler.md). The
+original consumer canary publications did not retain the standalone normalized
+pair. A separate actual Relay seed and ordinary fleet now have
+[provider/native proof](../../docs/evidence/public-fleet-provider-2026-12-08.json).
+The earlier local site preview without a hosted manifest remains its own dated
+source proof. No producer identity is synthesized or borrowed from another run.
 
 ## Permissions and evidence
 
@@ -57,6 +59,13 @@ separately select a genuine producer artifact for the host's intake. Failed
 refresh may use only an explicit compatible retained baseline, preserving its
 stale source state.
 
-Actual provider acquisition/upload, host publication and live refresh/recovery
-qualification remain separate gates. The native source controls and synthetic
-transport admission tests do not claim those stages ran.
+Provider acquisition/upload, host publication and live refresh/recovery have
+separate evidence. Native source controls and synthetic transport admission
+tests do not stand in for those stages.
+
+The recorded ordinary fleet run `47989660833/1` retained artifact `16134774896`
+from exact generator `71d3e4b2ec637751e71255618fbf9026b44e6cd8`. It contains one
+genuine Relay observation plus an explicit unavailable Empathy selection. Native
+replay reproduces every canonical fleet byte; controlled recovery/expiry cases
+keep their negative-test status and original clocks. The source is a candidate
+branch, so canonical-main website selection remains a separate integration gate.

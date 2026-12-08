@@ -7,20 +7,21 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-08T04:15:54.162831Z'
+  updated_at: '2026-12-08T04:59:40.836338Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Bind exact public fleet invocation data and prepare the ordinary retained-snapshot-to-fleet artifact
-    handoff for Relay153.
+  purpose: Qualify exact public fleet invocation and the genuine ordinary retained-seed-to-fleet artifact handoff
+    for Relay153.
   includes:
-  - Exact private plan retention with legacy file/inline/envelope compatibility; native source checks and explicit
-    provider handoff.
+  - Exact private plan retention with legacy file/inline/envelope compatibility, actual provider upload and exact
+    native replay.
   excludes:
   - No new schema, registry, normalizer, private discovery, publisher, Pages upload or deployment.
-  - No hosted acquisition/upload result is inferred from local tests; website main-only selection remains intact.
+  - Actual branch artifacts remain outside the unchanged canonical-main website selector; no live export or recovery
+    claim.
   - Historical106/33 reference/rollback clocks and full153 host/release acceptance remain separate.
   precedence:
   - user-and-runtime-instructions
@@ -36,28 +37,31 @@ scope:
   - actions/repository-intelligence-fleet-artifact/README.md
   - docs/public-fleet-artifact-delivery.md
   - docs/evidence/public-fleet-plan-binding-2026-12-08.json
+  - docs/evidence/public-fleet-provider-2026-12-08.json
 work:
-  objective: Bind exact public fleet invocation data and prepare the ordinary retained-snapshot-to-fleet artifact
-    handoff for Relay153.
+  objective: Qualify exact public fleet invocation and the genuine ordinary retained-seed-to-fleet artifact handoff
+    for Relay153.
   success_conditions:
-  - One exact data-only invocation is privately retained before network/native acquisition.
-  - Unknown/private callers, unsafe paths, malformed/conflicting input and wrong checksums fail closed.
-  - Ordinary transport proof retains genuine producer/run/artifact boundaries and existing host authority.
+  - Exact original plan bytes are retained before lookup; privacy/shape/path/checksum controls fail closed.
+  - A genuine successful ordinary fleet upload binds the real retained seed and one explicit unavailable public
+    selection.
+  - Native replay reproduces hosted canonical fleet bytes while branch/main and recovery-control boundaries remain
+    explicit.
   active_issue:
     provider: github
     id: egohygiene/relay#153
     url: https://github.com/egohygiene/relay/issues/153
   next:
     kind: action
-    id: qualify-retained-seed-to-ordinary-fleet
-    description: Integrate the reviewed helper with the registered artifact-only workflow, then qualify one genuine
-      retained seed and ordinary mixed-state fleet without changing canonical-main publication gates.
-    readiness: blocked
+    id: review-ordinary-fleet-and-canonical-main-integration
+    description: Review the exact genuine branch fleet proof and integrate through the existing canonical-main
+      source boundary before retained-model publication acceptance.
+    readiness: ready
     references:
-    - https://github.com/egohygiene/relay/issues/152
+    - https://github.com/egohygiene/relay/pull/199
     - https://github.com/egohygiene/relay/issues/153
-    depends_on:
-    - egohygiene/relay#152
+    - https://github.com/egohygiene/egohygiene.io/issues/27
+    depends_on: []
 state:
   base:
     revision: db2469f10fc4bf75dd7ff9dbb73467d8322a94dd
@@ -66,16 +70,20 @@ state:
   candidate:
     branch: feat/153-connected-fleet-20261208
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/relay#199
+      url: https://github.com/egohygiene/relay/pull/199
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-08T04:15:54.162831Z'
+    observed_at: '2026-12-08T04:59:40.836338Z'
     default_branch_revision: 5af71bda51fd5ae72996b591f7a460c966f462d2
     issue_state: open
-    pull_request_state: not-applicable
-    notes: 'Fresh public repository/main and base PR197 readback: main5af, base draft197 open atdb2469. This new
-      branch has no PR; no provider dispatch is claimed.'
+    pull_request_state: draft
+    notes: Fresh public main5af andissue153 open readbacks; draft199 observed at9d2b187. Actual root-owned fleet47989660833/1
+      succeeded fromcarrier52767 withordinaryartifact16134774896. This later source handoff adds documentation
+      only.
   parallel_changes:
   - provider: github
     id: egohygiene/relay#197
@@ -91,7 +99,7 @@ state:
     url: https://github.com/egohygiene/egohygiene.io/issues/27
 review:
   status: partial
-  reviewed_at: '2026-12-08T04:15:54.162831Z'
+  reviewed_at: '2026-12-08T04:59:40.836338Z'
   reviewed_by: Codex
   evidence:
   - command: python -m unittest discover -s tests -p test_public_fleet_plan_binding.py -v
@@ -110,10 +118,25 @@ review:
     outcome: passed
     observed_at: '2026-12-08T04:15:54.162831Z'
     notes: Scoped source whitespace check
+  - command: Actual successful provider run/attempt/artifact metadata and raw ZIP/file hashes
+    outcome: passed
+    observed_at: '2026-12-08T04:59:40.836338Z'
+    notes: Run47989660833/1,carrier52767,artifact16134774896,ZIP979f67e4; nativepartial fleet46bb78ee andmanifest0340a979.
+      Policy/fleet jobs and upload gate succeed; unselected site/seed jobs correctly skip.
+  - command: Native captured-input replay and six actual-source/control groups
+    outcome: passed
+    observed_at: '2026-12-08T04:59:40.836338Z'
+    notes: Every canonical hosted fleet byte repeats. Original seedclock04:28:27/ed18 preserved; controlled wrong-digest
+      recovery/tighter-age expiry, excluded-row invariance and missing-input semantics pass. No historical stale
+      event is invented.
+  - command: Strict actual fleet artifact schema and URI/date-time formats
+    outcome: passed
+    observed_at: '2026-12-08T04:59:40.836338Z'
+    notes: jsonschema[format]4.26 validates the actual manifest; native owner assembly validates the fleet.
   environment_limitations:
-  - Provider seed/acquisition/upload and canonical-main website export remain separate, not-run stages in this
-    source checkpoint.
-  - Existing eight unrelated catalog findings remain; full CI/release/private/multi-org/AT acceptance is not claimed.
+  - Genuine branch artifact and captured-input native replay do not qualify the unchanged canonical-main website
+    selector, live publication, release or provider recovery.
+  - Existing eight unrelated catalog findings remain; full CI/private/multi-org/AT acceptance is not claimed.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -140,11 +163,11 @@ Read the fleet action and delivery guide, inspect exact branch/main/PR state, th
 
 ## Current objective and success conditions
 
-Retain one exact public data-only plan before acquisition, preserving legacy callers and a closed single-input manual envelope. Keep ordinary artifact and canonical website publication separate.
+Retain one exact public data-only plan before acquisition and qualify the genuine ordinary artifact handoff from one real normalized seed. Keep canonical website publication separate.
 
 ## State snapshot
 
-Base is draft197 db2469f10fc4bf75dd7ff9dbb73467d8322a94dd; functional helper/action source is71d3e4b2ec637751e71255618fbf9026b44e6cd8. Main5af remains separately observed. This documentation candidate leaves its own eventual revision and PR null.
+Base is draft197 db2469f10fc4bf75dd7ff9dbb73467d8322a94dd; functional helper/action source is71d3e4b2ec637751e71255618fbf9026b44e6cd8. Main5af remains separately observed. Draft199 was observed at9d2b187; this later documentation follow-up keeps its own eventual revision null.
 
 ## Completed and material changes
 
@@ -152,17 +175,17 @@ Base is draft197 db2469f10fc4bf75dd7ff9dbb73467d8322a94dd; functional helper/act
 
 ## Validation and review evidence
 
-[The source receipt](docs/evidence/public-fleet-plan-binding-2026-12-08.json) records10 new binder controls and3 existing artifact admission methods passing. Whitespace passes. The existing action catalog reports the same8 unrelated metadata/discovery findings; no fleet-owned finding is introduced. Provider stages are not claimed by these tests.
+[The source receipt](docs/evidence/public-fleet-plan-binding-2026-12-08.json) records10 new binder controls and3 existing artifact admission methods passing. Whitespace passes. The existing action catalog reports the same8 unrelated metadata/discovery findings; no fleet-owned finding is introduced. [Actual provider/native proof](docs/evidence/public-fleet-provider-2026-12-08.json) separately binds successful run47989660833/1/artifact16134774896, exact ZIP979f67e4, manifest0340a979 and fleet46bb78ee. Native captured-input replay repeats every hosted canonical byte, with the replay acquisition label preserved. Six actual-source/control groups pass; controlled recovery/expiry is not a historical provider event.
 
 ## Blockers, risks, unknowns, and deferred work
 
-A genuine normalized seed is still required for an ordinary fleet run. The coordinated registered read-only workflow continuation is separate source integration; root orchestrates any actual dispatch after review. Branch artifacts remain inadmissible to the website canonical-main selector, whose guard is unchanged. Website main-only fleet refresh keeps its prior behavior until the reviewed immutable pin is adopted. No secret availability or cross-repo artifact permission is assumed.
+The real normalized seed47986805057/1/artifact16135970225 feeds the successful ordinary fleet run47989660833/1/artifact16134774896. One observed Relay row retains unknown native record status and fresh partial Git/history; Empathy is explicitly unavailable, not observed empty. Branch artifacts remain inadmissible to the website canonical-main selector. The website pin source adoption is separately prepared with its public/main guard intact. No secret or cross-repo credential availability is assumed.
 
 #106/#33 still need current reference-workflow acceptance; #153 host publication/recovery and broader release remain separate. Original source, Audit/Sanity and rollback clocks are preserved in their existing evidence.
 
 ## Next dependency-ready work
 
-Review/integrate this exact helper with the snapshot workflow continuation, retain one genuine seed, then qualify a same-repository ordinary fleet artifact with read-only job-token access and actual source/run/attempt/artifact hashes.
+Review the ordinary fleet proof and source drafts, then integrate through the existing canonical-main path and qualify retained-model export/receipt through the unchanged organization publisher. The genuine branch pipeline supplies source evidence without granting merge or publication authority.
 
 ## Parallel changes and reconciliation
 

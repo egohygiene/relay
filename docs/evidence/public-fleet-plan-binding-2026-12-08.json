@@ -40,5 +40,15 @@
   "provider_state": "not-run in this source checkpoint; requires actual retained seed and a separately observed successful provider run/attempt/artifact",
   "canonical_host_gate": "Branch artifacts may be genuine; website canonical-main producer selection and main-only workflow guards remain unchanged",
   "historical_limits": "Relay106/33 current reference proof and existing153 host/publication/recovery gates remain open with original clocks",
-  "decision_impact": "ADR not required: additive invocation binding within existing bounded sibling transport and deterministic artifact/deployment separation (Relay ADR0007/0010)"
+  "decision_impact": "ADR not required: additive invocation binding within existing bounded sibling transport and deterministic artifact/deployment separation (Relay ADR0007/0010)",
+  "provider_continuation": {
+    "observed_at_utc": "2026-12-08T04:59:40.836338Z",
+    "evidence": "docs/evidence/public-fleet-provider-2026-12-08.json",
+    "run_id": 47989660833,
+    "run_attempt": 1,
+    "artifact_id": 16134774896,
+    "source_commit": "52767b22ea12cb8f3284c07f141cad14edfe475f",
+    "status": "success",
+    "canonical_main_website_acceptance": "separate;branch producer remains inadmissible"
+  }
 }
