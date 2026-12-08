@@ -1,9 +1,12 @@
 """Known owner admission profiles; no provider requests or arbitrary catalog trust."""
 import copy
 import importlib.util
+import json
 import marshal
 from pathlib import Path
 import struct
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -34,6 +37,35 @@ class ExplicitPublicScope(unittest.TestCase):
         self.assertIn("egohygiene/deckystream", self.names)
         actual, _ = self.fixture.validate(repositories=self.names, admission=self.proof)
         self.assertEqual(actual["scope"]["admission"], self.proof)
+
+    def test_native_cli_stages_exact_old_and_current_receipts_but_no_hybrids(self):
+        cases = [("legacy", [], self.fixture.admission, True), ("current", self.names, self.proof, True),
+            ("crossed", self.names, {**self.proof, "artifact_sha256": self.fixture.admission["artifact_sha256"]}, False),
+            ("unknown", self.names, {**self.proof, "revision": "f" * 40}, False)]
+        with tempfile.TemporaryDirectory(prefix="static-receipt-cli-") as temporary:
+            root = Path(temporary)
+            for name, repositories, proof, admitted in cases:
+                with self.subTest(name=name):
+                    source = root / (name + "-input"); source.mkdir()
+                    files = self.fixture.payload(repositories=repositories, admission=proof)
+                    for relative, content in files.items():
+                        path = source / relative; path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(content)
+                    output = root / (name + "-review")
+                    run = subprocess.run([sys.executable, "-I", intake.__file__, "--directory", str(source),
+                        "--manifest-sha256", intake.sha256(files["export-manifest.json"]),
+                        "--producer-commit", identity_fixture.PRODUCER, "--origin", identity_fixture.ORIGIN,
+                        "--base-path", identity_fixture.BASE, "--output-directory", str(output)],
+                        capture_output=True, text=True, timeout=20)
+                    self.assertEqual(run.returncode == 0, admitted, run.stderr)
+                    if not admitted:
+                        self.assertFalse(output.exists()); continue
+                    receipt = intake.document((output / "intake-receipt.json").read_bytes())
+                    intake.shape(receipt, intake.document(intake.RECEIPT_SCHEMA.read_bytes()))
+                    self.assertEqual(receipt["scope"]["admission"], proof)
+                    self.assertEqual(receipt["as_of"], intake.document(files["export-manifest.json"])["as_of"])
+                    self.assertFalse(receipt["deployment_authorized"])
+                    self.assertEqual(json.loads(run.stdout)["receipt-sha256"],
+                        intake.sha256((output / "intake-receipt.json").read_bytes()))
 
     def test_legacy_profile_remains_valid_but_cannot_authorize_new_members(self):
         self.fixture.validate()
