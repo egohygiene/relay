@@ -533,7 +533,7 @@ jobs:
       - name: Collect and normalize the actual bounded Git source
         id: comparison_collection
         # The same immutable builder/Compare source keeps the native receipt and runtime profile exact.
-        uses: egohygiene/relay/actions/repository-intelligence@db2469f10fc4bf75dd7ff9dbb73467d8322a94dd
+        uses: egohygiene/relay/actions/repository-intelligence@ed6c596d461aa7b8da18d73f948e8e49f3d7e761
         with:
           repository: "${{ github.repository }}"
           source-commit: "${{ github.sha }}"
@@ -546,7 +546,7 @@ jobs:
           as-of: "${{ needs.artifact_policy.outputs.as-of }}"
       - name: Admit the exact baseline and compose only Compare in the completed native bundle
         id: compare
-        uses: egohygiene/relay/actions/repository-intelligence-compare-artifact@db2469f10fc4bf75dd7ff9dbb73467d8322a94dd
+        uses: egohygiene/relay/actions/repository-intelligence-compare-artifact@ed6c596d461aa7b8da18d73f948e8e49f3d7e761
         with:
           source-directory: "${{ github.workspace }}/.cache/repository-intelligence-compare/sources"
           intelligence-directory: dist/intelligence-compare/intelligence

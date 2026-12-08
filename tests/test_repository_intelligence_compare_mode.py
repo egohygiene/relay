@@ -15,7 +15,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = '.github/workflows/repository-intelligence.yml'
 BASE = '7c5fe2b5e06d88fbf3c88fc5df61cab5b473b4c9'
-OWNER = 'db2469f10fc4bf75dd7ff9dbb73467d8322a94dd'
+OWNER = 'ed6c596d461aa7b8da18d73f948e8e49f3d7e761'
 SELECTION = '.github/repository-intelligence-compare-baseline.json'
 
 

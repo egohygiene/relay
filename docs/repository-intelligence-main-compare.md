@@ -43,8 +43,11 @@ do not rebind a downloaded previous pair to a new attempt.
 ## Artifact and native composition boundaries
 
 The new lane takes a fresh bounded Git capture at the actual policy clock.
-Both native actions use exact Relay `db2469f10fc4bf75dd7ff9dbb73467d8322a94dd`,
-matching the selected baseline's existing `legacy-adr`/`44e9` runtime lineage.
+Both native actions use exact Relay `ed6c596d461aa7b8da18d73f948e8e49f3d7e761`,
+which preserves the selected baseline's existing `legacy-adr`/`44e9` runtime lineage.
+The immutable action identifies the generator; the actual wrapper workflow/run
+retains its separate identity. This avoids replacing a pinned action with the
+mutable main workflow's resolved source commit.
 No historical clock, projection or approval is invented.
 
 The action first validates the baseline/current pair, computes the pinned
@@ -94,6 +97,33 @@ The native partial state remains visible.
 A later real `snapshot-compare` provider run takes its own fresh after capture;
 its exact represented commit, clock and comparison digest must be recorded
 from that run, rather than copied from the local `ed18`→`7c5` proof.
+
+## Hosted attempt and provenance correction
+
+The first actual manual attempt, [48075731740/1](https://github.com/egohygiene/relay/actions/runs/48075731740),
+ran main source `d31c5eac8d98d40204c88016028415c759a92f7f` and failed source
+collection with the sanitized `acquisition: denied` result. Policy, checkout
+and the fixed selection succeeded; comparison and all uploads were skipped.
+There are no comparison or preview artifacts from that failed attempt. The
+specific acquisition failure remains unknown; the correction below does not
+claim to resolve that transport/runtime failure.
+
+The actual metadata exposed a separate deterministic provenance error: the
+pinned `db2469f` builder reported its mutable wrapper source `d31c5ea` as the
+generator. The unchanged native composer would correctly reject that mismatch.
+The bounded fix prioritizes an explicit trusted immutable action SHA and keeps
+the original canonical-workflow fallback when no such action SHA exists. It
+changes no provenance schema, wrapper identity, runtime or composition guard.
+Both actions are pinned to the fixed functional source in a later commit.
+
+The regression first reproduces four old-code failures, then passes the actual
+main/captures wrapper contexts and fallback/deny controls. A complete local
+native action replay uses fixed generator `ed6c596`, mutable wrapper `d31c5ea`
+and actual consumer `7c5fe2b` as distinct identities. It reproduces the hosted
+current pair exactly under the unchanged runtime. The unchanged composer
+rejects both wrong generator pins without modifying bytes, then admits the
+matching fixed pin with only Compare and its manifest changed. This remains
+local qualification; a new actual provider run must establish its own result.
 
 ## Remaining consumer acceptance
 
