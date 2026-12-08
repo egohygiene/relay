@@ -71,3 +71,9 @@
   .ri-graph-directories > details { margin-block-end: 1rem; break-inside: auto; }
   .ri-graph-directories > details > ul { max-height: none; overflow: visible; }
 }
+
+/* The overview shows a fitted map immediately, within a bounded reading pane. */
+[data-ri-route="intelligence"] .ri-graph-canvas svg { height: clamp(22rem, 42vw, 32rem); }
+[data-ri-graph-layout="compact"] .ri-graph-node-label { font-size: 13px; }
+[data-ri-graph-layout="compact"] .ri-graph-node-kind { font-size: 10px; }
+[data-ri-graph-layout="compact"] .ri-graph-edge[data-kind="navigation"] path { opacity: 0.55; }

@@ -37,6 +37,9 @@ MANIFEST_SCHEMA = CONTRACTS / "organization-intelligence-export.v1.schema.json"
 ROUTES = CONTRACTS / "organization-routes.v1.json"
 RECEIPT_SCHEMA = CONTRACTS / "static-intake-receipt.v1.schema.json"
 ADMISSION_PATH = ROOT.parent / "repository-intelligence/scripts/public_catalog_admission.py"
+ADMISSION_LOCK = CONTRACTS / "public-catalog-admission.hygiene-49639c1.v1.lock.json"
+ADMISSION_LOCK_SHA256 = "c7ed36734d8474bb11e866286e159c5af13fae0d69d64884db9d9973f786fe32"
+ADMISSION_ARTIFACT = ROOT.parent / "repository-intelligence/contracts/public-repositories.hygiene-49639c1.json"
 MAX_FILE = 16 * 1024 * 1024
 MAX_TOTAL = 64 * 1024 * 1024
 MAX_ARCHIVE = 80 * 1024 * 1024
@@ -46,10 +49,13 @@ MAX_ENTRIES = 512
 HEX40 = re.compile(r"[a-f0-9]{40}")
 HEX64 = re.compile(r"[a-f0-9]{64}")
 ASSET = re.compile(r"assets/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8,}\.(?:js|css|svg|png|jpg|jpeg|gif|webp|avif|ico|woff|woff2|ttf|otf)")
+BROWSER_MANIFEST = re.compile(r"assets/identity/site-([a-f0-9]{64})\.webmanifest")
+IDENTITY_NOTICE = re.compile(r"assets/identity/notice-([a-f0-9]{64})\.txt")
 TEXT_SUFFIXES = {".html", ".js", ".css", ".svg"}
 CSP = ("default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
        "img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; "
        "frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'")
+CSP_IDENTITY = CSP + "; manifest-src 'self'"
 DENIAL = "Static Intelligence export is incompatible with the review-only intake profile"
 
 
@@ -304,6 +310,10 @@ def clean_url(value):
     return parsed
 
 
+def asset_name(value):
+    return ASSET.fullmatch(value) or BROWSER_MANIFEST.fullmatch(value) or IDENTITY_NOTICE.fullmatch(value)
+
+
 class Profile:
     def __init__(self, manifest, site, public_names):
         self.manifest = manifest
@@ -320,7 +330,7 @@ class Profile:
         require(resolved.scheme == "https" and resolved.netloc == urlsplit(self.origin).netloc
                 and resolved.path.startswith(self.base))
         name = resolved.path[len(self.base):]
-        require(name in self.site and ASSET.fullmatch(name)
+        require(name in self.site and asset_name(name)
                 and (suffixes is None or PurePosixPath(name).suffix in suffixes))
         return name
 
@@ -340,6 +350,56 @@ class Profile:
             require(components and "egohygiene/" + components[0] in self.public_names)
         else:
             require(False)
+
+
+def png_dimensions(content):
+    """Inspect the bounded PNG header; image rendering is not performed here."""
+    require(len(content) >= 33 and content[:8] == b"\x89PNG\r\n\x1a\n"
+            and content[8:16] == b"\x00\x00\x00\rIHDR")
+    return struct.unpack(">II", content[16:24])
+
+
+def browser_manifest(profile, content, filename):
+    """Admit only browser identity metadata for this exact mounted overview.
+
+    This deliberately excludes installability, service workers, shortcuts,
+    related applications and external resources. Candidate metadata remains
+    data and never selects a host, collection source or publication workflow.
+    """
+    match = BROWSER_MANIFEST.fullmatch(filename)
+    require(match and len(content) <= 16384 and sha256(content) == match[1])
+    value = document(content)
+    keys = {"name", "short_name", "id", "start_url", "scope", "display",
+            "background_color", "theme_color", "icons"}
+    require(type(value) is dict and set(value) == keys)
+    for key in ("name", "short_name"):
+        require(isinstance(value[key], str) and 0 < len(value[key]) <= 100
+                and value[key].strip() == value[key]
+                and not any(ord(character) < 32 or ord(character) == 127 for character in value[key]))
+    overview = profile.base.rstrip("/") + "/intelligence/"
+    require(value["id"] == value["start_url"] == overview
+            and value["scope"] == profile.base and value["display"] == "browser")
+    for key in ("background_color", "theme_color"):
+        require(isinstance(value[key], str) and re.fullmatch(r"#[a-fA-F0-9]{6}", value[key]))
+    require(type(value["icons"]) is list and len(value["icons"]) == 2)
+    sizes = set()
+    for icon in value["icons"]:
+        require(type(icon) is dict and set(icon) == {"src", "type", "sizes", "purpose"}
+                and icon["type"] == "image/png" and icon["purpose"] == "any"
+                and icon["sizes"] in {"192x192", "512x512"} and icon["sizes"] not in sizes)
+        sizes.add(icon["sizes"])
+        name = profile.resource(icon["src"], filename, {".png"})
+        pixels = int(icon["sizes"].split("x")[0])
+        image_match = re.fullmatch(r"assets/identity/icon-" + icon["sizes"] + r"-([a-f0-9]{64})\.png", name)
+        require(image_match and sha256(profile.site[name]) == image_match[1]
+                and png_dimensions(profile.site[name]) == (pixels, pixels))
+
+
+def identity_notice(content, filename):
+    match = IDENTITY_NOTICE.fullmatch(filename)
+    require(match and len(content) <= 16384 and sha256(content) == match[1])
+    value = text(content)
+    require(not any(ord(character) < 32 and character not in "\t\r\n" for character in value))
 
 
 def css(profile, value, filename):
@@ -375,6 +435,8 @@ class Markup(HTMLParser):
         self.profile, self.filename, self.route = profile, filename, route
         self.script = False
         self.csp = False
+        self.manifest_enabled = False
+        self.manifests = 0
         self.canonical = 0
         self.refresh = 0
         self.stack = []
@@ -426,8 +488,9 @@ class Markup(HTMLParser):
             require(parent == "head" and not (set(attrs) & self.URI_ATTRS))
             directive = attrs.get("http-equiv", "").lower()
             if directive == "content-security-policy":
-                require(self.head and not self.csp and attrs.get("content") == CSP)
+                require(self.head and not self.csp and attrs.get("content") in {CSP, CSP_IDENTITY})
                 self.csp = True
+                self.manifest_enabled = attrs["content"] == CSP_IDENTITY
             elif directive == "refresh":
                 require(self.csp and self.route is not None
                         and self.route["path"] != self.route["canonical_path"])
@@ -453,6 +516,18 @@ class Markup(HTMLParser):
                 expected = self.profile.origin + self.profile.base.rstrip("/") + self.route["canonical_path"]
                 require(attrs["href"] == expected)
                 self.canonical += 1
+            elif relation == "manifest":
+                require(parent == "head" and self.manifest_enabled and self.manifests == 0
+                        and set(attrs) == {"rel", "href"})
+                name = self.profile.resource(attrs["href"], self.filename, {".webmanifest"})
+                require(BROWSER_MANIFEST.fullmatch(name))
+                self.manifests += 1
+            elif relation == "apple-touch-icon":
+                require(parent == "head" and set(attrs) <= {"rel", "href", "sizes", "type"}
+                        and attrs.get("sizes", "180x180") == "180x180"
+                        and attrs.get("type", "image/png") == "image/png")
+                name = self.profile.resource(attrs["href"], self.filename, {".png"})
+                require(png_dimensions(self.profile.site[name]) == (180, 180))
             else:
                 require(relation in {"stylesheet", "modulepreload", "preload", "icon"})
                 suffixes = {".css"} if relation == "stylesheet" else {".js"} if relation == "modulepreload" else None
@@ -646,10 +721,17 @@ def owner_resources():
 
 
 def admission_module():
+    # The mirrored producer schema declares Hygiene496/af9. A later shared
+    # default must not silently replace that immutable admission contract.
+    # This newly loaded module is private to this intake call; other collectors
+    # and the shared helper's default lock/resources are unchanged.
+    require(sha256(ADMISSION_LOCK.read_bytes()) == ADMISSION_LOCK_SHA256)
     specification = importlib.util.spec_from_file_location("relay_static_export_public_catalog", ADMISSION_PATH)
     require(specification is not None and specification.loader is not None)
     module = importlib.util.module_from_spec(specification)
     specification.loader.exec_module(module)
+    module.LOCK_PATH = ADMISSION_LOCK
+    module.PUBLIC_ARTIFACT = ADMISSION_ARTIFACT
     return module
 
 
@@ -681,7 +763,7 @@ def validate(files, directories, *, manifest_sha256, producer_commit, target_ori
     require(len(names) == len(set(name.casefold() for name in names)))
     route_files = {row["file"] for row in routes}
     required = route_files | {"404.html", ".nojekyll"}
-    require(required <= set(names) and all(name in required or ASSET.fullmatch(name) for name in names))
+    require(required <= set(names) and all(name in required or asset_name(name) for name in names))
     require(set(files) == {"export-manifest.json"} | {"site/" + name for name in names})
     require(directories <= parent_directories(files)
             and not (set(files) & parent_directories(files))
@@ -697,7 +779,11 @@ def validate(files, directories, *, manifest_sha256, producer_commit, target_ori
     by_file = {row["file"]: row for row in routes}
     for name, content in site.items():
         suffix = PurePosixPath(name).suffix
-        if suffix in TEXT_SUFFIXES:
+        if suffix == ".webmanifest":
+            browser_manifest(profile, content, name)
+        elif suffix == ".txt":
+            identity_notice(content, name)
+        elif suffix in TEXT_SUFFIXES:
             value = text(content)
             if suffix == ".html":
                 parser = Markup(profile, name, by_file.get(name))

@@ -2453,7 +2453,121 @@ def shell_document(
 '''
 
 
-def overview_body(*, supported_views=()) -> str:
+def overview_distribution(rows: list[tuple[str, str, int]], *, identifier: str, label: str, unit: str) -> str:
+    """Render a count distribution with a complete adjacent text equivalent."""
+
+    total = sum(count for _key, _label, count in rows)
+    if not total:
+        return '<p class="ri-visual-unavailable">No distribution is available.</p>'
+    circumference, offset = 263.894, 0.0
+    arcs, legend = [], []
+    for key, title, count in rows:
+        length = circumference * count / total
+        arcs.append(f'<circle class="ri-visual-arc" data-collection="{escaped(key)}" cx="60" cy="60" r="42" '
+                    f'stroke-dasharray="{length:.3f} {circumference - length:.3f}" stroke-dashoffset="{-offset:.3f}"></circle>')
+        offset += length
+        legend.append(f'<li data-collection="{escaped(key)}"><i aria-hidden="true"></i><span>{escaped(title)}</span><strong>{count}</strong></li>')
+    description = '; '.join(f'{count} {title.lower()}' for _key, title, count in rows)
+    return (f'<div class="ri-visual-distribution"><svg viewBox="0 0 120 120" role="img" '
+            f'aria-labelledby="{identifier}-title {identifier}-description"><title id="{identifier}-title">{escaped(label)}</title>'
+            f'<desc id="{identifier}-description">{escaped(description)}. {total} {escaped(unit)} in total.</desc>'
+            f'<g transform="rotate(-90 60 60)">{"".join(arcs)}</g><text x="60" y="59" class="ri-visual-total">{total}</text>'
+            f'<text x="60" y="75" class="ri-visual-unit">{escaped(unit)}</text></svg>'
+            f'<ul class="ri-visual-legend" aria-label="{escaped(label)} values">{"".join(legend)}</ul></div>')
+
+
+def overview_coverage(snapshot: dict[str, Any] | None) -> str:
+    """Visualize explicit collection claims without deriving health or progress."""
+
+    claims = coverage_contract.claims(snapshot, "intelligence") if snapshot and snapshot.get("visibility") == "public" else {}
+    if not claims:
+        return ('<article class="ri-panel ri-overview-visual"><span class="ri-eyebrow">Collection coverage</span>'
+                '<h2 id="overview-coverage-heading">The evidence landscape</h2>'
+                '<div class="ri-visual-unavailable"><span aria-hidden="true">◎</span><strong>Domain coverage unavailable</strong>'
+                '<p>This snapshot does not declare collection states. No missing domain is counted as empty or complete.</p></div>'
+                '<a data-preserve-context href="./now/">Inspect the source boundary →</a></article>')
+    rows = [(state, state_label(state), sum(claim['collection'] == state for claim in claims.values()))
+            for state in coverage_contract.CLAIMS
+            if any(claim['collection'] == state for claim in claims.values())]
+    routes = {'roadmap': 'roadmap', 'decisions': 'decisions', 'git': 'dashboard',
+              'issues': 'work', 'pull_requests': 'work', 'checks': 'health',
+              'releases': 'releases', 'deployments': 'releases', 'history': 'journey'}
+    domains = ''.join(f'<li data-collection="{escaped(claim["collection"])}">'
+                      f'<a data-preserve-context href="./{routes[domain]}/">{escaped(state_label(domain))}</a>'
+                      f'<span>{escaped(state_label(claim["collection"]))} · {escaped(state_label(claim["freshness"]))}</span></li>'
+                      for domain, claim in claims.items())
+    return ('<article class="ri-panel ri-overview-visual"><span class="ri-eyebrow">Collection coverage</span>'
+            '<h2 id="overview-coverage-heading">The evidence landscape</h2>'
+            + overview_distribution(rows, identifier='overview-coverage', label='Domain collection states', unit='domains')
+            + '<p class="ri-visual-caption">Collection coverage describes the available evidence. It does not measure health or completion.</p>'
+            + f'<details class="ri-visual-details"><summary>Inspect every domain and its freshness</summary><ul>{domains}</ul></details></article>')
+
+
+def overview_activity(summary: dict[str, Any]) -> str:
+    """Preview only source-matched, normalized analytics; keep the full chart linked."""
+
+    analytics = require_object(summary.get('analytics'))
+    data = require_object(analytics.get('summary'))
+    weekly = require_list(require_object(data.get('activity')).get('weekly'))
+    source = require_object(data.get('source')).get('revision')
+    expected = require_object(summary.get('repository')).get('source_commit')
+    valid = analytics.get('availability') == 'available' and source == expected and source is not None
+    dates = []
+    for row in weekly:
+        if not isinstance(row, dict) or set(row) != {'week', 'commits', 'merges'}:
+            valid = False
+            break
+        try:
+            dates.append(datetime.strptime(row['week'], '%Y-%m-%d'))
+        except (KeyError, TypeError, ValueError):
+            valid = False
+            break
+        if any(isinstance(row.get(key), bool) or not isinstance(row.get(key), int) or row[key] < 0 for key in ('commits', 'merges')) or row['merges'] > row['commits']:
+            valid = False
+            break
+    if dates != sorted(set(dates)) or len(weekly) > 260:
+        valid = False
+    kicker = 'Commit-scoped activity' if valid else 'Build inputs'
+    title = 'Activity at a glance' if valid else 'Build report coverage'
+    heading = (f'<article class="ri-panel ri-overview-visual"><span class="ri-eyebrow">{kicker}</span>'
+               f'<h2 id="overview-activity-heading">{title}</h2>')
+    if valid and weekly:
+        selected = weekly[-12:]
+        maximum = max(1, *(row['commits'] for row in selected))
+        bars, values = [], []
+        for index, row in enumerate(selected):
+            x, height = 20 + index * 30, row['commits'] / maximum * 122
+            bars.append(f'<rect x="{x}" y="{152 - height:.2f}" width="20" height="{height:.2f}" rx="4"><title>{row["week"]}: {row["commits"]} commits, {row["merges"]} merges</title></rect>')
+            values.append(f'<tr><th scope="row">{row["week"]}</th><td>{row["commits"]}</td><td>{row["merges"]}</td></tr>')
+        width = max(220, 20 + len(selected) * 30)
+        total = sum(row['commits'] for row in selected)
+        bounds = f'{selected[0]["week"]} to {selected[-1]["week"]}'
+        picture = (f'<svg class="ri-activity-preview" viewBox="0 0 {width} 182" role="img" aria-labelledby="overview-activity-title overview-activity-description">'
+                   '<title id="overview-activity-title">Weekly repository commits</title>'
+                   f'<desc id="overview-activity-description">{total} commits across {len(selected)} selected weekly buckets, {bounds}. Exact commit and merge values follow.</desc>'
+                   f'<line x1="12" y1="152" x2="{width - 10}" y2="152"></line>{"".join(bars)}'
+                   f'<text x="12" y="174">{selected[0]["week"]}</text><text x="{width - 10}" y="174" text-anchor="end">{selected[-1]["week"]}</text></svg>'
+                   f'<p class="ri-visual-caption">Last {len(selected)} of {len(weekly)} selected weekly buckets · {bounds}. Activity is evidence of change, not progress.</p>'
+                   f'<details class="ri-visual-details"><summary>Read the exact weekly values</summary><div class="ri-visual-table"><table><caption>Selected weekly activity</caption><thead><tr><th scope="col">Week</th><th scope="col">Commits</th><th scope="col">Merges</th></tr></thead><tbody>{"".join(values)}</tbody></table></div></details>')
+    elif valid:
+        picture = '<p class="ri-visual-unavailable">No commits fall within the selected analytics window.</p>'
+    else:
+        producers = require_object(summary.get('producers'))
+        rows = [(state, state_label(state), sum(require_object(producers.get(name)).get('availability') == state for name in ('osv', 'megalinter', 'scorecard')))
+                for state in ('available', 'unavailable', 'invalid')]
+        rows = [row for row in rows if row[2]]
+        picture = ('<p class="ri-visual-caption">Commit-scoped analytics is unavailable. Build report availability is shown separately.</p>'
+                   + overview_distribution(rows, identifier='overview-reports', label='Build report availability', unit='reports')
+                   + '<p class="ri-visual-caption">A report being available does not mean its checks passed.</p>')
+    return heading + picture + '<a data-preserve-context href="./dashboard/">Open the full analytics dashboard →</a></article>'
+
+
+def overview_visuals(snapshot: dict[str, Any] | None, summary: dict[str, Any]) -> str:
+    return ('<section class="ri-overview-signals" aria-label="Repository evidence at a glance">'
+            + overview_coverage(snapshot) + overview_activity(summary) + '</section>')
+
+
+def overview_body(*, snapshot=None, summary=None, supported_views=()) -> str:
     """Render the product entry point without duplicating the operational Now view."""
 
     primary = (("now", "Pick up the work", "Changes, blockers and the next grounded moves."),
@@ -2471,7 +2585,7 @@ def overview_body(*, supported_views=()) -> str:
         f'{escaped(ROUTE_QUESTIONS[route])} <strong>'
         f'{owner_views.VIEWS[route]["availability"] if route in supported_views else "Source projection unsupported."}</strong></li>'
         for route, label in route_contract.RESERVED_ROUTES)
-    return f'''<section class="ri-section ri-section--lead" aria-labelledby="intelligence-heading">
+    return overview_visuals(snapshot, summary or {}) + '<!-- REPOSITORY OVERVIEW MAP -->' + f'''<section class="ri-section ri-section--lead" aria-labelledby="intelligence-heading">
       <div class="ri-section-heading"><div><span class="ri-eyebrow">Start here</span><h2 id="intelligence-heading">Choose the evidence question</h2></div><p>Pick up the work, check the plan, or find a source. Each view keeps its own coverage and unknowns visible.</p></div>
       <div class="ri-overview-grid">{cards}</div>
     </section>
@@ -2561,7 +2675,7 @@ def write_site(
         shell_document(
             route="intelligence",
             route_label="Intelligence",
-            body=collection_notice(snapshot, "intelligence") + overview_body(supported_views=supported_views),
+            body=overview_body(snapshot=snapshot, summary=summary, supported_views=supported_views),
             prefix="",
             **shared,
         ),

@@ -19,6 +19,10 @@ _owner_spec = importlib.util.spec_from_file_location("relay_bundle_owner_views",
     Path(__file__).with_name("repository_intelligence_owner_views.py"))
 owner_views = importlib.util.module_from_spec(_owner_spec)
 _owner_spec.loader.exec_module(owner_views)
+_identity_spec = importlib.util.spec_from_file_location("relay_bundle_identity",
+    Path(__file__).with_name("apply_repository_identity.py"))
+identity_pack = importlib.util.module_from_spec(_identity_spec)
+_identity_spec.loader.exec_module(identity_pack)
 
 ROUTED_BUNDLE_FILES = {
     "build-manifest.json",
@@ -268,12 +272,16 @@ def canonical_output_root(repository_root: Path, output_root: Path) -> tuple[Pat
 
 
 def expected_bundle_files(output_root: Path) -> set[str]:
+    try:
+        branding = identity_pack.bundle_files(output_root)
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        raise BundleValidationError("Identity selection payload is incompatible") from error
     if not (output_root / "now/index.html").is_file():
-        return set(LEGACY_BUNDLE_FILES)
+        return set(LEGACY_BUNDLE_FILES) | branding
     files = set(REGISTERED_BUNDLE_FILES if (output_root / "routes.json").is_file() else ROUTED_BUNDLE_FILES)
     if any((output_root / name).exists() for name in GRAPH_BUNDLE_FILES):
         files.update(GRAPH_BUNDLE_FILES)
-    return files
+    return files | branding
 
 
 def validate_route_manifest(output_root: Path, repository: str, source_commit: str) -> None:
@@ -1555,7 +1563,7 @@ def validate_privacy(
     repository_path = str(repository_root)
     bundle_files = expected_bundle_files(output_root)
     for name in sorted(bundle_files):
-        if name == "egohygiene.png":
+        if name == "egohygiene.png" or (name.startswith("brand/") and name.endswith(".png")):
             # This binary is byte-checked against the canonical asset before privacy validation.
             continue
         text = (output_root / name).read_text(encoding="utf-8")
@@ -1593,6 +1601,10 @@ def validate_intelligence_route(
 
     if not (output_root / "index.html").is_file():
         raise BundleValidationError("/intelligence/ has no index.html entry point")
+    try:
+        identity_pack.bundle_files(output_root, repository)
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        raise BundleValidationError("Identity selection does not match the consumer") from error
     validate_html_references(output_root, repository, source_commit)
 
 
