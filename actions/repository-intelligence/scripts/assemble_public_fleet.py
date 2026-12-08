@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import contextmanager
 from copy import deepcopy
 import importlib.util
 import os
@@ -26,6 +27,7 @@ base = normalization.base
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCK_PATH = ROOT / "contracts/public-fleet.v1.lock.json"
+CATALOG_LOCK_PATH = ROOT / "contracts/public-fleet-catalog-admission.v1.lock.json"
 PLAN_PATH = ROOT / "schemas/public-fleet-plan.v1.schema.json"
 REVIEW_PATH = ROOT / "schemas/public-fleet-review.v1.schema.json"
 OUTPUT_NAME = "public-fleet.review.json"
@@ -226,7 +228,7 @@ def admitted_public_selection(args: argparse.Namespace, plan: dict) -> tuple[lis
         base.fail("SELECTION")
     wanted = {item.get("repository") for item in requests
               if isinstance(item, dict) and isinstance(item.get("repository"), str)}
-    rows, metadata = helper.load(args.catalog_root, wanted)
+    rows, metadata = helper.load(args.catalog_root, wanted, lock_path=CATALOG_LOCK_PATH)
     public = {item["full_name"] for item in rows}
     selected = [item for item in requests if isinstance(item, dict) and item.get("repository") in public]
     visible = {**plan, "repositories": selected}
@@ -328,13 +330,58 @@ def admit(args: argparse.Namespace, selection: dict, repository: str, allowed: s
     return snapshot, stale, public_input_digest
 
 
+@contextmanager
+def retained_runtime(source):
+    """Execute exactly retained verified runtime bytes, without caller caches.
+
+    The prepared runtime is a trusted operator input. Its receipt binds the
+    native executable; source locks bind every owner module/schema. Retaining
+    those same bytes also prevents a later source/schema/binary replacement
+    from becoming the input to the normalizer after verification.
+    """
+    base.check_python_runtime()
+    lock_raw = base.read_file(LOCK_PATH)
+    lock = base.load_json(lock_raw)
+    receipt_raw = base.read_file(source / "runtime.json")
+    receipt = base.load_json(receipt_raw)
+    if (set(receipt) != {"lock_sha256", "egolint_sha256"}
+            or receipt["lock_sha256"] != base.digest(lock_raw)):
+        base.fail("PIN")
+    retained = {"runtime.json": receipt_raw}
+    for owner, pin in lock["sources"].items():
+        for path, expected in pin["files"].items():
+            content = base.read_file(source / owner / path, base.MAX_OUTPUT)
+            if base.digest(content) != expected:
+                base.fail("PIN")
+            retained[owner + "/" + path] = content
+    executable = base.read_file(source / "egolint-bin", 128 * base.MAX_JSON)
+    if base.digest(executable) != receipt["egolint_sha256"]:
+        base.fail("PIN")
+    retained["egolint-bin"] = executable
+    with tempfile.TemporaryDirectory(prefix="relay-public-fleet-runtime-") as temporary:
+        root = Path(temporary)
+        for name, content in retained.items():
+            target = root / name
+            target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            descriptor = os.open(target, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o700 if name == "egolint-bin" else 0o600)
+            with os.fdopen(descriptor, "wb") as stream:
+                stream.write(content)
+        yield root, lock, receipt
+
+
 def assemble(args: argparse.Namespace) -> dict:
+    with retained_runtime(args.runtime) as (runtime, lock, receipt):
+        selected = argparse.Namespace(**vars(args))
+        selected.runtime = runtime
+        return _assemble(selected, lock, receipt)
+
+
+def _assemble(args: argparse.Namespace, lock: dict, receipt: dict) -> dict:
     observed = base.utc(args.observed_at)
     if (not 1 <= args.maximum_age_seconds <= 2678400
             or not args.maximum_age_seconds <= args.maximum_last_known_age_seconds <= 31622400
             or not 1 <= args.maximum_catalog_age_days <= 366):
         base.fail("INPUT")
-    lock, receipt = base.runtime_files(args.runtime, lock_path=LOCK_PATH)
     plan = base.load_json(base.read_file(args.plan))
     selected, public_rows, catalog_metadata = public_selection(args, plan)
     allowed = {item["repository"] for item in selected}

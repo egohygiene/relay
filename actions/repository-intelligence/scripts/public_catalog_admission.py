@@ -48,11 +48,11 @@ def digest(value):
     return hashlib.sha256(value).hexdigest()
 
 
-def lock():
-    return json.loads(LOCK_PATH.read_bytes())
+def lock(path=None):
+    return json.loads(Path(LOCK_PATH if path is None else path).read_bytes())
 
 
-def acquire(work):
+def acquire(work, *, lock_path=None):
     """Fetch only the exact reviewed public owner revision into a fresh bare Git.
 
     This stdlib-only transport neither installs dependencies nor executes owner
@@ -70,7 +70,7 @@ def acquire(work):
                 "CURL_CA_BUNDLE", "GIT_SSL_CAINFO"):
         if key in os.environ:
             environment[key] = os.environ[key]
-    pin = lock()
+    pin = lock(lock_path)
     commands = (["init", "--bare", str(target)],
         ["-C", str(target), "-c", "protocol.allow=never", "-c", "protocol.https.allow=always",
          "fetch", "--no-tags", "--depth=1", "https://github.com/" + pin["owner"] + ".git", pin["revision"]])
@@ -85,7 +85,7 @@ def acquire(work):
     return target
 
 
-def validate_metadata(value, selected=None):
+def validate_metadata(value, selected=None, *, pin=None):
     """Check execution receipt structure; a digest alone cannot prove membership.
 
     Untrusted serialized rows still require the pinned owner public artifact.
@@ -93,7 +93,7 @@ def validate_metadata(value, selected=None):
     """
     require(isinstance(value, dict) and set(value) == {"schema", "owner", "revision", "artifact_path",
         "artifact_sha256", "schema_sha256", "helper_sha256", "observed_at", "selected_sha256"})
-    pin = lock()
+    pin = lock() if pin is None else pin
     require(value["schema"] == SCHEMA and value["owner"] == pin["owner"]
         and value["revision"] == pin["revision"] and value["artifact_path"] == pin["artifact_path"]
         and value["artifact_sha256"] == pin["files"][pin["artifact_path"]]
@@ -153,7 +153,7 @@ def validate_identities(identities, metadata):
     return rows
 
 
-def load(catalog_root, requested=None):
+def load(catalog_root, requested=None, *, lock_path=None):
     """Return (selected owner rows, public metadata), silently omitting exclusions.
 
     Unknown and historical-alias selectors do not create guessed identities.
@@ -163,7 +163,7 @@ def load(catalog_root, requested=None):
 
     base = module("relay_public_catalog_git", ROOT / "scripts/collect_repository_roadmap.py")
     source_root = base.safe_path(Path(catalog_root))
-    pin = lock()
+    pin = lock(lock_path)
     require(base.git(source_root, "rev-parse", pin["revision"] + "^{tree}").decode().strip() == pin["tree"])
     contents = {}
     for path, checksum in pin["files"].items():
@@ -202,4 +202,4 @@ def load(catalog_root, requested=None):
         "artifact_path": pin["artifact_path"], "artifact_sha256": pin["files"][pin["artifact_path"]],
         "schema_sha256": pin["files"][pin["schema_path"]], "helper_sha256": pin["files"][pin["helper_path"]],
         "observed_at": observed, "selected_sha256": digest(encoded(selected))}
-    return selected, validate_metadata(metadata, selected)
+    return selected, validate_metadata(metadata, selected, pin=pin)
