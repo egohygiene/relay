@@ -427,7 +427,7 @@ def navigation_destinations(content, expected_sha256, public_names, as_of, *, ex
     value = json.loads(text(content), object_pairs_hook=NavigationObject,
                        parse_constant=lambda unused: require(False))
     require(isinstance(value, NavigationObject) and len(value.entries) == len(value))
-    clock = instant(as_of)
+    clock = navigation_instant(as_of)
     schema = value.get("schema")
     require(expected_schema is None or schema == expected_schema)
     directory = schema == "egohygiene.repository-dashboard-directory/v1"
@@ -984,7 +984,7 @@ def admission_module(metadata=None):
 
 def validate(files, directories, *, manifest_sha256, producer_commit, target_origin, target_base,
              navigation_directory=None, navigation_directory_sha256=None,
-             navigation_publications=None, navigation_publications_sha256=None):
+             navigation_publications=None, navigation_publications_sha256=None, navigation_as_of=None):
     require(isinstance(manifest_sha256, str) and HEX64.fullmatch(manifest_sha256)
             and isinstance(producer_commit, str) and HEX40.fullmatch(producer_commit))
     origin(target_origin)
@@ -1024,9 +1024,13 @@ def validate(files, directories, *, manifest_sha256, producer_commit, target_ori
         require(len(content) == row["size_bytes"] and sha256(content) == row["sha256"])
     public_names = {row["full_name"] for row in admission.public_document()["repositories"]
                     if row["visibility"] == "public"}
-    navigation = navigation_destinations(navigation_directory, navigation_directory_sha256, public_names, manifest["as_of"],
+    if navigation_as_of is not None:
+        require((navigation_directory is not None or navigation_publications is not None)
+                and navigation_instant(navigation_as_of) <= datetime.now(UTC))
+    navigation_clock = manifest["as_of"] if navigation_as_of is None else navigation_as_of
+    navigation = navigation_destinations(navigation_directory, navigation_directory_sha256, public_names, navigation_clock,
         expected_schema="egohygiene.repository-dashboard-directory/v1")
-    navigation |= navigation_destinations(navigation_publications, navigation_publications_sha256, public_names, manifest["as_of"],
+    navigation |= navigation_destinations(navigation_publications, navigation_publications_sha256, public_names, navigation_clock,
         expected_schema="egohygiene.website.repository-publications/v1")
     profile = Profile(manifest, site, public_names, navigation)
     by_file = {row["file"]: row for row in routes}
@@ -1121,6 +1125,7 @@ def main():
     parser.add_argument("--navigation-directory-sha256")
     parser.add_argument("--navigation-publications")
     parser.add_argument("--navigation-publications-sha256")
+    parser.add_argument("--navigation-as-of")
     try:
         args = parser.parse_args()
         source = local_path(args.archive or args.directory)
@@ -1138,6 +1143,7 @@ def main():
                 content = read_regular(navigation_path, MAX_FILE)
             navigation_inputs["navigation_" + kind] = content
             navigation_inputs["navigation_" + kind + "_sha256"] = checksum
+        navigation_inputs["navigation_as_of"] = args.navigation_as_of
         require(output != source and source not in output.parents and output not in source.parents)
         if args.archive:
             files, directories = input_archive(source, args.archive_sha256)

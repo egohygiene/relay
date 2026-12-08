@@ -148,6 +148,26 @@ class StaticIntakeNavigationTests(unittest.TestCase):
         intake.validate(files, set(), **args, navigation_publications=public,
                         navigation_publications_sha256=intake.sha256(public))
 
+    def test_navigation_assessment_is_separate_from_unchanged_model_clock(self):
+        directory = self.directory()
+        for key in ("catalog", "source_inventory"):
+            directory[key]["observed_at"] = "2026-12-08T00:20:00Z"
+        directory["entries"][0]["source_observation"]["observed_at"] = "2026-12-08T00:20:00Z"
+        raw = intake.encoded(directory)
+        self.link("https://akashic.egohygiene.io/intelligence/")
+        files = self.fixture.payload()
+        args = dict(manifest_sha256=intake.sha256(files["export-manifest.json"]), producer_commit=PRODUCER,
+            target_origin=ORIGIN,target_base=BASE,navigation_directory=raw,navigation_directory_sha256=intake.sha256(raw))
+        with self.assertRaises(ValueError): intake.validate(files, set(), **args)
+        manifest, unused = intake.validate(files, set(), **args,navigation_as_of="2026-12-08T00:30:00Z")
+        self.assertEqual(manifest["as_of"], intake.document(files["export-manifest.json"])["as_of"])
+        for clock in ("2026-12-08T00:19:59Z", "2099-01-01T00:00:00Z", "2026-02-31T00:30:00Z"):
+            with self.subTest(clock=clock), self.assertRaises(ValueError):
+                intake.validate(files,set(),**args,navigation_as_of=clock)
+        with self.assertRaises(ValueError):
+            intake.validate(files,set(),manifest_sha256=args["manifest_sha256"],producer_commit=PRODUCER,
+                target_origin=ORIGIN,target_base=BASE,navigation_as_of="2026-12-08T00:30:00Z")
+
 
 if __name__ == "__main__":
     unittest.main()

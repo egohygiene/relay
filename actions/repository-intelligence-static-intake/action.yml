@@ -38,6 +38,10 @@ inputs:
     description: Exact reviewed SHA-256 of navigation-publications; required together.
     required: false
     default: ""
+  navigation-as-of:
+    description: Optional independently reviewed UTC navigation assessment clock; defaults to the unchanged export model as-of and requires a selected navigation input.
+    required: false
+    default: ""
 outputs:
   review-directory:
     description: Local verified review directory, including manifest and intake receipt.
@@ -72,9 +76,13 @@ runs:
         INTAKE_NAVIGATION_DIRECTORY_SHA256: ${{ inputs.navigation-directory-sha256 }}
         INTAKE_NAVIGATION_PUBLICATIONS: ${{ inputs.navigation-publications }}
         INTAKE_NAVIGATION_PUBLICATIONS_SHA256: ${{ inputs.navigation-publications-sha256 }}
+        INTAKE_NAVIGATION_AS_OF: ${{ inputs.navigation-as-of }}
       run: |
         set -euo pipefail
         navigation_arguments=()
+        if [[ -n "$INTAKE_NAVIGATION_AS_OF" ]]; then
+          navigation_arguments+=(--navigation-as-of "$INTAKE_NAVIGATION_AS_OF")
+        fi
         if [[ -n "$INTAKE_NAVIGATION_DIRECTORY" || -n "$INTAKE_NAVIGATION_DIRECTORY_SHA256" ]]; then
           navigation_arguments+=(--navigation-directory "$INTAKE_NAVIGATION_DIRECTORY" --navigation-directory-sha256 "$INTAKE_NAVIGATION_DIRECTORY_SHA256")
         fi
