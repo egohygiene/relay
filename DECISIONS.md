@@ -37,6 +37,10 @@ Do not rewrite historical context to fit current understanding. Amend a record f
 
 ## Index
 
+New proposals and the preserved historical index are listed in
+[docs/decisions](docs/decisions/README.md). ADR-0011 is proposed; the historical
+records below keep their recorded disposition.
+
 - ADR-0001: Package reusable behavior outside templates
 - ADR-0002: Default to least-privilege permissions
 - ADR-0003: Require immutable references in consumer workflows

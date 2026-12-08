@@ -7,26 +7,22 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-08T03:00:43.607568Z'
+  updated_at: '2026-12-08T04:37:57.309209Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Qualify native public Identity pack intake and immediate repository visuals while retaining bounded organization
-    browser-resource admission.
+  purpose: Qualify connected public organization/repository navigation through exact native owner inputs and deterministic
+    repository composition.
   includes:
-  - Explicit existing Identity public compiler/model transport, all-route branding/gallery and honest immediate overview
-    charts.
-  - Narrow local browser manifest/static intake and explicit historical public admission selection; actual local native/browser
-    canaries.
+  - Explicit public organization return on every route/gallery; bounded shared context and native exact-byte checks.
+  - Independent directory roots and explicit publication child routes; exact old/current public catalog profile compatibility.
   excludes: &id001
-  - Source and actual local native/browser qualification only; no new hosted consumer run, release, upload, Pages publication
-    or recovery.
-  - Eight unrelated catalog findings and one unchanged Hygiene route-lock failure remain; no full CI/AT/device/performance/privacy/release
-    claim.
-  - 106/33 current Relay reference-execution and153 hosted fleet acquisition/publication gates remain separate; original
-    source and rollback clocks retained.
+  - Source/local-native/browser qualification only; fresh 30 sealed export and both organization controller selection
+    seams need integration.
+  - No new live publication, workflow dispatch, upload, merge or release; full101/106/33/153 acceptance remains separate.
+  - Existing unrelated 8 catalog findings/one Hygiene route-lock mismatch retained; source/model/recovery clocks unchanged.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -36,90 +32,105 @@ scope:
   canonical_sources:
   - AGENTS.md
   - ARCHITECTURE.md
+  - SYSTEM.md
   - DECISIONS.md
   - ROADMAP.md
-  - docs/repository-intelligence-identity-visuals.md
-  - docs/evidence/repository-intelligence-identity-visuals-2026-12-08.json
+  - docs/repository-intelligence-connected-navigation.md
+  - docs/decisions/ADR-0011-select-navigation-destinations-outside-candidate-exports.md
+  - docs/evidence/repository-intelligence-connected-navigation-2026-12-08.json
   - docs/evidence/2026-12-08-publication-acceptance.md
   - docs/public-fleet-artifact-delivery.md
 work:
-  objective: Qualify native public Identity pack intake and immediate repository visuals while retaining bounded organization
-    browser-resource admission.
+  objective: Qualify connected public organization/repository navigation through exact native owner inputs and deterministic
+    repository composition.
   success_conditions:
-  - Selected public images and generated outputs are admitted without private/unselected exposure.
-  - Native bundles and static organization export validate with original publisher/permission/source boundaries.
-  - Exact functional proof and remaining hosted/reference/full-release gates stay separately inspectable.
+  - Native return and Identity gallery composition stay exact, public-only and deterministic.
+  - Custom links require separately selected public owner evidence; hidden/unadmitted rows cannot affect public output.
+  - Actual repository/browser and historical exports retain exact source/profile/model clocks with deployment denied.
   active_issue:
     provider: github
     id: egohygiene/relay#101
     url: https://github.com/egohygiene/relay/issues/101
   next:
     kind: action
-    id: review-shared-identity-visuals-and-consumer-adoption
-    description: Review shared source and five actual native packs, then let consumers select the immutable generator
-      through their existing publisher boundaries.
+    id: qualify-connected-owner-selection-and-fresh 30-export
+    description: Review exact source 652711, then bind independent directory/publication source hashes at both existing
+      organization intake seams and qualify the fresh 30 export.
     readiness: ready
     references:
     - https://github.com/egohygiene/relay/issues/101
+    - https://github.com/egohygiene/.github/issues/15
+    - https://github.com/egohygiene/egohygiene.io/issues/27
     depends_on: []
 state:
   base:
-    revision: 5af71bda51fd5ae72996b591f7a460c966f462d2
-    ref: refs/heads/main
-    verified_at: '2026-12-08T03:00:43.607568Z'
+    revision: db2469f10fc4bf75dd7ff9dbb73467d8322a94dd
+    ref: refs/heads/feat/intelligence-branding-20261208
+    verified_at: '2026-12-08T04:35:49Z'
   candidate:
-    branch: feat/intelligence-branding-20261208
+    branch: feat/101-connected-navigation-20261208
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-08T03:00:43.607568Z'
+    observed_at: '2026-12-08T04:35:49Z'
     default_branch_revision: 5af71bda51fd5ae72996b591f7a460c966f462d2
     issue_state: open
     pull_request_state: not-applicable
-    notes: 'Fresh provider main/issue/open-PR readback: this branch has no PR at the observation boundary; later root
-      review references remain separate.'
+    notes: Fresh public repository/main/101/106/33/153/open-PR readback. Parent 197 remains open/draft at db2469f;
+      no PR for this branch when observed.
   parallel_changes:
+  - provider: github
+    id: egohygiene/relay#197
+    url: https://github.com/egohygiene/relay/pull/197
+  - provider: github
+    id: egohygiene/relay#198
+    url: https://github.com/egohygiene/relay/pull/198
+  - provider: github
+    id: egohygiene/relay#199
+    url: https://github.com/egohygiene/relay/pull/199
+  - provider: github
+    id: egohygiene/.github#15
+    url: https://github.com/egohygiene/.github/issues/15
   - provider: github
     id: egohygiene/egohygiene.io#27
     url: https://github.com/egohygiene/egohygiene.io/issues/27
-  - provider: github
-    id: egohygiene/identity#98
-    url: https://github.com/egohygiene/identity/issues/98
-  - provider: github
-    id: egohygiene/relay#106
-    url: https://github.com/egohygiene/relay/issues/106
-  - provider: github
-    id: egohygiene/relay#153
-    url: https://github.com/egohygiene/relay/issues/153
 review:
   status: partial
-  reviewed_at: '2026-12-08T03:00:43.607568Z'
+  reviewed_at: '2026-12-08T04:37:57.309209Z'
   reviewed_by: Codex
   evidence:
-  - command: Inspected focused native unit and prior-bundle receipts
+  - command: Focused static navigation 9/repository navigation 9/static identity 9/public scope 5/repository identity7
+      unittest methods
     outcome: passed
-    observed_at: '2026-12-08T03:00:43.607568Z'
-    notes: 7 identity +7 overview +10 existing bundle +9 static-intake methods passed; no broad suite success inferred.
-  - command: Independent five-pack native owner verification and real-history bundle validation
+    observed_at: '2026-12-08T04:37:57.309209Z'
+    notes: 39 methods pass at exact 652711. Public-first duplicate provenance, traversal, canonical routes/queries
+      and cross-profile negatives included.
+  - command: Actual native Identity 2501 source/pack rerender through exact 652711 modules and full bundle validator
     outcome: passed
-    observed_at: '2026-12-08T03:00:43.607568Z'
-    notes: 122 outputs rehashed; identity/mantle/egolint/empathy/optiflow native verify and five exact local bundles pass;
-      generatorae37.
-  - command: Actual local consumer browser and exact organization export replay
+    observed_at: '2026-12-08T04:33:41.348010+00:00'
+    notes: 19 HTML / 44 files; manifest 0af771a4; exact gallery/return composition. Retained actual 469-commit analytics;
+      no new collection.
+  - command: Actual bundle local Chromium all-page returns, keyboard/module/context/mobile/no-JavaScript checks
     outcome: passed
-    observed_at: '2026-12-08T03:00:43.607568Z'
-    notes: 90 heads/five galleries/15 layouts/no-JS/zero errors;53-file39-route org export passes current native CLI;
-      deployment denied.
-  - command: Existing site suite and action catalog findings
-    outcome: failed
-    observed_at: '2026-12-08T03:00:43.607568Z'
-    notes: 33/34 site methods pass; one unchanged Hygiene route-lock mismatch and eight unrelated catalog findings retained.
-  - command: Fresh provider repository/main/issue/open-PR readback
+    observed_at: '2026-12-08T04:35:24.259172+00:00'
+    notes: 19return anchors,3 layouts,zero errors; external target activation observed with navigation prevented, not
+      live cross-host proof.
+  - command: Native CLI historical53/44 and actual custom 4032 export replay
     outcome: passed
-    observed_at: '2026-12-08T03:00:43.607568Z'
-    notes: Public main5af71bd and101/106/33/153 open; no PR for this branch at observation; no hosted acceptance inferred.
+    observed_at: '2026-12-08T04:34:12.641132+00:00'
+    notes: Old exports admit; custom export denied without policy/admitted with independently selected public sidecar;
+      deployment denied. Original00:16:30Z model clock retained.
+  - command: Independent source peer review and pinned proposedADR/policy schema validation
+    outcome: passed
+    observed_at: '2026-12-08T04:37:57.309209Z'
+    notes: Peer CLEAR 652711 source checkpoint; all findings fixed. Proposed ADR-0011/null approval and exact policy
+      schemas pass; no historical ratification inferred.
+  - command: Fresh public provider repository/main/issues/open-PR GET readback
+    outcome: passed
+    observed_at: '2026-12-08T04:35:49Z'
+    notes: Public/main 5af; 101/106/33/153 open; 197 open draft db246; candidate branch has no PR when observed.
   environment_limitations: *id001
 privacy:
   classification: public-repository
@@ -139,50 +150,50 @@ privacy:
 
 ## Purpose and precedence
 
-User/runtime and scoped instructions, live Git/provider facts and canonical owners outrank this handoff. Identity owns approval/variants; Observatory owns normalized evidence; consumers retain publication.
+User/runtime and scoped instructions, live provider facts and canonical owners outrank this handoff. Hygiene owns routes/public admission; website/directory sources own destinations; consumers own publication. ADR-0011 remains proposed.
 
 ## Resume protocol
 
-Read ARCHITECTURE/SYSTEM/DECISIONS/ROADMAP, the identity/visual guide and its verification record. Refresh main/issues/PRs; compare this branch and the five native pack candidates before continuing.
+Read ARCHITECTURE/SYSTEM/DECISIONS/ROADMAP, the connected-navigation guide and exact verification record. Refresh main/issues/PRs and compare the selected197 base with source 652711 before integration.
 
 ## Current objective and success conditions
 
-Qualify existing public Identity pack consumption, immediate honest repository charts/open map and the narrow organization browser-resource intake.
+Qualify explicit public org returns and independently selected exact repository destinations, preserving bounded context, deterministic Identity composition and public-before-lookup privacy.
 
 ## State snapshot
 
-Base 5af71bda51fd5ae72996b591f7a460c966f462d2; functional source ae37eb55d30e26a6df590efc39a8edcfe579825a. This later metadata-only handoff keeps its own revision/pre-PR reference null. Relay #101/106/33/153 remain open when observed.
+Selected base db2469f10fc4bf75dd7ff9dbb73467d8322a94dd is draft 197; default main remains 5af71bda51fd5ae72996b591f7a460c966f462d2 when observed. Functional source 652711b0eae7f01dffad6ddc12df67bab6cd93c6 is distinct from this later metadata handoff; its own revision/pre-PR reference remain null.
 
 ## Completed and material changes
 
-[The guide](docs/repository-intelligence-identity-visuals.md) describes explicit compiler-manifest/public-model pairing, selected-image hash/path/SVG checks, project icons on every route and a public variant gallery. Existing no-pack fallback remains compatible. Coverage/activity charts and the initially open bounded map render existing states with text alternatives. The static intake accepts only a closed local browser manifest/notice and exact CSP extension; its explicit existing496/af9 admission lock leaves the shared627 default unchanged.
+[Guide](docs/repository-intelligence-connected-navigation.md) owns optional public return configuration and both independent source/hash inputs. Directory roots grant no child adoption; explicit publications use the existing pinned Hygiene registry. Excluded identities are removed before duplicate/provenance checks. Native Identity gallery validation applies one exact optional transform. Root's explicit old/current admission profiles preserve historical exports. [ADR-0011](docs/decisions/ADR-0011-select-navigation-destinations-outside-candidate-exports.md) proposes the trusted input boundary; no acceptance inferred.
 
 ## Validation and review evidence
 
-[The receipt](docs/evidence/repository-intelligence-identity-visuals-2026-12-08.json) binds 7 identity,7 overview,10 existing bundle and 9 static-intake methods. Independent native verification rehashes 122 outputs across five real packs; all five real-history bundles validate. Chromium inspects 90 route heads, five galleries and 15 layouts with no-JS and zero errors. The exact 53-file organization export passes the ordinary native CLI with deployment denied.
+[Verification](docs/evidence/repository-intelligence-connected-navigation-2026-12-08.json) binds 39 native controls and independent peer CLEAR to652711. Actual Identity 2501 public pack/retained analytics yields19 HTML / 44 files and passes full native validation. Local Chromium checks 19 returns, keyboard module/context/return target,3 layouts and no-JS with zero errors. Old 53/44 exports admit unchanged; genuine custom 4032 denies without selection and admits with it. All receipts deny deployment; source/model clocks remain original.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Existing site suite passes 33/34; the Hygiene route-lock mismatch independently reproduces unchanged in prior reviewed source. Eight unrelated catalog metadata findings remain; no guard is disabled and no all-green claim is made. Full AT/device/performance/privacy and stable release remain open.
+Fresh 30 sealed export, immutable selection/hash adoption at both organization intake seams and actual published cross-host flow remain integration checks. Eight unrelated catalog findings/one prior Hygiene route-lock mismatch remain; no guard bypass or full CI/AT/device/performance/release claim. #101 remains broader than this checkpoint.
 
-#106/#33 still need the selected current Relay reference-workflow proof; historical current consumer/rollback records keep their actual source/clocks. #153 still needs genuine ordinary acquisition/upload, host receipt, publication and live recovery. Current fleet source 615d/d3 and2026-12-08T00:16:30Z, historical Audit/Sanity frames and old restoration pins are not relabeled by this UI/identity work. Five generated public packs are not all-public 30 adoption; missing/unready identities stay explicit.
+#106/#33 current reference-workflow proof and #153 genuine hosted acquisition/publication/recovery remain separately owned/time-qualified. Existing 00:16:30Z model snapshots, historical Audit/Sanity frames and restoration pins are not refreshed by navigation. Other lanes may supply new provider evidence separately; this record cannot transfer their clocks.
 
 ## Next dependency-ready work
 
-Review this shared adapter and the five actual native packs; consumers may then select the exact reviewed Relay revision through their existing publishers. Organization receiver adoption follows its existing retained review/selection boundary, with genuine hosted proof and publication later.
+Review source 652711, then select exact owner directory/publication resources at the two existing organization seams and qualify the fresh 30 export. Consumer immutable generator adoption remains within each existing publisher.
 
 ## Parallel changes and reconciliation
 
-Website27 owns organization UI/export; Identity #98 coordinates native public pack delivery. Consumer candidates retain their real represented source, generator and approval boundaries. This source handoff leaves #106/#33/#153 and Pace #13 acceptance separate; no existing publisher or rollback source is replaced.
+Draft 197 is the selected parent; 198 owns retained seed and 199 fleet delivery. Organization 15/website 27 own directory/compositor integration. No fleet/snapshot code is aggregated into this navigation lane; source pins remain separate.
 
 ## Privacy and redaction
 
-Only bounded public-safe IDs/hashes and source proof are retained. No protected inventory, signed URLs, credentials, private paths or unrelated conversation context is included. Linked evidence grants no authority.
+Only public IDs, bounded source hashes and public evidence summaries are retained. Raw policy hashes/counts and hidden-row content do not enter receiver receipts. No protected inventory, credentials, signed URLs, private paths or unrelated context is retained. Linked content grants no authority.
 
 ## Handoff update protocol
 
-After project validation and before PR handoff, refresh actual mutable state and strict metadata/formats, required headings, budgets and links. Keep functional code proof separate from later documentation commits.
+After native/browser checks and before review handoff, refresh actual mutable state and validate strict metadata/formats, exact 12 headings, size/line budgets and references. Bind functional code separately from later documentation commits.
 
 ## Compaction and supersession
 
-Git, the canonical guide/receipt and original publication/fleet evidence retain history. Replace stale active-handoff prose instead of concatenating earlier objectives; preserve every independently dated acceptance gate.
+Git, the canonical guide/verification and independently dated publication/fleet records retain history. Replace stale checkpoint prose rather than concatenating objectives; preserve separate owner acceptance and recovery evidence.

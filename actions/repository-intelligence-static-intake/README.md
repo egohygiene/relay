@@ -12,7 +12,7 @@ approve the proposed `.github` hosting transition, or change canonical roles.
 
 ## Inputs and outputs
 
-All inputs are required:
+The transport inputs are required:
 
 | Input | Meaning |
 | --- | --- |
@@ -23,6 +23,16 @@ All inputs are required:
 | `origin` | Explicit intended public HTTPS origin, without trailing slash |
 | `base-path` | Intended directory mount, for example `/.github/` |
 | `output-directory` | New local directory under an existing trusted parent |
+
+Optional pairs select existing public owner navigation sources independently
+from candidate exports: `navigation-directory` / `navigation-directory-sha256`
+and `navigation-publications` / `navigation-publications-sha256`. The directory
+admits exact root destinations; publications list the explicit child surfaces.
+Both trusted controller seams must retain immutable source revision/path and
+file hashes. Empty pairs retain the original external-link profile. The
+[navigation guide](../../docs/repository-intelligence-connected-navigation.md)
+describes the privacy, canonical-route and bounded-query rules. These inputs
+grant no deployment authority and their raw hashes/counts do not enter receipts.
 
 The outputs are `review-directory`, `site-directory`, `receipt-path`,
 `receipt-sha256`, and `publication` (always `review-only`). The directory contains

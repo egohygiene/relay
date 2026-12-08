@@ -59,6 +59,12 @@ in [`SEMANTIC_RELEASE.md`](SEMANTIC_RELEASE.md).
 
 ## Compose Intelligence into an existing site
 
+Public consumers may select an explicit `organization-dashboard-url` to add
+an organization return on every Intelligence page. The
+[connected-navigation guide](docs/repository-intelligence-connected-navigation.md)
+also describes independently selected directory/publication inputs for exact
+custom-host links in the existing organization static intake.
+
 ```yaml
 - name: Checkout complete history
   uses: actions/checkout@<full-commit-sha>

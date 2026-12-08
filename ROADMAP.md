@@ -231,6 +231,18 @@ This track turns the validated organization read model into a low-cognitive-load
 repository story. It is additive to the release-automation quest line above and
 follows the dependency order defined in Relay issue #27.
 
+**Connected navigation source checkpoint (2026-12-07 America/New_York):**
+Functional `652711b0` adds explicit public organization returns, shared bounded
+context and exact independently selected custom-host destinations through the
+existing receiver. The [guide](docs/repository-intelligence-connected-navigation.md)
+and [proposed ADR-0011](docs/decisions/ADR-0011-select-navigation-destinations-outside-candidate-exports.md)
+describe the source-selection trust boundary. The
+[verification record](docs/evidence/repository-intelligence-connected-navigation-2026-12-08.json)
+retains 39 focused native controls, an actual Identity source/pack bundle,
+bounded browser checks and old 44/53/custom export replays. Fresh 30 sealed export
+and both organization controller input-selection seams are later integration
+checks; full #101/#106/#33/#153 acceptance and publication remain separate.
+
 **Identity/visual source checkpoint (2026-12-07 America/New_York):**
 [Relay #101](https://github.com/egohygiene/relay/issues/101) now has a bounded
 [public Identity/visual adapter](docs/repository-intelligence-identity-visuals.md)

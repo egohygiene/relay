@@ -8,6 +8,10 @@ All notable changes to Relay are documented in this file. The format follows
 
 ### Added
 
+- Optional public organization returns with bounded repository/view/query
+  context, exact Identity gallery composition, and independently selected
+  directory/publication destinations in the existing static intake. Explicit
+  old/current public catalog profiles preserve historical export admission.
 - Explicit public native Identity compiler/model consumption with selected logo
   variants, all-route project browser icons and a keyboard-accessible asset gallery.
 - Immediate source-derived repository coverage/activity charts and a fitted,
