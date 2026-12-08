@@ -13,7 +13,7 @@ Other consumers keep their existing direct builder/Compare action integration.
 
 After reviewing the exact source branch and action pins, select the registered
 workflow with `artifact-mode: snapshot-seed`. The existing retention-days input
-remains bounded from1 through90. The trusted policy job has no token permissions
+remains bounded from 1 through 90. The trusted policy job has no token permissions
 and rejects unknown modes, private/non-Relay callers and untrusted events before
 checkout or source lookup. It captures one UTC clock inside the actual attempt.
 
@@ -48,7 +48,7 @@ the existing data-only fleet action. `fleet-request-json` is one closed
 invocation envelope with exact string fields `plan_json`, `plan_sha256` and
 `as_of`. It uses the caller's existing read-only token through the action's
 default; no additional secret or cross-repository credential is introduced.
-The wrapper prevents exceeding GitHub's25-input dispatch limit while preserving
+The wrapper prevents exceeding GitHub's 25-input dispatch limit while preserving
 the action's original file-plan interface.
 
 Select only the successful seed attempt's actual source SHA, artifact ID, ZIP
@@ -94,8 +94,37 @@ The corrected source selects
 `.cache/repository-intelligence-seed-site/intelligence`. A regression now calls
 the real builder path validator on the workflow's configured directories and
 proves the failed prior value is rejected. The original guard and failed
-attempt remain unchanged. A later successful run must supply its own actual
-source, clocks and ordinary artifact IDs; it cannot reuse this failure as proof.
+attempt remain unchanged; the successful retry below has its own source, clock
+and ordinary artifact identities.
+
+## Verified actual retained seed
+
+Actual manual [run 47986805057/1](https://github.com/egohygiene/relay/actions/runs/47986805057)
+succeeded at source `ed18ef48da6a943c50ff4797a2b41da9d1755d99`. The source
+observation and retention clock is `2026-12-08T04:28:27Z`. The ordinary snapshot
+artifact is ID `16135970225`; the independent Compare/upload receipt is
+ID `16135561811`. Both original ZIP byte counts and SHA-256 values match
+GitHub's actual provider metadata. The [bounded public evidence](evidence/snapshot-seed-provider-success-2026-12-08.json)
+records the exact real run, jobs, source, artifact identities and expiry clocks.
+
+The snapshot ZIP contains exactly the three files specified above. Replaying
+its original projection through the byte-verified `db2469f` native admission,
+runtime and normalizer reproduces its snapshot exactly. The canonical snapshot
+SHA-256 is `fc632b367c281f5d4c5de766063800307569cc3438ba6eb0b5ed8d022d722b06`;
+the manifest SHA-256 is
+`05e70023633213919f9d530c6bd73858aa0cd5f173d03d5956728386f38c15c7`.
+The native boundary also matches the separate uploaded receipt. Complementary
+pinned Hygiene public-catalog admission confirms the selected public Relay
+repository; that admission is not embedded in the snapshot manifest.
+
+This proves one retained seed and a successful ordinary upload. The receipt's
+comparison status remains `unavailable` with a missing baseline, as requested.
+The snapshot truthfully keeps canonical `record_status: unknown`: Git and
+history are current partial collections, while seven domains remain uncollected.
+Its eight Git events do not establish complete repository or organization health.
+The actual source is the candidate branch; this artifact does not qualify the
+website's canonical-main producer selector, which remains unchanged. Full
+#152 acceptance and live website integration remain separate.
 
 Decision impact: reference existing Relay ADR0007/0010 and the existing
 snapshot retention/Compare artifact contracts. ADR not required: this connects
