@@ -503,6 +503,10 @@ consumer commit timestamp, or to an explicit `as-of` input, so identical
 normalized inputs produce byte-identical bundles. A moving reusable-workflow
 ref retains its resolved commit but is marked non-immutable; a direct moving or
 local ref never fabricates a commit.
+An explicit immutable Relay action ref identifies the actual generator even
+inside a differently pinned or mutable wrapper workflow. The wrapper's actual
+identity remains separate provider run and workflow evidence. Canonical Relay
+workflow resolution remains the fallback when no immutable action ref exists.
 
 The projection metadata records the intended `/intelligence/` subtree and
 `deployment_authority: consumer`; it is not evidence that Pages was deployed.

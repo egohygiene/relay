@@ -88,5 +88,65 @@
   "earlier_attempts": [
     "Default environment jsonschema4.26 correctly failed exact runtime guard; existing pinned4.23 environment passed.",
     "Local browser harness needed narrower orientation selectors and case normalization; no application bytes were changed."
-  ]
+  ],
+  "latest_checked_at": "2026-12-08T14:08:29Z",
+  "hosted_compare_attempt": {
+    "run_id": 48075731740,
+    "run_attempt": 1,
+    "source_commit": "d31c5eac8d98d40204c88016028415c759a92f7f",
+    "workflow_ref": "egohygiene/relay/.github/workflows/repository-intelligence.yml@refs/heads/main",
+    "job_id": 147510200746,
+    "created_at": "2026-12-08T13:57:00Z",
+    "policy_observed_at": "2026-12-08T13:57:07Z",
+    "status": "completed",
+    "conclusion": "failure",
+    "failed_stage": "source acquisition",
+    "specific_acquisition_cause": "unknown",
+    "baseline_selection": "passed",
+    "comparison": "skipped",
+    "artifact_count": 0,
+    "limits": "No after snapshot/comparison/preview can be attributed to this failed attempt."
+  },
+  "provenance_correction": {
+    "functional_revision": "ed6c596d461aa7b8da18d73f948e8e49f3d7e761",
+    "actual_action_pin_before": "db2469f10fc4bf75dd7ff9dbb73467d8322a94dd",
+    "incorrect_generator_before": "d31c5eac8d98d40204c88016028415c759a92f7f",
+    "old_actual_shell_failures_reproduced": 4,
+    "focused_methods_passed": 31,
+    "schema_and_composer_unchanged": true,
+    "workflow_context_bindings_unchanged": true,
+    "canonical_workflow_fallback_preserved": true,
+    "local_native_replay": {
+      "consumer_source": "7c5fe2b5e06d88fbf3c88fc5df61cab5b473b4c9",
+      "wrapper_source": "d31c5eac8d98d40204c88016028415c759a92f7f",
+      "wrapper_ref": "egohygiene/relay/.github/workflows/repository-intelligence.yml@refs/heads/main",
+      "generator_source": "ed6c596d461aa7b8da18d73f948e8e49f3d7e761",
+      "original_hosted_pair_byte_equal": true,
+      "full_bundle_validation": "passed before and after composition",
+      "comparison_sha256": "7b6522d3f8b68d37cbe7aaf69c079d25ecd01f9dbf769e67a10af14d06643a62",
+      "changed_payload_paths": [
+        "build-manifest.json",
+        "compare/index.html"
+      ],
+      "other_payload_files_unchanged": 28,
+      "mismatched_generator_denials": 2,
+      "denied_attempts_preserved_all_bytes": true,
+      "composed_manifest_sha256": "fe71c9ddcdc9cf63ef6d59e45755b4ebade248b649f4e2a4d5266b2aff299777",
+      "composed_bundle_sha256": "99d719770d07e171ae417439af3040dd4069f5aa4ada1fd64b10d80f0d5b502c",
+      "browser": {
+        "status": "passed",
+        "version": "151.0.7922.173",
+        "check_groups": 5,
+        "viewport_widths": [
+          1440,
+          768,
+          390
+        ],
+        "errors": 0,
+        "keyboard_and_no_javascript": true,
+        "all_sealed_bytes_unchanged": true
+      }
+    },
+    "hosted_retry": "not yet run; source, original clock, comparison digest and artifact identities must come from that actual attempt"
+  }
 }
