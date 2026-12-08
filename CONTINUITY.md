@@ -7,26 +7,24 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-08T03:00:43.607568Z'
+  updated_at: '2026-12-08T04:16:38.357119Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Qualify native public Identity pack intake and immediate repository visuals while retaining bounded organization
-    browser-resource admission.
+  purpose: Connect one genuine normalized public snapshot seed to the existing registered artifact-only Relay workflow.
   includes:
-  - Explicit existing Identity public compiler/model transport, all-route branding/gallery and honest immediate overview
-    charts.
-  - Narrow local browser manifest/static intake and explicit historical public admission selection; actual local native/browser
-    canaries.
+  - Explicit default-compatible site/snapshot-seed/fleet invocation modes, bounded read-only carrier gates, ordinary
+    snapshot and fleet uploads.
+  - Exact existing builder/Compare and fleet action pins, source-clock separation, current local contract and failure
+    controls.
   excludes: &id001
-  - Source and actual local native/browser qualification only; no new hosted consumer run, release, upload, Pages publication
-    or recovery.
-  - Eight unrelated catalog findings and one unchanged Hygiene route-lock failure remain; no full CI/AT/device/performance/privacy/release
-    claim.
-  - 106/33 current Relay reference-execution and153 hosted fleet acquisition/publication gates remain separate; original
-    source and rollback clocks retained.
+  - No merge, release, Pages upload, deployment, private/cross-organization lookup or new default-branch write.
+  - A first seed has no prior Compare baseline; two-snapshot/live Compare and full152 acceptance remain open.
+  - Candidate-branch artifacts cannot qualify the website canonical-main producer requirement; no guard relaxation.
+  - Existing eight catalog findings and106/33 current reference/fleet publication gates retain their original proof
+    clocks.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -38,88 +36,82 @@ scope:
   - ARCHITECTURE.md
   - DECISIONS.md
   - ROADMAP.md
-  - docs/repository-intelligence-identity-visuals.md
-  - docs/evidence/repository-intelligence-identity-visuals-2026-12-08.json
-  - docs/evidence/2026-12-08-publication-acceptance.md
-  - docs/public-fleet-artifact-delivery.md
+  - .github/workflows/repository-intelligence.yml
+  - docs/repository-intelligence-snapshot-seed.md
+  - docs/repository-intelligence-compare-artifact.md
+  - docs/repository-intelligence-snapshot-retention.md
+  - https://github.com/egohygiene/relay/issues/152
 work:
-  objective: Qualify native public Identity pack intake and immediate repository visuals while retaining bounded organization
-    browser-resource admission.
+  objective: Connect one genuine normalized public snapshot seed to the existing registered artifact-only Relay
+    workflow.
   success_conditions:
-  - Selected public images and generated outputs are admitted without private/unselected exposure.
-  - Native bundles and static organization export validate with original publisher/permission/source boundaries.
-  - Exact functional proof and remaining hosted/reference/full-release gates stay separately inspectable.
+  - Default site workflow remains equivalent; unsupported/private/untrusted artifact mode fails before checkout.
+  - A manual seed uses actual native source, one run clock and real ordinary snapshot/receipt uploads; no invented
+    provider identity.
+  - Fleet transport reuses exact retained inputs while publication and canonical-main qualification remain separate.
   active_issue:
     provider: github
-    id: egohygiene/relay#101
-    url: https://github.com/egohygiene/relay/issues/101
+    id: egohygiene/relay#152
+    url: https://github.com/egohygiene/relay/issues/152
   next:
     kind: action
-    id: review-shared-identity-visuals-and-consumer-adoption
-    description: Review shared source and five actual native packs, then let consumers select the immutable generator
-      through their existing publisher boundaries.
+    id: qualify-ordinary-snapshot-seed
+    description: Review and push the candidate, then let root dispatch the existing read-only artifact workflow
+      and inspect its actual run and ordinary uploads.
     readiness: ready
     references:
-    - https://github.com/egohygiene/relay/issues/101
+    - https://github.com/egohygiene/relay/issues/152
+    - https://github.com/egohygiene/relay/issues/153
     depends_on: []
 state:
   base:
-    revision: 5af71bda51fd5ae72996b591f7a460c966f462d2
-    ref: refs/heads/main
-    verified_at: '2026-12-08T03:00:43.607568Z'
+    revision: db2469f10fc4bf75dd7ff9dbb73467d8322a94dd
+    ref: refs/heads/feat/intelligence-branding-20261208
+    verified_at: '2026-12-08T04:16:38.357119Z'
   candidate:
-    branch: feat/intelligence-branding-20261208
+    branch: feat/152-retained-seed-20261208
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-08T03:00:43.607568Z'
+    observed_at: '2026-12-08T04:16:38.357119Z'
     default_branch_revision: 5af71bda51fd5ae72996b591f7a460c966f462d2
     issue_state: open
     pull_request_state: not-applicable
-    notes: 'Fresh provider main/issue/open-PR readback: this branch has no PR at the observation boundary; later root
-      review references remain separate.'
+    notes: Native provider readback confirms main5af and no PR for this candidate. Parent197 remains a separate
+      draft; actual hosted seed/fleet execution has not occurred in this checkpoint.
   parallel_changes:
   - provider: github
-    id: egohygiene/egohygiene.io#27
-    url: https://github.com/egohygiene/egohygiene.io/issues/27
-  - provider: github
-    id: egohygiene/identity#98
-    url: https://github.com/egohygiene/identity/issues/98
-  - provider: github
-    id: egohygiene/relay#106
-    url: https://github.com/egohygiene/relay/issues/106
+    id: egohygiene/relay#197
+    url: https://github.com/egohygiene/relay/pull/197
   - provider: github
     id: egohygiene/relay#153
     url: https://github.com/egohygiene/relay/issues/153
+  - provider: github
+    id: egohygiene/egohygiene.io#27
+    url: https://github.com/egohygiene/egohygiene.io/issues/27
 review:
   status: partial
-  reviewed_at: '2026-12-08T03:00:43.607568Z'
+  reviewed_at: '2026-12-08T04:16:38.357119Z'
   reviewed_by: Codex
   evidence:
-  - command: Inspected focused native unit and prior-bundle receipts
+  - command: python -m unittest discover -s tests -p test_repository_intelligence_artifact_modes.py
     outcome: passed
-    observed_at: '2026-12-08T03:00:43.607568Z'
-    notes: 7 identity +7 overview +10 existing bundle +9 static-intake methods passed; no broad suite success inferred.
-  - command: Independent five-pack native owner verification and real-history bundle validation
+    observed_at: '2026-12-08T04:16:38.357119Z'
+    notes: Seven mode/trust/retention/default/upload gates; local control metadata only, not hosted evidence.
+  - command: python -m unittest discover -s tests -p test_repository_intelligence_workflow.py and test_repository_intelligence_workflow_gates.py
     outcome: passed
-    observed_at: '2026-12-08T03:00:43.607568Z'
-    notes: 122 outputs rehashed; identity/mantle/egolint/empathy/optiflow native verify and five exact local bundles pass;
-      generatorae37.
-  - command: Actual local consumer browser and exact organization export replay
-    outcome: passed
-    observed_at: '2026-12-08T03:00:43.607568Z'
-    notes: 90 heads/five galleries/15 layouts/no-JS/zero errors;53-file39-route org export passes current native CLI;
-      deployment denied.
-  - command: Existing site suite and action catalog findings
+    observed_at: '2026-12-08T04:16:38.357119Z'
+    notes: 12 existing contract methods plus seven exact authority/order/failure controls.
+  - command: python scripts/validate_actions.py
     outcome: failed
-    observed_at: '2026-12-08T03:00:43.607568Z'
-    notes: 33/34 site methods pass; one unchanged Hygiene route-lock mismatch and eight unrelated catalog findings retained.
-  - command: Fresh provider repository/main/issue/open-PR readback
-    outcome: passed
-    observed_at: '2026-12-08T03:00:43.607568Z'
-    notes: Public main5af71bd and101/106/33/153 open; no PR for this branch at observation; no hosted acceptance inferred.
+    observed_at: '2026-12-08T04:16:38.357119Z'
+    notes: Same eight preexisting SPDX/discovery findings; no new mode permission/catalog finding.
+  - command: Actual registered workflow execution and ordinary artifact acquisition
+    outcome: not-run
+    observed_at: '2026-12-08T04:16:38.357119Z'
+    notes: Root must review/push source and dispatch; no run/artifact/provider receipt is fabricated.
   environment_limitations: *id001
 privacy:
   classification: public-repository
@@ -139,50 +131,48 @@ privacy:
 
 ## Purpose and precedence
 
-User/runtime and scoped instructions, live Git/provider facts and canonical owners outrank this handoff. Identity owns approval/variants; Observatory owns normalized evidence; consumers retain publication.
+User/runtime and scoped instructions, verified Git/provider facts and canonical owners outrank this handoff. It grants no merge or publication authority.
 
 ## Resume protocol
 
-Read ARCHITECTURE/SYSTEM/DECISIONS/ROADMAP, the identity/visual guide and its verification record. Refresh main/issues/PRs; compare this branch and the five native pack candidates before continuing.
+Read the seed guide, existing Compare/retention contracts and exact action pins. Refresh parent197, issue152 and the candidate before any provider operation.
 
 ## Current objective and success conditions
 
-Qualify existing public Identity pack consumption, immediate honest repository charts/open map and the narrow organization browser-resource intake.
+Connect one genuine normalized public snapshot seed to the existing registered artifact-only Relay workflow. Preserve ordinary uploads separately from canonical data, comparison and deployment.
 
 ## State snapshot
 
-Base 5af71bda51fd5ae72996b591f7a460c966f462d2; functional source ae37eb55d30e26a6df590efc39a8edcfe579825a. This later metadata-only handoff keeps its own revision/pre-PR reference null. Relay #101/106/33/153 remain open when observed.
+Base db2469f is the open identity/visual parent, not current main5af71bd. This pre-PR candidate leaves its own revision/reference null. A provider run has not yet occurred.
 
 ## Completed and material changes
 
-[The guide](docs/repository-intelligence-identity-visuals.md) describes explicit compiler-manifest/public-model pairing, selected-image hash/path/SVG checks, project icons on every route and a public variant gallery. Existing no-pack fallback remains compatible. Coverage/activity charts and the initially open bounded map render existing states with text alternatives. The static intake accepts only a closed local browser manifest/notice and exact CSP extension; its explicit existing496/af9 admission lock leaves the shared627 default unchanged.
+The existing registered workflow adds explicit Relay-only artifact modes while its default generate job/input/concurrency contract is preserved. A no-authority policy validates mode, public carrier, event and1..90-day retention before checkout and captures one actual UTC clock. Seed pins the existing immutable native builder/Compare; fleet forwards a closed invocation to its existing action. Real upload IDs/digests are required for success. No new registry or normalizer exists.
 
 ## Validation and review evidence
 
-[The receipt](docs/evidence/repository-intelligence-identity-visuals-2026-12-08.json) binds 7 identity,7 overview,10 existing bundle and 9 static-intake methods. Independent native verification rehashes 122 outputs across five real packs; all five real-history bundles validate. Chromium inspects 90 route heads, five galleries and 15 layouts with no-JS and zero errors. The exact 53-file organization export passes the ordinary native CLI with deployment denied.
+Seven mode controls,12 prior workflow methods and seven failure/permission methods pass. The default generate job parses equal to its parent except its mode condition. Dispatch remains within25 inputs. Catalog validation retains exactly eight existing findings. Strict continuity/schema/formats and local links are verified separately.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Existing site suite passes 33/34; the Hygiene route-lock mismatch independently reproduces unchanged in prior reviewed source. Eight unrelated catalog metadata findings remain; no guard is disabled and no all-green claim is made. Full AT/device/performance/privacy and stable release remain open.
-
-#106/#33 still need the selected current Relay reference-workflow proof; historical current consumer/rollback records keep their actual source/clocks. #153 still needs genuine ordinary acquisition/upload, host receipt, publication and live recovery. Current fleet source 615d/d3 and2026-12-08T00:16:30Z, historical Audit/Sanity frames and old restoration pins are not relabeled by this UI/identity work. Five generated public packs are not all-public 30 adoption; missing/unready identities stay explicit.
+The seed and fleet runtime pins must be available and reviewed before root dispatches. Hosted run/attempt/artifact identity, actual native replay and chain proof remain pending. A candidate-branch artifact does not satisfy the website default-branch selector. No deployed UI, live Compare, recovery, release, private/multi-org, full AT or parent acceptance is claimed. Existing106/33 and older fleet/publication clocks remain separately authoritative.
 
 ## Next dependency-ready work
 
-Review this shared adapter and the five actual native packs; consumers may then select the exact reviewed Relay revision through their existing publishers. Organization receiver adoption follows its existing retained review/selection boundary, with genuine hosted proof and publication later.
+Root reviews and pushes this source plus the pinned fleet action, dispatches snapshot-seed on the exact candidate ref, and records the real successful attempt and downloaded three-file artifact before selecting a fleet plan.
 
 ## Parallel changes and reconciliation
 
-Website27 owns organization UI/export; Identity #98 coordinates native public pack delivery. Consumer candidates retain their real represented source, generator and approval boundaries. This source handoff leaves #106/#33/#153 and Pace #13 acceptance separate; no existing publisher or rollback source is replaced.
+Parent197 supplies identity/visual source. Relay153 owns the exact-plan invocation and native fleet action. Website27 consumes retained outputs only through its existing main-bound producer and organization publisher; navigation/directory work remains independent.
 
 ## Privacy and redaction
 
-Only bounded public-safe IDs/hashes and source proof are retained. No protected inventory, signed URLs, credentials, private paths or unrelated conversation context is included. Linked evidence grants no authority.
+Only public-safe source/contract identifiers and bounded evidence are recorded. No tokens, signed URLs, private names/counts, raw protected plan or machine paths are retained.
 
 ## Handoff update protocol
 
-After project validation and before PR handoff, refresh actual mutable state and strict metadata/formats, required headings, budgets and links. Keep functional code proof separate from later documentation commits.
+After actual domain/provider validation, refresh this compact checkpoint with exact stage-specific source/run/artifact proof and remaining gates. Revalidate schema, formats, headings, size and links before PR update.
 
 ## Compaction and supersession
 
-Git, the canonical guide/receipt and original publication/fleet evidence retain history. Replace stale active-handoff prose instead of concatenating earlier objectives; preserve every independently dated acceptance gate.
+Git and the canonical guides retain prior history. This replaces the active identity/visual handoff for this branch without rewriting its dated evidence or human approval state.

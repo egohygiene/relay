@@ -8,6 +8,16 @@ name: Reusable Repository Intelligence site artifact
 on:
   workflow_call:
     inputs:
+      artifact-mode:
+        description: Existing site build by default; Relay-only snapshot-seed or fleet dogfood produces ordinary artifacts without publication.
+        required: false
+        default: site
+        type: string
+      fleet-request-json:
+        description: Closed fleet invocation containing exact plan_json, plan_sha256 and as_of strings; only used in fleet mode.
+        required: false
+        default: ""
+        type: string
       output-directory:
         description: Generated Repository Intelligence site directory within the checked-out caller repository.
         required: false
@@ -124,6 +134,33 @@ on:
         default: 30
         type: number
     outputs:
+      snapshot-artifact-id:
+        description: Exact ordinary normalized snapshot artifact ID from explicit snapshot-seed mode.
+        value: "${{ jobs.snapshot_seed.outputs.artifact-id }}"
+      snapshot-artifact-digest:
+        description: Exact upload ZIP SHA-256, separate from the canonical snapshot and projection digests.
+        value: "${{ jobs.snapshot_seed.outputs.artifact-digest }}"
+      snapshot-baseline-lease:
+        description: Canonical snapshot and projection digest lease; comparison remains unavailable for a first seed.
+        value: "${{ jobs.snapshot_seed.outputs.baseline-lease }}"
+      snapshot-observed-at:
+        description: Actual UTC source collection and retention boundary from this workflow attempt.
+        value: "${{ jobs.snapshot_seed.outputs.observed-at }}"
+      fleet-artifact-id:
+        description: Exact ordinary public fleet artifact ID from explicit fleet mode.
+        value: "${{ jobs.fleet.outputs.fleet-artifact-id }}"
+      fleet-artifact-digest:
+        description: Exact uploaded fleet ZIP digest, separate from canonical fleet and manifest digests.
+        value: "${{ jobs.fleet.outputs.fleet-artifact-digest }}"
+      fleet-manifest-sha256:
+        description: Exact closed public fleet handoff manifest digest.
+        value: "${{ jobs.fleet.outputs.fleet-manifest-sha256 }}"
+      fleet-sha256:
+        description: Exact admitted native fleet JSON digest.
+        value: "${{ jobs.fleet.outputs.fleet-sha256 }}"
+      fleet-as-of:
+        description: Original explicit fleet evaluation boundary from its checked invocation.
+        value: "${{ jobs.fleet.outputs.fleet-as-of }}"
       artifact-name:
         description: Name of the uploaded dashboard artifact.
         value: "${{ jobs.generate.outputs.artifact-name }}"
@@ -147,6 +184,20 @@ on:
         value: "${{ jobs.generate.outputs.report-manifest-sha256 }}"
   workflow_dispatch:
     inputs:
+      artifact-mode:
+        description: Default site behavior or an explicit Relay-only ordinary data artifact mode; never deploys.
+        required: false
+        default: site
+        type: choice
+        options:
+          - site
+          - snapshot-seed
+          - fleet
+      fleet-request-json:
+        description: Closed fleet invocation containing exact plan_json, plan_sha256 and as_of strings; only used in fleet mode.
+        required: false
+        default: ""
+        type: string
       output-directory:
         description: Generated Repository Intelligence site directory.
         required: true
@@ -271,7 +322,155 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  artifact_policy:
+    name: Validate explicit ordinary artifact mode
+    if: "${{ inputs.artifact-mode != '' && inputs.artifact-mode != 'site' }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    permissions: {}
+    outputs:
+      as-of: "${{ steps.mode.outputs.as-of }}"
+    steps:
+      - name: Validate mode and public Relay carrier before checkout or source lookup
+        id: mode
+        shell: bash
+        env:
+          ARTIFACT_MODE: "${{ inputs.artifact-mode }}"
+          ARTIFACT_EVENT: "${{ github.event_name }}"
+          ARTIFACT_VISIBILITY: "${{ github.event.repository.visibility }}"
+          ARTIFACT_REPOSITORY: "${{ github.repository }}"
+          ARTIFACT_RETENTION_DAYS: "${{ inputs.artifact-retention-days }}"
+        run: |
+          set -euo pipefail
+          case "${ARTIFACT_MODE}" in
+            snapshot-seed | fleet) ;;
+            *) printf 'Unsupported ordinary artifact mode\n' >&2; exit 2 ;;
+          esac
+          case "${ARTIFACT_EVENT}" in
+            push | workflow_dispatch) ;;
+            *) printf 'Ordinary artifact mode requires a push or manual attempt\n' >&2; exit 2 ;;
+          esac
+          if [[ "${ARTIFACT_MODE}" == "fleet" && "${ARTIFACT_EVENT}" != "workflow_dispatch" ]]; then
+            printf 'Fleet dogfood requires an explicit manual selection\n' >&2
+            exit 2
+          fi
+          if [[ "${ARTIFACT_VISIBILITY}" != "public" || "${ARTIFACT_REPOSITORY}" != "egohygiene/relay" ]]; then
+            printf 'Ordinary artifact dogfood requires the declared public Relay carrier\n' >&2
+            exit 2
+          fi
+          if [[ ! "${ARTIFACT_RETENTION_DAYS}" =~ ^[1-9][0-9]?$ ]] || (( ARTIFACT_RETENTION_DAYS > 90 )); then
+            printf 'Ordinary artifact retention must be an integer from1 through90 days\n' >&2
+            exit 2
+          fi
+          printf 'as-of=%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "${GITHUB_OUTPUT}"
+
+  snapshot_seed:
+    name: Retain one real normalized public snapshot seed
+    needs: artifact_policy
+    if: "${{ inputs.artifact-mode == 'snapshot-seed' }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      artifact-id: "${{ steps.seed.outputs.artifact-id }}"
+      artifact-digest: "${{ steps.seed.outputs.artifact-digest }}"
+      baseline-lease: "${{ steps.seed.outputs.next-baseline-lease }}"
+      observed-at: "${{ needs.artifact_policy.outputs.as-of }}"
+      receipt-artifact-id: "${{ steps.seed.outputs.receipt-artifact-id }}"
+      receipt-artifact-digest: "${{ steps.seed.outputs.receipt-artifact-digest }}"
+    steps:
+      - name: Harden runner
+        # step-security/harden-runner v2.21.0
+        uses: step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c
+        with:
+          egress-policy: audit
+      - name: Checkout the actual represented public source with complete history
+        # actions/checkout v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: "${{ github.sha }}"
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+          submodules: false
+      - name: Collect and normalize the actual bounded Git source
+        id: seed_collection
+        # Exact reviewed Relay source; source/output collection stays distinct from publication.
+        uses: egohygiene/relay/actions/repository-intelligence@db2469f10fc4bf75dd7ff9dbb73467d8322a94dd
+        with:
+          repository: "${{ github.repository }}"
+          source-commit: "${{ github.sha }}"
+          default-branch: "${{ github.event.repository.default_branch }}"
+          work-directory: .cache/repository-intelligence-seed
+          output-directory: .cache/repository-intelligence-seed-site
+          collect-journey: "true"
+          journey-maximum-commits: "8"
+          activity-since: 1 day ago
+          as-of: "${{ needs.artifact_policy.outputs.as-of }}"
+      - name: Retain the original normalized pair with no historical baseline
+        id: seed
+        uses: egohygiene/relay/actions/repository-intelligence-compare-artifact@db2469f10fc4bf75dd7ff9dbb73467d8322a94dd
+        with:
+          source-directory: "${{ github.workspace }}/.cache/repository-intelligence-seed/sources"
+          as-of: "${{ needs.artifact_policy.outputs.as-of }}"
+          expected-baseline: none
+          normalization-profile: legacy-adr
+          retention-days: "${{ inputs.artifact-retention-days }}"
+      - name: Require the real snapshot upload and its independent receipt
+        env:
+          SNAPSHOT_ID: "${{ steps.seed.outputs.artifact-id }}"
+          SNAPSHOT_DIGEST: "${{ steps.seed.outputs.artifact-digest }}"
+          RECEIPT_ID: "${{ steps.seed.outputs.receipt-artifact-id }}"
+          RECEIPT_DIGEST: "${{ steps.seed.outputs.receipt-artifact-digest }}"
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "${SNAPSHOT_ID}" =~ ^[1-9][0-9]*$ && "${RECEIPT_ID}" =~ ^[1-9][0-9]*$ ]]
+          [[ "${SNAPSHOT_DIGEST}" =~ ^(sha256:)?[a-f0-9]{64}$ && "${RECEIPT_DIGEST}" =~ ^(sha256:)?[a-f0-9]{64}$ ]]
+
+  fleet:
+    name: Retain the exact public fleet handoff
+    needs: artifact_policy
+    if: "${{ inputs.artifact-mode == 'fleet' }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      fleet-status: "${{ steps.fleet.outputs.status }}"
+      fleet-artifact-id: "${{ steps.fleet.outputs.artifact-id }}"
+      fleet-artifact-digest: "${{ steps.fleet.outputs.artifact-digest }}"
+      fleet-manifest-sha256: "${{ steps.fleet.outputs.manifest-sha256 }}"
+      fleet-sha256: "${{ steps.fleet.outputs.fleet-sha256 }}"
+      fleet-as-of: "${{ steps.fleet.outputs.as-of }}"
+    steps:
+      - name: Select the supported Python runtime
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Acquire and retain the exact public fleet handoff
+        id: fleet
+        uses: egohygiene/relay/actions/repository-intelligence-fleet-artifact@71d3e4b2ec637751e71255618fbf9026b44e6cd8
+        with:
+          request-json: "${{ inputs.fleet-request-json }}"
+          retention-days: "${{ inputs.artifact-retention-days }}"
+      - name: Require the genuine ordinary fleet upload and canonical bindings
+        shell: bash
+        env:
+          FLEET_ID: "${{ steps.fleet.outputs.artifact-id }}"
+          FLEET_DIGEST: "${{ steps.fleet.outputs.artifact-digest }}"
+          FLEET_CANONICAL_DIGEST: "${{ steps.fleet.outputs.fleet-sha256 }}"
+          FLEET_MANIFEST_DIGEST: "${{ steps.fleet.outputs.manifest-sha256 }}"
+        run: |
+          set -euo pipefail
+          [[ "${FLEET_ID}" =~ ^[1-9][0-9]*$ && "${FLEET_DIGEST}" =~ ^(sha256:)?[a-f0-9]{64}$ ]]
+          [[ "${FLEET_CANONICAL_DIGEST}" =~ ^[a-f0-9]{64}$ && "${FLEET_MANIFEST_DIGEST}" =~ ^[a-f0-9]{64}$ ]]
+
   generate:
+    if: "${{ inputs.artifact-mode == '' || inputs.artifact-mode == 'site' }}"
     name: Generate Repository Intelligence site artifact
     # ADR wheel hashes target CPython 3.12 / Linux x86_64.
     runs-on: ubuntu-24.04
