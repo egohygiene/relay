@@ -1,0 +1,44 @@
+{
+  "$schema": "https://egohygiene.github.io/relay/contracts/repository-intelligence-workflow-report/v1/schema.json",
+  "artifacts": {
+    "run_report": {
+      "name": "relay-report-repository-intelligence-v1-42559361622-1",
+      "retention_days": 30,
+      "status": "prepared"
+    },
+    "site": {
+      "digest": "sha256:e1ea24f638927859de1b6ef41a037a2cf9b2d3252513e6f692baf9872b3f4ecf",
+      "name": "repository-intelligence-site-v1-1321918958-c7d17ba6168227204ccf1ee9269ee3b5c9aa4d94-42559361622-1",
+      "retention_days": 1,
+      "status": "uploaded"
+    }
+  },
+  "code": "RIW-000",
+  "event": {
+    "authority": "contents-read-artifact-only",
+    "class": "trusted-pull-request",
+    "invocation": "reusable-call",
+    "trust": "untrusted-content"
+  },
+  "remediation": "https://github.com/egohygiene/Relay/blob/c7d17ba6168227204ccf1ee9269ee3b5c9aa4d94/docs/repository-intelligence-publication.md#failure-codes-and-recovery",
+  "repository": "egohygiene/relay",
+  "represented_revision": "c7d17ba6168227204ccf1ee9269ee3b5c9aa4d94",
+  "result": "success",
+  "rule": "repository-intelligence.workflow.success",
+  "run": {
+    "attempt": 1,
+    "id": 42559361622
+  },
+  "sanitization": "allowlisted-metadata-only",
+  "schema": "egohygiene.relay.repository-intelligence-workflow-report/v1",
+  "schema_version": 1,
+  "stage": "completed",
+  "versions": {
+    "called_workflow_revision": "c7d17ba6168227204ccf1ee9269ee3b5c9aa4d94",
+    "dashboard_contract": "v3",
+    "provenance_contract": "v1",
+    "relay": "v1.6.0",
+    "report_contract": "v1",
+    "workflow_contract": "v1"
+  }
+}

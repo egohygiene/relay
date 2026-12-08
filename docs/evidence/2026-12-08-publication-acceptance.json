@@ -1,0 +1,505 @@
+{
+  "record_type": "repository-intelligence-publication-acceptance-review",
+  "record_version": 1,
+  "observed_at_utc": "2026-12-08T00:25:08.625853+00:00",
+  "repository_base": "615d058df0ff5be4cd646230ef368ec13072c879",
+  "issues": [
+    "https://github.com/egohygiene/relay/issues/106",
+    "https://github.com/egohygiene/relay/issues/33"
+  ],
+  "status": "source-reconciliation-draft; full publication acceptance remains open",
+  "authority": {
+    "read_only_provider_and_live_inspection": true,
+    "new_workflow_execution": false,
+    "deployment": false,
+    "consumer_pin_edit": false,
+    "release": false,
+    "merge": false,
+    "issue_closure": false,
+    "human_policy_ratification": false
+  },
+  "prerequisites": [
+    {
+      "issue": "https://github.com/egohygiene/relay/issues/104",
+      "observed_state": "closed"
+    },
+    {
+      "issue": "https://github.com/egohygiene/relay/issues/105",
+      "observed_state": "closed"
+    },
+    {
+      "issue": "https://github.com/egohygiene/akashic/issues/185",
+      "observed_state": "closed"
+    },
+    {
+      "issue": "https://github.com/egohygiene/empathy/issues/94",
+      "observed_state": "closed"
+    }
+  ],
+  "method": [
+    "Read exact public source/provider run, attempt, job, step and artifact identities.",
+    "Download archives through the GitHub connector; recompute each ZIP SHA-256 against provider metadata. Direct Cloud-to-GitHub artifact storage was unavailable; that transport limitation is separate from artifact availability.",
+    "Validate archive payloads and recompute native bundle/composed-site inventories; replay the immutable consumer provenance helper at each original receipt verification epoch.",
+    "Read live public HTTPS bytes with normal TLS and no interception or authentication; compare with actual retained published payloads. New readback times do not reset source or collection clocks.",
+    "Read historical rollback, restoration, scheduler and failure provider identities without rerunning or reattributing those executions."
+  ],
+  "native_provenance_helper": {
+    "declared_action_revisions": [
+      "41fe97bc69e44fdaff6b6c34ae28e4d2af22e41b",
+      "5de708368b42601e140c58f4ab8f305fe2dc5c82"
+    ],
+    "path": "actions/repository-intelligence-deployment-provenance/scripts/repository_intelligence_deployment_provenance.py",
+    "sha256": "44ac325eefb25816ab0d45beef324a3b10579b9d565e661bf3b60d0b7a2cd077",
+    "identical_at_both_pins_and_repository_base": true,
+    "both_retained_receipts_native_replay_exit": 0,
+    "scope": "Fresh local retained-byte verification at each original receipt epoch; no deployment or historical provider rerun."
+  },
+  "relay_reference": {
+    "current_default_branch": "615d058df0ff5be4cd646230ef368ec13072c879",
+    "current_default_branch_runs_returned": 0,
+    "latest_candidate": {
+      "pull_request": 194,
+      "source": "82742f8bea7da863e392b8cd3b2f998679766564",
+      "run": 47682059635,
+      "attempt": 1,
+      "conclusion": "failure",
+      "failed_steps": [
+        "Validate action catalog and metadata",
+        "Verify disposable failure evidence"
+      ],
+      "artifact_and_provenance_jobs": "skipped; not current successful execution evidence"
+    },
+    "last_successful_reference": {
+      "run": 42559361622,
+      "attempt": 1,
+      "url": "https://github.com/egohygiene/relay/actions/runs/42559361622",
+      "executed_at": "2026-11-09T04:00:11Z",
+      "provider_pull_request_head": "5ff0cc0a410abd0238958823692a5138705bf192",
+      "actual_synthetic_merge_and_called_workflow": "c7d17ba6168227204ccf1ee9269ee3b5c9aa4d94",
+      "github_referenced_workflow_sha_matches_report": true,
+      "all_13_jobs": "success",
+      "retained_run_report_artifact": 13648513693,
+      "zip_sha256": "sha256:ede471a2e5ae95bb1d0f625ed61506416cc5533e2a20c7df3e43d3b4c0503831",
+      "native_manifest_payload_sha256": "sha256:066e0cbcb956a836b06fc0509729ef950477b1ad37c40bebae93816059c2de88",
+      "code": "RIW-000",
+      "reported_site_transport_digest": "sha256:e1ea24f638927859de1b6ef41a037a2cf9b2d3252513e6f692baf9872b3f4ecf",
+      "site_artifact_retention_days": 1,
+      "site_zip_available_now": false,
+      "qualification": "The run report ZIP/payload and actual called workflow identity were reverified; the expired site ZIP was not rehashed. This is historical execution, not evidence on current main."
+    }
+  },
+  "consumers": [
+    {
+      "repository": "egohygiene/akashic",
+      "source": "37c05735a6b0bd05e2064dcb8fae1553777412ac",
+      "generator_revision": "5de708368b42601e140c58f4ab8f305fe2dc5c82",
+      "provenance_action_revision": "5de708368b42601e140c58f4ab8f305fe2dc5c82",
+      "run": 47635455146,
+      "attempt": 1,
+      "url": "https://github.com/egohygiene/akashic/actions/runs/47635455146",
+      "all_required_publication_jobs": "success (5 jobs)",
+      "manifest_sha256": "sha256:a8151248432d1da00f49923059398a4da0aa62c64f169583552e4d916a8023f4",
+      "bundle_digest": "sha256:edbe0b1daccc3836f571cd1e4be93ef2763de3b72f21674430f54334404b966e",
+      "bundle_payload_files": 29,
+      "composed_site_digest": "sha256:be88e20621946fef797b5a0acbf0e3c6ab5455d75063014db80718ecdd86f66a",
+      "composed_site_files": 102,
+      "preserved_consumer_files": 72,
+      "preserved_consumer_files_verified": true,
+      "live": {
+        "observed_at_utc": "2026-12-08T00:12:03.783243+00:00",
+        "content_files_verified": 101,
+        "canonical_routes_verified": 24,
+        "fallback_redirects_verified": 24,
+        "content_bytes_equal": true,
+        "marker_exception": ".nojekyll is an empty Pages control file in the generated composition, omitted from the ordinary review ZIP and HTTP404. It is not represented as a verified public content byte."
+      },
+      "artifacts": [
+        {
+          "id": 15981896373,
+          "name": "akashic-deployment-receipt-47635455146-1",
+          "zip_sha256": "sha256:e31e3eacee8e5b42222219f625038770b38ff00e0e5406650b760f5f747925e8",
+          "provider_digest_matched": true
+        },
+        {
+          "id": 15981831099,
+          "name": "akashic-deployment-provenance-37c05735a6b0bd05e2064dcb8fae1553777412ac-1",
+          "zip_sha256": "sha256:80df96b9d2285040e984568ab94d53fc6aba4d8a87a444360903d0720d98f7a3",
+          "provider_digest_matched": true
+        },
+        {
+          "id": 15981776092,
+          "name": "relay-report-repository-intelligence-v1-47635455146-1",
+          "zip_sha256": "sha256:481f2fe68cbdb47041b26df9c0df88ea641ac92a16966d67021efad622c39253",
+          "provider_digest_matched": true
+        },
+        {
+          "id": 15981716690,
+          "name": "akashic-composition-evidence-37c05735a6b0bd05e2064dcb8fae1553777412ac-1",
+          "zip_sha256": "sha256:564e7e1682fbd721ac6057163f3d4e24471e94c8273b6946e0f065b08aa1d66f",
+          "provider_digest_matched": true
+        },
+        {
+          "id": 15981248160,
+          "name": "akashic-source-producer-37c05735a6b0bd05e2064dcb8fae1553777412ac-47635455146-1",
+          "zip_sha256": "sha256:223df921d55b74943a5cd03bbefa3655099dd67dae4308f89f57429e20ae417f",
+          "provider_digest_matched": true
+        },
+        {
+          "id": 15981003955,
+          "name": "akashic-live-verification-47635455146-1",
+          "zip_sha256": "sha256:93e45a727c77431b941abaab72ad9a49bacf86f86ab98fea1c51dff1741ab64b",
+          "provider_digest_matched": true
+        },
+        {
+          "id": 15981003871,
+          "name": "akashic-composed-site-37c05735a6b0bd05e2064dcb8fae1553777412ac-1",
+          "zip_sha256": "sha256:99ed3cae2529ca9a60dfaa6275431d985bfc221b77960597e2ed7c90a78511e7",
+          "provider_digest_matched": true
+        },
+        {
+          "id": 15980829068,
+          "name": "repository-intelligence-captures-v1-1320228396-37c05735a6b0bd05e2064dcb8fae1553777412ac-47635455146-1",
+          "zip_sha256": "sha256:843998eadb2c10705f2648fd64e71743fde0e43156cc496961847418a1ef9ec7",
+          "provider_digest_matched": true
+        },
+        {
+          "id": 15980649932,
+          "name": "repository-intelligence-site-v1-1320228396-37c05735a6b0bd05e2064dcb8fae1553777412ac-47635455146-1",
+          "zip_sha256": "sha256:2c26c0c0b70866907b2ae7381b8cab2b5a3a27090a4a1ab7d4614fe41a780d5f",
+          "provider_digest_matched": true
+        }
+      ],
+      "domain_limits": [
+        "Published anatomy availability remains invalid; publication success is not healthy findings.",
+        "Actual Work/Health/Releases/Dependencies source collection was observed 2026-12-06T09:54:31Z. Today HTTP verification does not refresh it.",
+        "No standalone normalized native snapshot or Compare pair is retained. Raw public provider captures can serve only an explicitly attributed supported replay."
+      ],
+      "public_base_url": "https://akashic.egohygiene.io/intelligence/",
+      "immutable_configuration_url": "https://github.com/egohygiene/akashic/blob/37c05735a6b0bd05e2064dcb8fae1553777412ac/.github/workflows/pages.yml"
+    },
+    {
+      "repository": "egohygiene/empathy",
+      "source": "8d9857218236d6bb7065b8663aa5abe7abb8e63f",
+      "generator_revision": "5de708368b42601e140c58f4ab8f305fe2dc5c82",
+      "provenance_action_revision": "41fe97bc69e44fdaff6b6c34ae28e4d2af22e41b",
+      "run": 47877158250,
+      "attempt": 1,
+      "url": "https://github.com/egohygiene/empathy/actions/runs/47877158250",
+      "all_required_publication_jobs": "success (4 jobs)",
+      "manifest_sha256": "sha256:22f84ac5eb32bce53209860cff0692f835e43282fc07ab8f3e154ecbceab1d12",
+      "bundle_digest": "sha256:f51a47027adcc2688c4a8d49607004f0c8bb2e1fc831704c6a5273a164db70e0",
+      "bundle_payload_files": 29,
+      "composed_site_digest": "sha256:8e647d378a7f4a84d768232215d2206ebf58c6e2c694ff1f735832622af945e4",
+      "composed_site_files": 93,
+      "preserved_consumer_files": 63,
+      "preserved_consumer_files_verified": true,
+      "pages_tar_equals_review_payload": true,
+      "same_input_repeatability": {
+        "provider_step": "Verify identical payload and preserved composition: success",
+        "retained_record_identical": true,
+        "scope": "Two builds with the same Quartz composition and checkout, not a new cross-directory proof."
+      },
+      "live": {
+        "observed_at_utc": "2026-12-08T00:14:41.360117+00:00",
+        "content_files_verified": 93,
+        "content_bytes_equal": true,
+        "canonical_required_routes": [
+          "/intelligence/now/",
+          "/intelligence/roadmap/",
+          "/intelligence/decisions/",
+          "/intelligence/journey/"
+        ],
+        "declared_aliases": []
+      },
+      "artifacts": [
+        {
+          "id": 16086761290,
+          "name": "empathy-provenance-current-47877158250-1",
+          "zip_sha256": "sha256:1db1c41590105bac63f797cf73ddcbee2a946fe82c63ed75c91d71aacc168b87",
+          "provider_digest_matched": true
+        },
+        {
+          "id": 16086436960,
+          "name": "empathy-publication-report-current-47877158250-1",
+          "zip_sha256": "sha256:68fa7693be6482c925151a82e506dd91bc3c8c83924c9a193fff0bdb15d71cb0",
+          "provider_digest_matched": true
+        },
+        {
+          "id": 16085629364,
+          "name": "empathy-live-47877158250-1",
+          "zip_sha256": "sha256:f78bc38f9f29e0735b61d90817f219fbb3991b0abafdbc50d54d95bf491e174a",
+          "provider_digest_matched": true
+        },
+        {
+          "id": 16085454809,
+          "name": "github-pages",
+          "zip_sha256": "sha256:72b95b72be1dd845b3ddc41e6f38397934f7f81169d83f9f115892d79147dde0",
+          "provider_digest_matched": true
+        },
+        {
+          "id": 16085198227,
+          "name": "empathy-deployment-receipt-47877158250-1",
+          "zip_sha256": "sha256:bcdc9f77c60eac922ad3b1492e11c2a3d0f4853bca2e191ff7212b66d00cec88",
+          "provider_digest_matched": true
+        },
+        {
+          "id": 16084884349,
+          "name": "empathy-composed-current-8d9857218236d6bb7065b8663aa5abe7abb8e63f-47877158250-1",
+          "zip_sha256": "sha256:40e4b95e8cb6295a25558ebbe63f03af57d699ff26bfff105b53fb6b1255e194",
+          "provider_digest_matched": true
+        }
+      ],
+      "domain_limits": [
+        "Current workflow_run publication intentionally skipped native public-source and review collectors; no native snapshot or Compare pair is present.",
+        "Missing normalized domains remain unavailable. Artifact publication and current report findings are distinct."
+      ],
+      "public_base_url": "https://egohygiene.github.io/empathy/intelligence/",
+      "immutable_configuration_url": "https://github.com/egohygiene/empathy/blob/8d9857218236d6bb7065b8663aa5abe7abb8e63f/.github/workflows/mindgarden-pages.yml"
+    }
+  ],
+  "retained_negative_evidence": [
+    {
+      "run_id": 47631096721,
+      "attempt": 1,
+      "source_revision": "4982c4bf5affdf306909285c4d680b1fcbb95e8c",
+      "called_workflow_revision": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
+      "artifact_id": 15979489128,
+      "zip_sha256": "sha256:7a94f3ca85c35f7217a5a10068f84b94a707ab7eff70294c0b58667776a7c984",
+      "report_sha256": "sha256:2cc091181a44b9786e0686c6748e973a7fe01ecc7982d34af70aa8fd09b728d8",
+      "code": "RIW-004",
+      "stage": "generation",
+      "rule": "repository-intelligence.workflow.generation",
+      "remediation": "https://github.com/egohygiene/Relay/blob/981ddf4367c67fcd625e54321d95bab027f6c0f2/docs/repository-intelligence-publication.md#failure-codes-and-recovery",
+      "authority": "contents-read-artifact-only",
+      "sanitization": "allowlisted-metadata-only",
+      "site_status": "not-uploaded",
+      "other_publication_jobs": "skipped",
+      "only_one_retained_report_artifact": true,
+      "manifest_payload_hash_checked": true
+    },
+    {
+      "run_id": 43555036637,
+      "attempt": 1,
+      "url": "https://github.com/egohygiene/empathy/actions/runs/43555036637",
+      "source_revision": "498aef8e64d876118d63db81823552e205e0b0b4",
+      "called_workflow_revision": "f7f9bd44713606d9c099adda715db2542c8b66bf",
+      "artifact_id": 14097349100,
+      "zip_sha256": "sha256:e0f91cb66aac5556e0da1b7bbfa2cd36d5eae662a8d756618bd72b677852afd4",
+      "report_sha256": "sha256:ae67fb0ba92a7621e5d3aca924899ee440067a6720b335b30f296e6598c32831",
+      "code": "RIW-002",
+      "stage": "trust-and-input-validation",
+      "rule": "repository-intelligence.workflow.trust-and-input-validation",
+      "authority": "contents-read-artifact-only",
+      "sanitization": "allowlisted-metadata-only",
+      "site_status": "not-uploaded",
+      "only_failure_report_retained": true,
+      "native_manifest_payload_hash_checked": true
+    }
+  ],
+  "historical_rollback_and_trust": [
+    {
+      "record_url": "https://github.com/egohygiene/akashic/issues/185#issuecomment-5792866221",
+      "source_revision": "cdf4959d573d36d4030c4e8e939ad0ea4df3d973",
+      "source_tree": "d30bf7b44e0780842db59a5b739da144b64655d8",
+      "relay_revision": "9a6315978766c336566b9fa7139b800fa8789ba5",
+      "rollback_source_revision": "cfa0cb3a948cf57eac9503604c5d19fa42178b2b",
+      "rollback_relay_revision": "55587de4ff322931d401e964f5af0716633dd675",
+      "rollback_site_digest": "sha256:969a3f82abf532ed936c2600fc73045f4df1775185d441168f74724754bcba28",
+      "actual_rollback_run": 35845966534,
+      "actual_restoration_run": 35846087650,
+      "intentional_negative_run": 35845772724,
+      "provider_scheduler_run": 35844393371,
+      "limits": "September execution/source/clocks retained. Original30-day archive expirations wereOctober23; original comment holds verified digests. Historical ZIPs not redownloaded/recomputed now; not claims on current source. No rollback rehearsal performed today."
+    },
+    {
+      "repository": "egohygiene/empathy",
+      "record": "https://github.com/egohygiene/.github/blob/6c48782301199457bfea49b3af51ee15c3bc47cd/docs/reviews/2026-11-14-foundation-selected-ten.json",
+      "executed_source": "498aef8e64d876118d63db81823552e205e0b0b4",
+      "actual_rollback_run": 43555099296,
+      "actual_restoration_run": 43556453334,
+      "all_four_jobs_each": "success; current metadata re-read",
+      "rollback_source_revision": "254185272ab27b6858b8b0393af6549c205c9a8d",
+      "rollback_relay_revision": "b71b090406a3a9e4cd9f107e9d14a623bbecb127",
+      "original_known_good_site_digest": "sha256:1e92a0a74c154bbc3c339a6ef1764852bfcceba1a58b294e238b4a0331f94498",
+      "actual_historical_replay_site_digest": "sha256:bb59282f702e9af168cf9ce57ca18f2abbc7e817d9f2dac16169b9dc2c2dcb39",
+      "scope": "November14 execution/source/clocks retained. No rollback/redeploy today. Original September94 proof remains independent. Historical current-format receipt was intentionally not created for the frozen rollback; original fixed verifier/live proof owns that identity."
+    }
+  ],
+  "acceptance_106": [
+    {
+      "criterion": 1,
+      "summary": "Exact current Relay and both consumer revision/workflow evidence",
+      "status": "partial",
+      "evidence": "Both current consumer chains verified. Current Relay-main reference workflow execution remains unavailable; older called-source c7 report is distinct."
+    },
+    {
+      "criterion": 2,
+      "summary": "Both consumers use an immutable current supported Relay pin",
+      "status": "satisfied",
+      "evidence": "Both actual manifests/workflows select5de7083; compatible provenance action pins remain explicit, with identical helper bytes."
+    },
+    {
+      "criterion": 3,
+      "summary": "Four core views are live and other routes preserved",
+      "status": "satisfied",
+      "evidence": "Accepted repository namespace /intelligence/{now,roadmap,decisions,journey};24 Akashic canonicalroutes and all93 Empathycontentfiles checked.72/63 consumer files preserved."
+    },
+    {
+      "criterion": 4,
+      "summary": "Artifacts, receipts, deployment, URLs, aliases and rollback trace",
+      "status": "partial",
+      "evidence": "Complete verified current consumer traces; current Relay-main artifact boundary remains unobserved. Akashic.nojekyll exception explicit."
+    },
+    {
+      "criterion": 5,
+      "summary": "Representative retained sanitized failure reports and remediation",
+      "status": "satisfied",
+      "evidence": "Actual Akashic RIW004 and Empathy RIW002 ZIP/payload hashes reverified; no site/deployment authority."
+    },
+    {
+      "criterion": 6,
+      "summary": "Permissions and untrusted input behavior documented/tested",
+      "status": "satisfied-recorded",
+      "evidence": "Closed104/consumer185/94 evidence, current read-only defaults and unchanged consumer-owned deploy boundary; original scheduler/fork fixtures retain their sources/clocks."
+    },
+    {
+      "criterion": 7,
+      "summary": "Actual rollback and restoration recorded",
+      "status": "satisfied-recorded",
+      "evidence": "Akashic Sep23 and Empathy Nov14 actual rollback/restoration provider identities re-read. No new rollback execution claimed."
+    },
+    {
+      "criterion": 8,
+      "summary": "Map every33 criterion to direct evidence or explicit blocker",
+      "status": "satisfied-in-candidate",
+      "evidence": "acceptance_33 below retains all8criteria and prior checked states."
+    },
+    {
+      "criterion": 9,
+      "summary": "Reconcile27, roadmap, docs and continuity",
+      "status": "candidate-ready; merge and live tracker reconciliation pending",
+      "evidence": "This source candidate updates documentation/roadmap/continuity; remote issues remain unchanged/open."
+    },
+    {
+      "criterion": 10,
+      "summary": "Preserve101 polish and Pace13 rollout scopes",
+      "status": "satisfied",
+      "evidence": "No renderer rebuild, fleet rollout, consumer migration, release or new deployment."
+    },
+    {
+      "criterion": 11,
+      "summary": "Observatory24 and Relay102 remain independent",
+      "status": "satisfied",
+      "evidence": "Both are completed source tracks and impose no new106gate; current106/33stayopen."
+    }
+  ],
+  "acceptance_33": [
+    {
+      "criterion": 1,
+      "summary": "Minimal consumer configuration",
+      "previously_checked": false,
+      "status": "satisfied-recorded-and-current-consumer-evidence",
+      "evidence": "Current consumer readback, retained native records and existing source examples; prior checked state preserved where applicable."
+    },
+    {
+      "criterion": 2,
+      "summary": "Core routes publish without clobbering",
+      "previously_checked": false,
+      "status": "satisfied-recorded-and-current-consumer-evidence",
+      "evidence": "Current consumer readback, retained native records and existing source examples; prior checked state preserved where applicable."
+    },
+    {
+      "criterion": 3,
+      "summary": "PR artifacts or safe preview",
+      "previously_checked": true,
+      "status": "satisfied-recorded-and-current-consumer-evidence",
+      "evidence": "Current consumer readback, retained native records and existing source examples; prior checked state preserved where applicable."
+    },
+    {
+      "criterion": 4,
+      "summary": "Equivalent declared output for identical inputs",
+      "previously_checked": true,
+      "status": "satisfied-recorded-and-current-consumer-evidence",
+      "evidence": "Current consumer readback, retained native records and existing source examples; prior checked state preserved where applicable."
+    },
+    {
+      "criterion": 5,
+      "summary": "Permissions and fork behavior",
+      "previously_checked": false,
+      "status": "satisfied-recorded-and-current-consumer-evidence",
+      "evidence": "Current consumer readback, retained native records and existing source examples; prior checked state preserved where applicable."
+    },
+    {
+      "criterion": 6,
+      "summary": "Retained actionable failure reports",
+      "previously_checked": false,
+      "status": "satisfied-recorded-and-current-consumer-evidence",
+      "evidence": "Current consumer readback, retained native records and existing source examples; prior checked state preserved where applicable."
+    },
+    {
+      "criterion": 7,
+      "summary": "Input/version/source/deployment provenance",
+      "previously_checked": false,
+      "status": "satisfied-current-consumer-evidence",
+      "evidence": "Actual current consumer manifests, native composition/receipt verification, successful deployment jobs and fresh live-byte identities agree. This does not establish current Relay-main execution."
+    },
+    {
+      "criterion": 8,
+      "summary": "Relay plus two consumers prove workflow",
+      "previously_checked": false,
+      "status": "partial-current-Relay-reference",
+      "evidence": "Current canonical workflows/artifacts/receipts/live readback plus dated earlier accepted fixtures; no current Relay-main execution is inferred."
+    }
+  ],
+  "remaining_gates": [
+    {
+      "id": "current-relay-reference",
+      "owner": "egohygiene/relay",
+      "issue": "https://github.com/egohygiene/relay/issues/101",
+      "required": "Resolve existing action-catalog/disposable-evidence validation blockers and qualify the selected current Relay reference artifact/provenance jobs; retain exact source/run/attempt/artifact proof. Do not replace unavailable/skipped jobs with historical success."
+    },
+    {
+      "id": "review-merge-tracker",
+      "owner": "maintainer",
+      "required": "Review and merge this bounded source reconciliation; recheck mutable live/source state and update106/33/27 only for fully satisfied acceptance. Neither106nor33is closed now."
+    }
+  ],
+  "limits": [
+    "No new publisher, collector, consumer pin, protocol, owner schema, workflow authority, release, policy lifecycle or private inventory changes.",
+    "Current consumer artifacts do not prove native domain availability, clean findings, whole-repositoryCI, all-fleet adoption, broad accessibility/performance or a new restore rehearsal.",
+    "Relay109 portability has separate complete-suite/provider/guidance gates; earlier and present same-checkout repeat proof is not relabeled cross-directory proof.",
+    "This is a dated review record, not a new executable interface or conformance schema. Raw task captures and ephemeral download links are excluded."
+  ],
+  "durable_public_report_payloads": [
+    {
+      "path": "docs/evidence/publication-106-reports/relay-reference-manifest.json",
+      "sha256": "sha256:4980624742b0c9717e1f7a1b6e659747cf9dab4c30f1d4535794bb390961f853",
+      "exact_archive_payload": true
+    },
+    {
+      "path": "docs/evidence/publication-106-reports/relay-reference-report.json",
+      "sha256": "sha256:066e0cbcb956a836b06fc0509729ef950477b1ad37c40bebae93816059c2de88",
+      "exact_archive_payload": true
+    },
+    {
+      "path": "docs/evidence/publication-106-reports/empathy-negative-manifest.json",
+      "sha256": "sha256:b1325acc13158bcffecc43b79b21aea7be731b2ba21a3766c983c2115b6bd8cb",
+      "exact_archive_payload": true
+    },
+    {
+      "path": "docs/evidence/publication-106-reports/empathy-negative-report.json",
+      "sha256": "sha256:ae67fb0ba92a7621e5d3aca924899ee440067a6720b335b30f296e6598c32831",
+      "exact_archive_payload": true
+    },
+    {
+      "path": "docs/evidence/publication-106-reports/akashic-negative-manifest.json",
+      "sha256": "sha256:cc3294a8d4e7952e64dc861c115323f9aac13d34f011b201c08e9e50c95d77e6",
+      "exact_archive_payload": true
+    },
+    {
+      "path": "docs/evidence/publication-106-reports/akashic-negative-report.json",
+      "sha256": "sha256:2cc091181a44b9786e0686c6748e973a7fe01ecc7982d34af70aa8fd09b728d8",
+      "exact_archive_payload": true
+    }
+  ]
+}

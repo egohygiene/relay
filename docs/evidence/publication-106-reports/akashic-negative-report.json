@@ -1,0 +1,44 @@
+{
+  "$schema": "https://egohygiene.github.io/relay/contracts/repository-intelligence-workflow-report/v1/schema.json",
+  "artifacts": {
+    "run_report": {
+      "name": "relay-report-repository-intelligence-v1-47631096721-1",
+      "retention_days": 30,
+      "status": "prepared"
+    },
+    "site": {
+      "digest": null,
+      "name": "repository-intelligence-site-v1-1320228396-4982c4bf5affdf306909285c4d680b1fcbb95e8c-47631096721-1",
+      "retention_days": 30,
+      "status": "not-uploaded"
+    }
+  },
+  "code": "RIW-004",
+  "event": {
+    "authority": "contents-read-artifact-only",
+    "class": "default-branch-push",
+    "invocation": "reusable-call",
+    "trust": "trusted-default-branch"
+  },
+  "remediation": "https://github.com/egohygiene/Relay/blob/981ddf4367c67fcd625e54321d95bab027f6c0f2/docs/repository-intelligence-publication.md#failure-codes-and-recovery",
+  "repository": "egohygiene/akashic",
+  "represented_revision": "4982c4bf5affdf306909285c4d680b1fcbb95e8c",
+  "result": "failure",
+  "rule": "repository-intelligence.workflow.generation",
+  "run": {
+    "attempt": 1,
+    "id": 47631096721
+  },
+  "sanitization": "allowlisted-metadata-only",
+  "schema": "egohygiene.relay.repository-intelligence-workflow-report/v1",
+  "schema_version": 1,
+  "stage": "generation",
+  "versions": {
+    "called_workflow_revision": "981ddf4367c67fcd625e54321d95bab027f6c0f2",
+    "dashboard_contract": "v3",
+    "provenance_contract": "v1",
+    "relay": "v1.6.0",
+    "report_contract": "v1",
+    "workflow_contract": "v1"
+  }
+}
