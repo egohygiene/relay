@@ -33,7 +33,7 @@ fleet refresh and retained-model export keep their main-only guards. This
 checkpoint does not relax those guards or transfer a branch observation into a
 main publication claim.
 
-## Genuine ordinary handoff — 2026-12-08 UTC
+## First branch handoff — 2026-12-08 UTC
 
 Actual [Relay run 47989660833/1](https://github.com/egohygiene/relay/actions/runs/47989660833)
 at carrier source `52767b22ea12cb8f3284c07f141cad14edfe475f` completed the
@@ -68,6 +68,44 @@ This is ordinary provider artifact evidence. The carrier is still a candidate
 branch and fails the website's canonical-main producer rule by design. Website
 main integration, retained-model export/receipt, live publication and recovery
 remain separate. Full before/after Compare is not supplied by a single seed.
+
+## Canonical-main handoff and failed-input preservation
+
+Actual [seed run 48070883002/1](https://github.com/egohygiene/relay/actions/runs/48070883002)
+and [fleet run 48072047943/1](https://github.com/egohygiene/relay/actions/runs/48072047943)
+both completed successfully on `main` at
+`7c5fe2b5e06d88fbf3c88fc5df61cab5b473b4c9`. The seed's original normalized pair
+is artifact `16172991276`, with separate receipt `16172597365`. The ordinary
+fleet artifact `16172267538` has ZIP SHA-256
+`dbfee82e571d6e9b11cc67f1c6ec206d431947c849cd847b371c7957af972f23`;
+its canonical fleet is
+`84cc9aac9348d7e57ba3fd505fd97d67d50e262512422b17470c0d25d5d94438`.
+
+[The current public provider proof](evidence/public-fleet-main-provider-2026-12-08.json)
+records actual job/upload identities, exact native replay and strict manifest
+validation. One Relay model preserves unknown status and partial Git/history
+coverage at `13:30:36Z`; the fleet evaluation is `13:34:35Z`. The other selected
+public slot, Empathy, remains unavailable. Thirty admitted directory identities
+are not thirty collected Core models. Local and hosted native executable hashes
+remain separately identified; exact source/lock and canonical fleet output agree.
+
+The deliberate bad-checksum control selects the same real seed as explicit
+last-known input. [Control retry 48074403887/1](https://github.com/egohygiene/relay/actions/runs/48074403887)
+succeeded with ordinary artifact `16173646947`. Its exact canonical output
+retains Relay as `last_known`, candidate acquisition `malformed`, and original
+`13:30:36Z` observations labeled stale. The good production artifact remains
+unchanged and unexpired; this control never replaces its selection. It is an
+intentional invalid input, not an invented historical collector outage.
+
+The first actual control attempt `48073177260/1` failed during preparation and
+uploaded nothing. Its cause is not established by the sanitized log. Native
+captured replay and a controlled provider-adapter write-path check both pass;
+neither is relabeled actual provider success. The failed attempt remains recorded
+separately from its successful retry.
+
+These are ordinary data artifacts. Website export/companion receipts, reviewed
+organization selection, live publication and host rollback remain separately
+owned stages; this receipt does not infer them from a successful fleet job.
 
 ## Admission and compatibility
 
@@ -176,16 +214,18 @@ An optional prepared runtime must also live outside the consumer checkout.
 
 ## Deferred evidence
 
-The existing offline engine now has actual mixed-state public source execution,
-native normalization, recovery/privacy controls and historical admission
-compatibility proof; see [the assembler qualification](public-fleet-assembler.md#qualified-public-source-replay).
-That local native fleet is supplied to the existing site preview without a
-hosted manifest. It has no synthetic or borrowed producer run identity.
+The earlier offline-source and branch-provider records retain their dated input
+and source boundaries. The current-main ordinary seed/fleet and deliberate
+failed-input control above supply newer transport evidence; they do not retime
+those prior records.
 
-Actual current Akashic/Empathy publication artifacts do not expose the required
-standalone Compare three-file pair. Their successful publication runs must not
-be relabeled as fleet producers. The action's private-before-read and
-public-before-artifact-validation guards have focused unit coverage, but actual
-provider acquisition, ordinary fleet upload, selected producer intake and live
-failed-refresh/recovery remain open. No workflow dispatch, upload, Pages
-deployment, schedule, release or private collection was performed.
+Actual Akashic/Empathy site artifacts do not supply the required standalone
+three-file snapshot pair by themselves. Their publication cannot be relabeled
+fleet production. The current partial fleet therefore retains one actual Relay
+model and an explicit missing public collection slot.
+
+Consumer-owned export/companion receipt, live publication and host
+failed-refresh/rollback evidence remain separately qualified by their owning
+website and organization records. Full Compare, additional real collectors,
+release and explicitly authorized cross-organization/private profiles keep
+their own remaining acceptance; none follows from the ordinary upload alone.

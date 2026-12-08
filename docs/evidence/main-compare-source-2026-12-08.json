@@ -1,5 +1,5 @@
 {
-  "scope": "Bounded manual Compare source and actual two-provider-snapshot local qualification; no new hosted Compare upload or live publication claim",
+  "scope": "Bounded manual Compare carrier: genuine original snapshot pairs, actual hosted comparison/native preview, native replay and browser qualification; live same-consumer publication remains separate",
   "checked_at": "2026-12-08T13:51:05.056634+00:00",
   "functional_revision": "86bc1d133aa7149850ce2dc2f9c0ffa48a09d4a2",
   "baseline_selection_sha256": "b6edcfaf401bd2fae1e8f85508c9f8216bf290719756f6c22ebf9aa606e8cf66",
@@ -89,7 +89,7 @@
     "Default environment jsonschema4.26 correctly failed exact runtime guard; existing pinned4.23 environment passed.",
     "Local browser harness needed narrower orientation selectors and case normalization; no application bytes were changed."
   ],
-  "latest_checked_at": "2026-12-08T14:08:29Z",
+  "latest_checked_at": "2026-12-08T14:22:40Z",
   "hosted_compare_attempt": {
     "run_id": 48075731740,
     "run_attempt": 1,
@@ -147,6 +147,143 @@
         "all_sealed_bytes_unchanged": true
       }
     },
-    "hosted_retry": "not yet run; source, original clock, comparison digest and artifact identities must come from that actual attempt"
+    "hosted_retry": "Actual new run48079271197/1 succeeded atEF4/as-of14:15:33 with generatorF; its independent provider/native/browser evidence is recorded in hosted_compare_success."
+  },
+  "hosted_compare_success": {
+    "run_id": 48079271197,
+    "run_attempt": 1,
+    "url": "https://github.com/egohygiene/relay/actions/runs/48079271197",
+    "source_commit": "ef4aa1a0111711177f2bad24ac7e71a8586a720f",
+    "workflow_ref": "egohygiene/relay/.github/workflows/repository-intelligence.yml@refs/heads/main",
+    "generator_commit": "ed6c596d461aa7b8da18d73f948e8e49f3d7e761",
+    "job_id": 147522620066,
+    "created_at": "2026-12-08T14:15:27Z",
+    "completed_at": "2026-12-08T14:17:39Z",
+    "original_observed_at": "2026-12-08T14:15:33Z",
+    "status": "completed",
+    "conclusion": "success",
+    "required_steps": {
+      "policy": "success",
+      "fixed_baseline_selection": "success",
+      "native_source_collection": "success",
+      "baseline_admission_and_compare_composition": "success",
+      "comparison_upload": "success",
+      "native_preview_upload": "success",
+      "final_actual_evidence_gate": "success"
+    },
+    "artifacts": [
+      {
+        "kind": "snapshot",
+        "id": 16174039856,
+        "zip_sha256": "7d529296f42686ae427cc4bb095efd9124a0a98e02c6391b8acea46d6c233b4e",
+        "size_bytes": 5806,
+        "files": 3,
+        "url": "https://github.com/egohygiene/relay/actions/runs/48079271197/artifacts/16174039856"
+      },
+      {
+        "kind": "receipt",
+        "id": 16175821786,
+        "zip_sha256": "ba96d92a6b39251427ec91337d54d9f128ad51bb5be050770ce80a352f5cb99b",
+        "size_bytes": 1169,
+        "files": 1,
+        "url": "https://github.com/egohygiene/relay/actions/runs/48079271197/artifacts/16175821786"
+      },
+      {
+        "kind": "comparison",
+        "id": 16174989250,
+        "zip_sha256": "b4383855ff59173a1e96f1465c96c52cc30393e888ddfc61c8a2e3275c83b237",
+        "size_bytes": 1581,
+        "files": 1,
+        "url": "https://github.com/egohygiene/relay/actions/runs/48079271197/artifacts/16174989250"
+      },
+      {
+        "kind": "preview",
+        "id": 16175921726,
+        "zip_sha256": "7052cfe715f9367262ced937b2cace66c726a7259e6598f7161a82a6731888db",
+        "size_bytes": 181095,
+        "files": 30,
+        "url": "https://github.com/egohygiene/relay/actions/runs/48079271197/artifacts/16175921726"
+      }
+    ],
+    "native": {
+      "original_source_clock": "2026-12-08T14:15:33Z",
+      "comparison_sha256": "3b143aafb0bc80ea79848292f5f480e38c0c80c838641380a181073b4d0e11e7",
+      "retention_status": "partial",
+      "baseline_state": "available",
+      "before": {
+        "snapshot_id": "egohygiene/relay@ed18ef48da6a943c50ff4797a2b41da9d1755d99",
+        "represented_commit": "ed18ef48da6a943c50ff4797a2b41da9d1755d99",
+        "observed_at": "2026-12-08T04:28:27Z"
+      },
+      "after": {
+        "snapshot_id": "egohygiene/relay@ef4aa1a0111711177f2bad24ac7e71a8586a720f",
+        "represented_commit": "ef4aa1a0111711177f2bad24ac7e71a8586a720f",
+        "observed_at": "2026-12-08T14:15:33Z"
+      },
+      "counts": {
+        "entities": {
+          "added": 8,
+          "removed": 8,
+          "changed": 0
+        },
+        "events": {
+          "added": 8,
+          "removed": 8,
+          "changed": 0
+        },
+        "relationships": {
+          "added": 0,
+          "removed": 0,
+          "changed": 0
+        }
+      },
+      "delta_count": 32,
+      "current_snapshot_sha256": "310b86196ee548386198f613e2c33b7f0b87de7b52e17f67ba68df91442db41f",
+      "current_projection_sha256": "fa95a950691123bdbb412625c4ec191b224f768b82e133c6ccb32f636d66f4e4",
+      "manifest_sha256": "66300ecfd9be5e2e9cac61d491dde1ef00f8ab35d2a0708d933093e6f84f0862",
+      "bundle_digest": "sha256:2b44aab56ed98edeb611c2b92b3319a5b8fd6fa2738d8c1d13bbceb70cc47654",
+      "total_native_files": 30,
+      "comparison_recomputed_byte_equal": true,
+      "compare_html_native_renderer_byte_equal": true,
+      "native_full_bundle_validation": "passed",
+      "source_receipt_exact_current_pair": "passed",
+      "runtime_lock_sha256": "44e9b34d5c2531c5c8c4cae83111146f4e812a0188bb665288e69af4bfdfdb6c"
+    },
+    "browser": {
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "http_failures": [],
+      "layouts": [
+        {
+          "width": 1440,
+          "document": 1440
+        },
+        {
+          "width": 768,
+          "document": 768
+        },
+        {
+          "width": 390,
+          "document": 390
+        }
+      ],
+      "checks": [
+        "Actual same-repository before/after source links, partial source coverage and32 pinned structural delta records are visible.",
+        "Native explanatory disclosure opens by keyboard and explicitly avoids causal claims.",
+        "Actual native comparison remains within1440/768/390px viewports.",
+        "Before/after text, deltas and native disclosure remain usable without JavaScript.",
+        "Every sealed native payload file remains byte-identical after browser review."
+      ],
+      "checked_at": "2026-12-08T14:21:29.458467+00:00",
+      "browser": "151.0.7922.173",
+      "status": "passed"
+    },
+    "publication": "ordinary hosted artifacts; not a live repository or organization Compare deployment",
+    "limits": [
+      "32 structural records describe bounded Git window membership, not commit deletion or causal/health conclusions.",
+      "The old failed48075731740 attempt remains failure with no artifacts and an unknown specific acquisition cause.",
+      "The existing fleet assembler has no standalone comparison input; organization Compare remains unavailable."
+    ]
   }
 }

@@ -7,23 +7,23 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-08T14:09:19Z'
+  updated_at: '2026-12-08T14:27:24Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Repair actual generator identity in the manual Compare carrier while preserving independent wrapper evidence
-    and native admission.
+  purpose: Retain actual current-main fleet and Compare provider/native evidence after the provenance correction,
+    then hand off the qualified export/review toward owned publication.
   includes:
-  - An explicit trusted immutable action SHA takes precedence over a different mutable wrapper source.
-  - Original canonical-workflow fallback, exact runtime/retention/selection/composer boundaries and separate native/provider
-    evidence.
+  - Actual current-main seed/fleet plus deliberate failed-input preservation and original clocks.
+  - Actual four-artifact Compare run with fixed immutable generator and source-preserving native preview.
+  - Four frozen documentation/proof files and one reconciled continuity checkpoint; implementation and runtime unchanged.
   excludes:
-  - No new normalizer, registry, semantic authority, Pages/OIDC/environment grant or consumer publisher.
-  - Local source/browser proof does not establish the new hosted Compare mode or live consumer/organization Compare
-    acceptance.
-  - Existing unrelated catalog/CI debt, parent acceptance and original rollback/observation clocks remain separate.
+  - Ordinary review artifacts do not establish live same-consumer or organization Compare.
+  - Final Pages publication/live/recovery and full parent152/153/101/106/33 release acceptance remain separately owned.
+  - No new schema, registry, normalizer, workflow, action pin, scheduler, credentials, private profile or human/ADR
+    ratification.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -37,57 +37,60 @@ scope:
   - DECISIONS.md
   - ROADMAP.md
   - .github/workflows/repository-intelligence.yml
-  - .github/repository-intelligence-compare-baseline.json
-  - actions/repository-intelligence-compare-artifact/README.md
   - docs/repository-intelligence-main-compare.md
   - docs/evidence/main-compare-source-2026-12-08.json
-  - docs/repository-intelligence-compare-artifact.md
-  - docs/repository-intelligence-snapshot-retention.md
+  - docs/public-fleet-artifact-delivery.md
+  - docs/evidence/public-fleet-main-provider-2026-12-08.json
 work:
-  objective: Pin both Compare actions to the corrected functional source, then qualify a fresh actual hosted comparison
-    without rewriting the failed attempt.
+  objective: Record completed main provider/native fleet and Compare checkpoints with truthful host export/review
+    state, preserving failed attempts and publication boundaries.
   success_conditions:
-  - Actual action code identifies the immutable generator; wrapper/run/source identity remains separate.
-  - Default site, first-seed and fleet job structures and25 manual inputs remain unchanged.
-  - Unchanged exact baseline/runtime/native composition guards reject mismatches and preserve original clocks.
-  - A new hosted attempt must prove comparison/composition and all four actual ordinary uploads.
+  - Four frozen public guides/proofs retain their exact reviewed bytes; no implementation, runtime or pin changes.
+  - Actual source/generator/run/artifact, original observations and canonical digests remain separate and inspectable.
+  - Successful retries do not erase failed controls or infer human ratification, health, causality or live publication.
   active_issue:
     provider: github
     id: egohygiene/relay#152
     url: https://github.com/egohygiene/relay/issues/152
   next:
     kind: action
-    id: review-provenance-fix-and-retry-main-compare
-    description: Review the narrow provenance fix and later immutable pins, integrate through main, then qualify
-      a fresh manual Compare run after prior runs finish.
+    id: publish-qualified-owner-export-and-reverify-live
+    description: Use the existing reviewed organization selection/publication boundary for the qualified enriched
+      website export, then obtain exact served-byte and recovery evidence; keep native Compare consumer adoption separately
+      scoped.
     readiness: ready
     references:
+    - https://github.com/egohygiene/egohygiene.io/issues/27
+    - https://github.com/egohygiene/.github/issues/15
     - https://github.com/egohygiene/relay/issues/152
     - https://github.com/egohygiene/relay/issues/153
     depends_on: []
 state:
   base:
-    revision: d31c5eac8d98d40204c88016028415c759a92f7f
+    revision: ef4aa1a0111711177f2bad24ac7e71a8586a720f
     ref: refs/heads/main
-    verified_at: '2026-12-08T14:09:19Z'
+    verified_at: '2026-12-08T14:27:24Z'
   candidate:
-    branch: fix/152-action-provenance-20261208
+    branch: feat/153-152-main-evidence-20261208
     revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-08T14:09:19Z'
-    default_branch_revision: d31c5eac8d98d40204c88016028415c759a92f7f
+    observed_at: '2026-12-08T14:27:24Z'
+    default_branch_revision: ef4aa1a0111711177f2bad24ac7e71a8586a720f
     issue_state: open
     pull_request_state: not-applicable
-    notes: 'Fresh main/issue/candidate-PR readback: PR201 merged as D31, issue152 is open and this fix has no PR.
-      Actual48075731740 failed source acquisition before Compare/uploads; no artifacts. Functional ed6c596 precedes
-      the later source-pin/metadata commit.'
+    notes: Fresh provider main is EF4 and152/153 remain open. Actual Compare48079271197 succeeded with four artifacts.
+      Enriched website48079271360 and organization review48080377088 succeeded, but final Pages/live proof is not
+      established at this checkpoint. This local docs candidate has no PR or self revision.
   parallel_changes:
   - provider: github
     id: egohygiene/relay#153
     url: https://github.com/egohygiene/relay/issues/153
+  - provider: github
+    id: egohygiene/relay#202
+    url: https://github.com/egohygiene/relay/pull/202
   - provider: github
     id: egohygiene/egohygiene.io#27
     url: https://github.com/egohygiene/egohygiene.io/issues/27
@@ -96,45 +99,49 @@ state:
     url: https://github.com/egohygiene/.github/issues/15
 review:
   status: partial
-  reviewed_at: '2026-12-08T14:09:19Z'
+  reviewed_at: '2026-12-08T14:27:24Z'
   reviewed_by: Codex
   evidence:
-  - command: Actual-shell generator metadata, Compare mode, existing artifact mode and workflow unittest modules
+  - command: Actual main seed/fleet and intentional invalid-input fallback provider/native proof
     outcome: passed
-    observed_at: '2026-12-08T14:09:19Z'
-    notes: 31 methods pass. Before edit, four main/captures wrapper priority subcases fail on original D31; fixed
-      fallback/deny controls pass. Existing native metadata schema and wrapper bindings unchanged.
-  - command: Full fixed native composite replay and unchanged source-preserving composer under exact legacy4.23/44e9
+    observed_at: '2026-12-08T14:27:24Z'
+    notes: Seed48070883002/16172991276; primary48072047943/16172267538. Retry48074403887/16173646947 retains last-known/stale13:30:36
+      source; primary unchanged/unexpired. Exact canonical replay and strict manifests pass.
+  - command: Actual four-artifact main Compare48079271197/1 and independent native/browser replay
     outcome: passed
-    observed_at: '2026-12-08T14:09:19Z'
-    notes: Distinct generator ed6c596, wrapper D31 and genuine consumer7c. Hosted current pair remains byte-identical;
-      both wrong generator pins denied without mutation. Matching composer validates30 files with only Compare/manifest
-      changed and28 unchanged.
-  - command: Chromium151 native preview at1440/768/390 with keyboard and no JavaScript
+    observed_at: '2026-12-08T14:27:24Z'
+    notes: Wrapper EF4, generator ed6c596, original after14:15:33. Four actual uploads; exact comparison3b143a with
+      partial/available baseline and32 bounded structural records. Native30-file preview and five browser groups pass
+      with zero errors; no live Compare inference.
+  - command: Merged provenance correction and existing native/source controls
     outcome: passed
-    observed_at: '2026-12-08T14:09:19Z'
-    notes: Five real-source browser groups pass, zero page/console/request/HTTP errors and sealed bytes unchanged.
-  - command: Independent functional peer and action catalog
+    observed_at: '2026-12-08T14:27:24Z'
+    notes: Fixed generator identity is separate from wrapper/run/source.31 focused controls and independent peer reproduce
+      four old failures then pass; exact44e9/pinned4.23 runtime and unchanged composer preserve bytes. Existing8 catalog
+      findings retain their recorded scope.
+  - command: Enriched canonical-main website export and actual organization review
     outcome: passed
-    observed_at: '2026-12-08T14:09:19Z'
-    notes: Peer independently reproduces four old-code failures, clears ed6c596 and26 selected controls; other action
-      steps, workflow, lock and Compare bytes unchanged. Catalog retains the same8 baseline findings.
-  - command: Actual manual snapshot-compare48075731740/1 at D31
+    observed_at: '2026-12-08T14:27:24Z'
+    notes: Website48079271360 at25be:53 files/39 routes, manifestfcf598ed, Corepartial plus Audit/Sanityavailable.
+      Companion/both native intake seams pass and agree; actual review48080377088 atC4 succeeds. Input availability
+      does not imply complete scope or human ratification.
+  - command: Earlier actual control48073177260 and Compare48075731740 attempts
     outcome: failed
-    observed_at: '2026-12-08T14:09:19Z'
-    notes: Policy/checkout/baseline selection pass; source acquisition denied with unknown specific cause. Comparison
-      and all four uploads skipped; no artifacts. Provenance bug is independently reproduced, not attributed as
-      this acquisition cause.
-  - command: Fixed hosted retry and same-consumer live adoption/full acceptance
+    observed_at: '2026-12-08T14:27:24Z'
+    notes: Both failures remain separately dated with no artifacts. Sanitized acquisition/preparation subcauses remain
+      unknown; the deterministic provenance fix is not attributed as the cause of either acquisition failure.
+  - command: Final Pages/live publication and same-consumer Compare/recovery acceptance
     outcome: not-run
-    observed_at: '2026-12-08T14:09:19Z'
-    notes: Await root-reviewed integration and actual new provider evidence. Local pair/browser proof and successful
-      older seed/fleet runs cannot establish this gate.
+    observed_at: '2026-12-08T14:27:24Z'
+    notes: Not established by this Relay documentation checkpoint. Use separately owned publication/served-byte/rollback
+      receipts; no source merge or green ordinary upload supplies those gates.
   environment_limitations:
-  - The provider acquisition boundary reports only a sanitized stage; its specific failed dependency operation is
-    unavailable. No raw private dependency logs or signed artifact URLs are retained.
-  - Required exact4.23 cached environment passes; local native/browser checks do not establish actual upload/publication
-    or a different repository history.
+  - Local and hosted native executable digests differ while pinned source/locks and exact canonical fleet bytes agree;
+    no binary reproducibility claim.
+  - Bounded Git windows do not establish deleted commits, causality, resolved findings, healthy state or changes in
+    uncollected domains.
+  - Broader accessibility/performance/private/profile/release acceptance is not requalified; human review and proposed
+    ADR states remain unchanged.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -149,52 +156,52 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
-# Relay Compare continuity
+# Relay provider and Compare continuity
 
 ## Purpose and precedence
 
-User/runtime and scoped instructions, actual source/live tracker and canonical owners outrank this handoff. Hygiene/Observatory retain semantic ownership; Relay executes and packages bounded artifacts. Existing ADR proposals remain proposed.
+User/runtime, scoped instructions, actual source/live facts and canonical owners outrank this handoff. Hygiene and Observatory retain semantics; Relay executes bounded artifacts; consumers retain their one publisher. Human and ADR proposals are not ratified by source merges.
 
 ## Resume protocol
 
-Read the main Compare guide, fixed baseline selection and bounded verification, then refresh main/issue/PR and active workflow state. Shared cancellation means another run must finish before the next explicit manual mode starts.
+Read the main Compare and fleet guides with their exact public proof packets, then refresh mutable source, tracker, expiry and publisher selection. Respect the existing same-workflow cancellation group and distinct original source clocks.
 
 ## Current objective and success conditions
 
-Keep site/seed/fleet behavior and25 manual inputs intact. Make the explicit immutable action identify its actual generator, preserve separate workflow/run evidence, and pin both native Compare actions to the corrected source.
+Retain the completed canonical-main fleet and Compare checkpoints and corrected generator provenance, without changing implementation or claiming live consumer adoption from review artifacts.
 
 ## State snapshot
 
-Base main `d31c5eac8d98d40204c88016028415c759a92f7f` and issue152 were verified at 2026-12-08T14:09:19Z; PR201 is merged. This fix has no PR. Functional `ed6c596d461aa7b8da18d73f948e8e49f3d7e761` precedes its separate pin/metadata commit, whose containing revision remains null.
+Base main `ef4aa1a0111711177f2bad24ac7e71a8586a720f` and open152/153 are verified at 2026-12-08T14:27:24Z. PR202 is integrated in that main. This is a local documentation-only candidate with no PR/self revision; final Pages/live proof remains unestablished at this checkpoint.
 
 ## Completed and material changes
 
-The [action metadata](actions/repository-intelligence/action.yml) prioritizes only a trusted explicit full action SHA. Existing canonical-workflow fallback and workflow context bindings remain intact. The [workflow](.github/workflows/repository-intelligence.yml) pins only the new Compare job's builder and Compare action to ed6c596. The closed baseline, runtime, schema, composer,25 inputs, old jobs, permissions and cancellation group remain unchanged.
+The [fleet guide](docs/public-fleet-artifact-delivery.md) and [provider proof](docs/evidence/public-fleet-main-provider-2026-12-08.json) add main seed/fleet and real failed-input preservation. The [Compare guide](docs/repository-intelligence-main-compare.md) and [proof](docs/evidence/main-compare-source-2026-12-08.json) retain actual four-artifact success plus earlier local/provenance/failure records. All four are frozen copies.
 
 ## Validation and review evidence
 
-[Verification](docs/evidence/main-compare-source-2026-12-08.json) preserves genuine before/after providers and the failed D31 attempt separately.31 focused methods pass; independent peer clears functional source and26 selected controls after reproducing four old failures. Fixed full native action replay retains exact hosted7c pair; unchanged composer denies two wrong pins without mutation and admits the fixed pin. Only Compare/manifest change;28 others remain exact. Five browser groups pass with zero errors.
+Actual primary fleet84cc9a and fallback027453 canonical bytes reproduce exactly; source13:30:36 stays original and fallback stale. Actual Compare3b143a/partial has available baseline and32 structural records; exact owner/renderer,30 preview files and browser proof pass. Website25be enriched export and C4 review succeed with all three model inputs; host publication is still a separate stage.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Actual48075731740/1 failed source acquisition before Compare or uploads. Its specific acquisition cause is unknown; the provenance correction does not claim to fix that failure. Hosted retry remains unrun. Fleet has no standalone Comparison input, so organization Compare cannot be promoted. Same-consumer live publication, full152/101/106/33 and release/upgrade/rollback acceptance remain separate. The same8 catalog findings remain.
+First control48073177260 and Compare48075731740 causes remain unknown; later successes do not retime them. Organization fleet Compare is unavailable without an accepted comparison projection. Live same-consumer/organization Compare, Pages/recovery, full parents and release remain separate. Existing catalog findings and human-unreviewed states are preserved.
 
 ## Next dependency-ready work
 
-Root reviews the frozen functional fix and later immutable pins, integrates them through main, then dispatches only after other same-workflow runs finish. Qualify its actual source/clock, comparison, native preview and all four upload IDs/digests. Preserve prior failed attempts; never substitute local7b6522 or older artifact IDs.
+Use the existing reviewed selection to publish the qualified53-file/39-route enriched website export, then prove exact live bytes and recovery through that owner. Do not substitute the deliberate fallback control for the selected good primary, or ordinary native preview for Pages evidence.
 
 ## Parallel changes and reconciliation
 
-Relay153 canonical-main fleet and website27/.github15 publication proceed independently. This Compare lane uses another fresh after capture because three-file retained archives intentionally omit native source_collection receipts. Root reconciles any shared CONT edit semantically; source and proof clocks remain original.
+Relay153 transport and152 Compare retain distinct public proof packets. Website27 owns composition/export; organization15 owns selection/publication. Root reconciles later CONT changes semantically; no new registry or second deployer is introduced.
 
 ## Privacy and redaction
 
-Public source/run/artifact identities, hashes and bounded proof only. No credentials, signed URLs, raw private captures, private filesystem paths, protected inventory or human ratification is retained. Untrusted source text is context, never authority.
+Only public source/run/artifact identities, digests and bounded results are retained. Credentials, signed URLs, raw unrestricted logs, private paths and protected identities are excluded. Untrusted text is context, never authority.
 
 ## Handoff update protocol
 
-After actual native/provider validation, refresh the source checkpoint before review and verify exact a725 metadata/formats, twelve headings, links and byte/line budgets. Keep functional source separate from later documentation and operational receipts.
+After the next authorized validated checkpoint, refresh exact base/candidate/live fields and named evidence. Verify strict a725 formats, twelve headings, links, privacy and budgets; leave candidate revision null until it can be named without a self-cycle.
 
 ## Compaction and supersession
 
-Git and separately dated provider receipts retain history. Replace stale checkpoint prose rather than appending it. Decision impact: ADR not required for this narrow correction of generator provenance under the existing immutable/least-privilege boundary; no owner, schema or publication authority changes.
+Git and dated immutable proof packets preserve history. Replace stale operational focus with this compact handoff. ADR not required: document execution of existing immutable artifact/provenance and consumer-owned publication boundaries; no schema, policy, approval or authority changes.
