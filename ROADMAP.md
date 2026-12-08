@@ -231,6 +231,16 @@ This track turns the validated organization read model into a low-cognitive-load
 repository story. It is additive to the release-automation quest line above and
 follows the dependency order defined in Relay issue #27.
 
+**Public fleet source checkpoint (2026-12-07 America/New_York):**
+[#153](https://github.com/egohygiene/relay/issues/153) now qualifies the existing
+assembler with Hygiene's refreshed public projection, actual fresh Relay Git,
+stale captured Akashic Work and explicit unavailable Empathy input. The
+[source receipt](docs/evidence/public-fleet-source-qualification-2026-12-07.json)
+records native execution and isolation/recovery/privacy controls. The exact
+two-repository fleet supports the existing site-owned local preview. Hosted
+Compare-pair acquisition/upload, producer intake, publication and live recovery
+remain open; #106/#101 and Pace #13 retain their separate scopes.
+
 <!-- roadmap-step
 id: REL-RI-001
 status: complete

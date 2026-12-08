@@ -31,6 +31,7 @@ MAX_PLAN = 262144
 MAX_FLEET = 64 * 1024 * 1024
 MAX_HOST_FLEET = 16 * 1024 * 1024
 MAX_ACQUISITION_SECONDS = 240
+CATALOG_LOCK_PATH = SCRIPTS.parent / "contracts/public-fleet-catalog-admission.v1.lock.json"
 STATES = {"missing", "available", "expired", "inaccessible", "incompatible", "malformed", "wrong_repository"}
 HASH = re.compile(r"[0-9a-f]{64}")
 
@@ -69,7 +70,7 @@ def plan(args):
     requested = {row.get("repository") for row in value["repositories"]
                  if isinstance(row, dict) and isinstance(row.get("repository"), str)}
     catalog = module("relay_fleet_artifact_catalog", "public_catalog_admission.py")
-    rows, metadata = catalog.load(args.catalog_root, requested)
+    rows, metadata = catalog.load(args.catalog_root, requested, lock_path=CATALOG_LOCK_PATH)
     require(value["catalog_revision"] == metadata["revision"], "incompatible")
     public = {row["full_name"]: row for row in rows}
     selected = [row for row in value["repositories"]
@@ -223,7 +224,7 @@ def prepare(args):
     if args.catalog_root is None:
         catalog = module("relay_fleet_catalog_acquisition", "public_catalog_admission.py")
         with tempfile.TemporaryDirectory(prefix="relay-fleet-catalog-", dir=root) as temporary:
-            args.catalog_root = catalog.acquire(Path(temporary))
+            args.catalog_root = catalog.acquire(Path(temporary), lock_path=CATALOG_LOCK_PATH)
             return prepare(args)
     require(not args.output.is_relative_to(transport.safe(args.catalog_root)))
     if args.runtime is None:
@@ -269,7 +270,7 @@ def prepare(args):
     local_plan = args.output / "local-plan.json"
     write(local_plan, transport.encoded({"schema": "egohygiene.relay.public-fleet-plan/v1", "organization": "egohygiene",
         "visibility": "public", "catalog_revision": metadata["revision"],
-        "review_reference": "https://github.com/egohygiene/hygiene/pull/97", "repositories": local}))
+        "review_reference": "https://github.com/egohygiene/hygiene/issues/36", "repositories": local}))
     native = SimpleNamespace(runtime=args.runtime, catalog_root=args.catalog_root, artifact_root=args.artifact_root,
         plan=local_plan, observed_at=args.as_of, maximum_age_seconds=args.maximum_age_seconds,
         maximum_last_known_age_seconds=args.maximum_last_known_age_seconds, maximum_catalog_age_days=31,

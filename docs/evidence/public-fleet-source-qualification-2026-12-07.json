@@ -1,0 +1,163 @@
+{
+  "acceptance_matrix": [
+    {
+      "criterion": 1,
+      "remaining": "Canonical role/gate authority stays Hygiene; no discovery rewrite.",
+      "status": "source-qualified-public-slice"
+    },
+    {
+      "criterion": 2,
+      "remaining": "No actual private inventory accessed or private-adoption claim.",
+      "status": "source-qualified-with-synthetic-negative-controls"
+    },
+    {
+      "criterion": 3,
+      "remaining": "Exact local pins/hashes/clocks/coverage; not signed release/adoption evidence.",
+      "status": "source-qualified"
+    },
+    {
+      "criterion": 4,
+      "remaining": "Actual current/stale/missing mixed state and checksum/version/private isolation; broad performance remains unassessed.",
+      "status": "source-qualified"
+    },
+    {
+      "criterion": 5,
+      "remaining": "Local native replay and transport admission controls pass; actual read-only producer acquisition/upload remains open.",
+      "status": "partial"
+    },
+    {
+      "criterion": 6,
+      "remaining": "Actual native fleet delivered to existing site preview; no hosted fleet artifact/publication/live failed-refresh or recovery execution.",
+      "status": "partial"
+    },
+    {
+      "criterion": 7,
+      "remaining": "Current first slice is Ego public only. Cross-organization/private acceptance remains separate reviewed compatibility.",
+      "status": "open-upstream-scope"
+    }
+  ],
+  "action_catalog_followup": {
+    "current_local_unrelated_findings": 8,
+    "earlier_findings": 10,
+    "earlier_hosted_head": "46c00df1ef0b265f2acbc224db9e3594a7bc6f9f",
+    "earlier_hosted_run_id": 47958638033,
+    "global_green": false,
+    "scope": "Own fleet action README and discovery alias only; production code unchanged"
+  },
+  "authority": {
+    "adoption_authorized": false,
+    "hosted_producer_run": null,
+    "ordinary_upload_performed": false,
+    "private_inventory_read": false,
+    "provider_authentication_claim": false,
+    "publication_performed": false,
+    "source_qualification_only": true
+  },
+  "availability": [
+    {
+      "reason": null,
+      "repository": "egohygiene/akashic",
+      "represented_commit": "37c05735a6b0bd05e2064dcb8fae1553777412ac",
+      "status": "stale"
+    },
+    {
+      "reason": "UNAVAILABLE",
+      "repository": "egohygiene/empathy",
+      "represented_commit": null,
+      "status": "unavailable"
+    },
+    {
+      "reason": null,
+      "repository": "egohygiene/relay",
+      "represented_commit": "615d058df0ff5be4cd646230ef368ec13072c879",
+      "status": "current"
+    }
+  ],
+  "catalog": {
+    "artifact_path": "catalog/public-repositories.json",
+    "artifact_sha256": "3d45e21d319328aa4b8b05698481d2e65403bcc585d471fe5d394fcc74566201",
+    "helper_sha256": "fd3bb2099f2b9040502f19a8e582e4c4100653bd6cf2ea640cc36338dcfc4273",
+    "observed_at": "2026-12-08T00:13:07Z",
+    "owner": "egohygiene/hygiene",
+    "revision": "eaee94c059e286530e739fe82a9498afd0a4bf00",
+    "schema": "egohygiene.relay.public-catalog-admission/v1",
+    "schema_sha256": "eeb88b6a99de987500b946bd71c987e1fb7d0bd7350f466885c11ac7603c96d8",
+    "selected_sha256": "d7de4d0cb8385126bf5b3bcbf23186bff38261007f0ba7f924e9633a1cd9d5e5"
+  },
+  "checks": [
+    "actual-mixed-current-stale-unavailable-and-byte-repeat",
+    "excluded-inputs-do-not-change-public-bytes-or-diagnostics",
+    "bad-checksum-isolated-with-other-native-evidence-retained",
+    "failed-refresh-retains-explicit-baseline-as-stale-with-original-revision",
+    "explicit-simulated-age-boundary-refuses-expired-recovery",
+    "unsupported-version-isolated-before-normalization",
+    "private-source-variants-have-identical-public-denial-without-rejected-hashes",
+    "complete-review-and-native-fleet-independent-of-input-directory",
+    "missing-inputs-never-become-an-observed-empty-fleet"
+  ],
+  "decision_impact": "ADR not required: localized trust hardening and explicit producer pin selection implement the existing ADR-0007/ADR-0010 boundaries without a new schema, normalizer, registry, host or publication authority.",
+  "fleet_sha256": "2b09505b0a19f7d0d0e114a4f352b9661f5ee97137c56ee32cf12714ef788edc",
+  "focused_tests": {
+    "existing_dependency_compatibility": 6,
+    "existing_review_feed_compatibility": 6,
+    "failures": 0,
+    "new_runtime_controls": 4,
+    "new_transport_controls": 3
+  },
+  "functional_source": "d3f1df8d3de2bd680eed9b8eee65512752b671cd",
+  "functional_source_scope": "Production helper/runtime/catalog-selection change. Qualification harnesses are separately bound by their exact source SHA-256; they are not claimed to be members of this earlier functional commit.",
+  "human_date": "2026-12-07 America/New_York",
+  "implementation_sha256": "453110cecf84c2da1ea32815eb71257dbb7ada4b2ffe6da1ebbbbb4caf549646",
+  "independent_peer": {
+    "actual_runtime_cache_and_post_check_swaps": "passed",
+    "legacy_default_rows_and_metadata_bit_equal": "passed",
+    "new_public_rows": 30,
+    "old_public_catalog_revision": "627b448f655afb2f4366654ba3ca3050389e464a",
+    "old_public_rows": 28
+  },
+  "native_runtime": {
+    "egolint_sha256": "0a5a6ddc760f7f7a741a2f3d2087d1d6c245b38bebabd578ac029ca8f2f372e3",
+    "lock_sha256": "13c9d3dc38e2c52b564401c5a01e25600eb2cb761cb34c9db006e91192f3aa80"
+  },
+  "native_source_inputs": [
+    {
+      "collection_scope": "Eight bounded Git commits; partial Git/history; other seven domains uncollected",
+      "collector": "journey",
+      "projection_sha256": "3b75b1b056c451b6d078a2b4fc8feaaa4f80b9f1122912f32649aff9436f27e3",
+      "repository": "egohygiene/relay",
+      "source_commit": "615d058df0ff5be4cd646230ef368ec13072c879"
+    },
+    {
+      "collection_scope": "Actual retained public issue/PR captures from2026-12-06, replayed stale without refreshing their source clocks",
+      "collector": "work",
+      "projection_sha256": "2a4ea18d90cb5c3171e509506f3b0ca00fd644319ec51d2965c17362f643787a",
+      "provider_artifact_id": 15980829068,
+      "provider_run_attempt": 1,
+      "provider_run_id": 47635455146,
+      "repository": "egohygiene/akashic",
+      "source_commit": "37c05735a6b0bd05e2064dcb8fae1553777412ac"
+    }
+  ],
+  "observed_at": "2026-12-08T00:16:30Z",
+  "scope": "Actual explicitly supplied public source data, native owner execution and synthetic negative controls; no hosted acquisition/upload/publication qualification.",
+  "selected_requested_commits": {
+    "egohygiene/akashic": "37c05735a6b0bd05e2064dcb8fae1553777412ac",
+    "egohygiene/empathy": "8d9857218236d6bb7065b8663aa5abe7abb8e63f",
+    "egohygiene/relay": "615d058df0ff5be4cd646230ef368ec13072c879"
+  },
+  "source_sha256": {
+    "actions/repository-intelligence/scripts/assemble_public_fleet.py": "453110cecf84c2da1ea32815eb71257dbb7ada4b2ffe6da1ebbbbb4caf549646",
+    "actions/repository-intelligence/scripts/public_catalog_admission.py": "3e0c1be5be2f7239a20bbcfeacbbed335140f8f3ba1cf1d7d5220db698fed692",
+    "actions/repository-intelligence/scripts/repository_fleet_artifact.py": "78e6b6cd85daa6f540def4e14fee2354a151eea43be54dbc32c91a31d0923dec",
+    "tests/qualify_public_fleet.py": "8e5feea74639ce18d46a83971adb7c7e38de6f3546a55b70b1b3fa70d84a2ae6",
+    "tests/test_public_fleet_artifact.py": "96df74b1b7e9d173bfb538bc0a64590cc77aed5ac87e44e43881b1af479d006b",
+    "tests/test_public_fleet_runtime.py": "03a04a849041e9f8293fc869913ebfd52a0d10740e6c15e42c79222609b107c1"
+  },
+  "status": "passed",
+  "strict_continuity": {
+    "negative_controls": 3,
+    "schema_sha256": "a725e004fe0db2bf96a968c6e3f300d37ecf8b00b9a0923be5c5f4c529655916",
+    "status": "passed",
+    "validator": "jsonschema[format]4.26.0 with actual date-time extras"
+  }
+}
