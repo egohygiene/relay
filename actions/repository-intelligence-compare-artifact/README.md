@@ -54,6 +54,7 @@ The private artifact receipt records upload outcome as uploaded, unchanged or
 unknown; a possible failed upload is never described as confirmed unchanged.
 Retain that receipt through the caller's existing always-run evidence path.
 
-Native replay, two-revision consumer previews, hosted retention expiry,
-failure/cancellation scheduling, live Compare, upgrade and rollback acceptance
-remain deferred. Source/syntax inspection does not establish those outcomes.
+The [current main carrier checkpoint](../../docs/repository-intelligence-main-compare.md)
+records real two-provider-snapshot local native/browser proof and an explicit
+manual ordinary-artifact lane. Hosted Compare delivery, live same-consumer
+publication, upgrade and rollback still require their own exact run evidence.
