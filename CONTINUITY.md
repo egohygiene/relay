@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-08T01:03:21Z'
+  updated_at: '2026-12-08T01:04:44Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -75,14 +75,14 @@ state:
     handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-08T00:56:37Z'
+    observed_at: '2026-12-08T00:59:14Z'
     default_branch_revision: 615d058df0ff5be4cd646230ef368ec13072c879
     issue_state: open
     pull_request_state: open
-    notes: PR196 was created open/draft on main615d058 with source46c00df. Its native continuity/dependency jobs
-      passed; catalog validation stopped at ten known metadata findings. This documentation-only follow-up repairs
-      the two directly owned fleet README/alias omissions; local validation retains eight unrelated findings. Production
-      proof remains d3f1df8.
+    notes: At2026-12-08T00:59:14Z PR196 was created open/draft on main615d058 with source46c00df. Native continuity/dependency
+      jobs subsequently passed; catalog validation stopped at ten known metadata findings. The documentation follow-up
+      repairs the two directly owned fleet README/alias omissions; local validation retains eight unrelated findings.
+      Production proof remains d3f1df8.
   parallel_changes:
   - provider: github
     id: egohygiene/relay#106
