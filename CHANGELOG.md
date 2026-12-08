@@ -8,6 +8,10 @@ All notable changes to Relay are documented in this file. The format follows
 
 ### Added
 
+- A dated three-repository Intelligence publication acceptance review with
+  verified current Akashic/Empathy artifacts, receipts and live bytes; retained
+  failure/recovery proof and the current Relay reference-execution gap remain
+  separately attributed. This source reconciliation does not complete #33/#106.
 - An experimental read-only architecture-validation reusable workflow with
   immutable called-code and sibling inputs, isolated dependency preparation,
   bounded annotations/summary, fresh-evidence receipts and #6 report retention

@@ -288,13 +288,33 @@ The referenced files must already be present in the checked-out caller revision 
 
 ## Current canary evidence
 
-As of September 16, 2026, live organization code search shows:
+The [December 8 UTC acceptance review](evidence/2026-12-08-publication-acceptance.md)
+and its [machine record](evidence/2026-12-08-publication-acceptance.json) replace
+the earlier source-search-only summary with exact current artifact and live
+readback:
 
-- `egohygiene/empathy` pins `actions/repository-intelligence` in its repository-intelligence and Mindgarden Pages workflows and exposes a public `/intelligence/` route;
-- `egohygiene/akashic` pins `actions/repository-intelligence` in its Pages workflow and verifies the generated Intelligence subtree before deployment;
-- Relay's validation workflow dogfoods the reusable artifact workflow with no producer reports or Observatory snapshot, proving the partial-adoption path remains explicit rather than silently green.
+- Akashic source `37c05735a6b0bd05e2064dcb8fae1553777412ac`, actual
+  [47635455146/1](https://github.com/egohygiene/akashic/actions/runs/47635455146),
+  has five successful publication jobs, nine verified archive digests and
+  101 verified public content files; 72 consumer files remain preserved.
+- Empathy source `8d9857218236d6bb7065b8663aa5abe7abb8e63f`, actual
+  [47877158250/1](https://github.com/egohygiene/empathy/actions/runs/47877158250),
+  has four successful publication jobs, six verified archive digests and
+  93 verified live files; 63 consumer files remain preserved.
+- Both select generator `5de708368b42601e140c58f4ab8f305fe2dc5c82` through
+  consumer-owned composition and deployment. Native provenance verification
+  accepts both actual retained receipts. Collection clocks, missing normalized
+  data, findings and Akashic's `.nojekyll` packaging marker remain explicit.
 
-These integrations prove the builder and consumer-owned composition boundary. They do **not** by themselves satisfy the final `relay#33` migration goal of proving representative consumers against one current hardened Relay workflow revision. That adoption remains a separate bounded canary checkpoint.
+Current successful consumer publication is distinct from Relay's own reference
+workflow acceptance. Its last successful retained report identifies the actual
+November synthetic merge/called revision; current base
+`615d058df0ff5be4cd646230ef368ec13072c879` has no returned provider execution,
+and #194's validation failed with downstream artifact/provenance jobs skipped.
+The review preserves that gap and original recovery/failure evidence.
+#106/#33 remain open for the selected Relay reference proof and reviewed
+reconciliation. Final product polish, release and fleet adoption retain their
+separate owners.
 
 ## Invariants
 

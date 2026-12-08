@@ -375,11 +375,12 @@ Organization aggregation remains with Observatory and the organization host.
   context, exposes every route as an action output, and proves partial adoption
   plus aggregate supporting-view orchestration.
 - Observatory #24 is closed with owner-defined expectations. The
-  [Relay #102 candidate acceptance](docs/evidence/2026-12-06-search-attribution-acceptance.md)
+  [Relay #102 acceptance](docs/evidence/2026-12-06-search-attribution-acceptance.md)
   qualifies the existing field-attributed renderer and browser at functional
   source `907757d62657fd4fbe9348b253396d51b28837f4`, preserving explicit unavailable
-  attribution for opaque `search_text`. Review/merge of that bounded candidate
-  remains pending; no new index or runtime repin is introduced.
+  attribution for opaque `search_text`. PR #194 merged at
+  `615d058df0ff5be4cd646230ef368ec13072c879` and #102 is closed; no new index or
+  runtime repin was introduced.
   Observatory #5 still owns full conformance evidence; Relay #75
   renders that accepted evidence as the separate `/hygiene/` contract matrix.
 - Workflow parity #90/#91 is merged. Issue #29 stays closed; the linked #102
@@ -387,6 +388,13 @@ Organization aggregation remains with Observatory and the organization host.
 - Issue #33 remains open for #106's final evidence reconciliation and current
   canary verification. Its four preceding checkpoints are closed; migration
   implementation is no longer the next task.
+- The [December 8 UTC publication review](docs/evidence/2026-12-08-publication-acceptance.md)
+  verifies current Akashic/Empathy generator `5de7083`, fifteen archive digests,
+  native receipts, 72/63 preserved consumer files and fresh live content bytes.
+  It maps every #106/#33 criterion. A current Relay reference execution remains
+  unqualified: the last successful retained run has its own November source,
+  while #194 validation failed and downstream fixtures were skipped. This
+  candidate does not close #106/#33, perform deployment or erase baseline debt.
 - Checkpoint #104 is complete at Relay revision
   `ecdf1d9bd8eda0d1aa2388a7caffe867968578a7`: it owns the artifact-workflow
   trust matrix, read-only fork-safe execution, revision-scoped success
@@ -462,7 +470,7 @@ authority.
   Supported operational validation can serve this bounded ADR lane without
   claiming those parent issues or consumer publication complete.
 
-### Bounded Intelligence completion sequence
+### Recorded Intelligence completion sequence (2026-10-10)
 
 1. Review and integrate #115 / PR #135 against current `main`, preserving the
    existing shared renderers and the distinct source-admission gate. Reconcile
@@ -482,8 +490,8 @@ authority.
    publication closeout. These are separate evidence gates, not renderer rebuilds.
 6. Select required remaining route capabilities through #101's entry criteria;
    record any nonblocking/post-v1 disposition explicitly in the owning issues.
-   Observatory #24 is complete; Relay #102's linked source/UI qualification is
-   ready for review even though the supporting-view parent #29 is closed.
+   Observatory #24 and Relay #102 are complete. The supporting-view parent #29
+   remains closed; their source/UI proof is independent of #106 publication.
 7. Complete #101 integration/release acceptance, then the remaining Pace #13
    adoption waves without duplicating the ADR and roadmap campaigns.
 
