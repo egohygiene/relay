@@ -1,0 +1,346 @@
+{
+  "status": "passed",
+  "scope": "Actual canonical-main ordinary fleet provider evidence plus exact native captured-input replay and explicitly controlled negative policy cases; no dispatch/upload/publication by this replay",
+  "provider": {
+    "id": 48072047943,
+    "html_url": "https://github.com/egohygiene/relay/actions/runs/48072047943",
+    "head_sha": "7c5fe2b5e06d88fbf3c88fc5df61cab5b473b4c9",
+    "head_branch": "main",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "run_started_at": "2026-12-08T13:36:46Z",
+    "updated_at": "2026-12-08T13:37:42Z"
+  },
+  "artifact": {
+    "id": 16172267538,
+    "name": "public-repository-intelligence-fleet-v1-48072047943-1",
+    "digest": "sha256:dbfee82e571d6e9b11cc67f1c6ec206d431947c849cd847b371c7957af972f23",
+    "size_in_bytes": 5732,
+    "expired": false,
+    "created_at": "2026-12-08T13:37:39Z",
+    "expires_at": "2027-01-07T13:37:38Z",
+    "workflow_run": {
+      "id": 48072047943,
+      "repository_id": 1321918958,
+      "head_repository_id": 1321918958,
+      "head_branch": "main",
+      "head_sha": "7c5fe2b5e06d88fbf3c88fc5df61cab5b473b4c9"
+    }
+  },
+  "zip_sha256": "dbfee82e571d6e9b11cc67f1c6ec206d431947c849cd847b371c7957af972f23",
+  "manifest_sha256": "67078590458f10cc88a65703d7a4abcf185876997fca793ceff8b2e0bcbf2423",
+  "fleet_sha256": "84cc9aac9348d7e57ba3fd505fd97d67d50e262512422b17470c0d25d5d94438",
+  "native_source": "71d3e4b2ec637751e71255618fbf9026b44e6cd8",
+  "observed_at": "2026-12-08T13:34:35Z",
+  "seed_observed_at": "2026-12-08T13:30:36Z",
+  "canonical_fleet_repositories": 1,
+  "selected_public_slots": 2,
+  "assembly_status": "partial",
+  "provider_acquisition": "github-read-only",
+  "local_replay_acquisition": "captured-inputs",
+  "native_replay_exact_canonical_bytes": true,
+  "checks": [
+    "Exact native captured-input replay reproduces every canonical fleet byte from the actual hosted artifact; replay remains labelled captured-inputs",
+    "Repeated actual-source assembly is byte-identical",
+    "Controlled wrong-candidate digest retains the explicit genuine seed as last-known/stale with its original represented commit and observation clock",
+    "At the same actual evaluation clock, an explicitly tighter one-minute recovery policy refuses the older seed; no fabricated historical/future clock is used",
+    "Synthetic excluded rows do not change public native bytes or diagnostics",
+    "Absent selected source never becomes an observed-empty fleet"
+  ],
+  "limits": [
+    "Native record_status remains unknown; Git/history collection is fresh partial and seven domains remain uncollected.",
+    "Empathy was explicitly unselected/unavailable, not observed empty.",
+    "Negative digest and tighter age policy cases are controls, not historical provider refresh events.",
+    "Actual producer is canonical main7c; website provider/export/publication admission remains independently owned.",
+    "No live publication, new release or provider recovery claim."
+  ],
+  "jobs": [
+    {
+      "id": 147497164680,
+      "name": "Validate explicit ordinary artifact mode",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate mode and public Relay carrier before checkout or source lookup",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147497167108,
+      "name": "Generate Repository Intelligence site artifact",
+      "status": "completed",
+      "conclusion": "skipped",
+      "steps": []
+    },
+    {
+      "id": 147497236570,
+      "name": "Retain the exact public fleet handoff",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Select the supported Python runtime",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Acquire and retain the exact public fleet handoff",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require the genuine ordinary fleet upload and canonical bindings",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Select the supported Python runtime",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147497239594,
+      "name": "Retain one real normalized public snapshot seed",
+      "status": "completed",
+      "conclusion": "skipped",
+      "steps": []
+    }
+  ],
+  "observed_at_utc": "2026-12-08T13:57:44.135102+00:00",
+  "seed": {
+    "provider_run_id": 48070883002,
+    "provider_run_attempt": 1,
+    "provider_head_branch": "main",
+    "provider_conclusion": "success",
+    "source_commit": "7c5fe2b5e06d88fbf3c88fc5df61cab5b473b4c9",
+    "observed_at": "2026-12-08T13:30:36Z",
+    "snapshot_artifact_id": 16172991276,
+    "receipt_artifact_id": 16172597365,
+    "snapshot_sha256": "eabd21e611467609713d6b9204a1bc65a4aef993a21e2fe266e503235ec37647",
+    "projection_sha256": "fb228139c078a84d13c237f0d948975ad8ac90c72f11bfa8f16dc847121f6ed2",
+    "manifest_sha256": "3c1fdf8a4f860353e71d8b5a3e46463fc36d97713f6554841ec69346e23b103d",
+    "record_status": "unknown",
+    "entity_count": 9,
+    "event_count": 8,
+    "native_owner_source": "db2469f10fc4bf75dd7ff9dbb73467d8322a94dd"
+  },
+  "runtime_scope": {
+    "immutable_runtime_sources_and_lock_match": true,
+    "canonical_fleet_output_identical": true,
+    "binary_difference": {
+      "egolint_sha256": {
+        "hosted": "e4a176eeda39f62fbe282203399e19282bc06e2c8fb3c94a661917c3c4192e5a",
+        "local": "0a5a6ddc760f7f7a741a2f3d2087d1d6c245b38bebabd578ac029ca8f2f372e3"
+      }
+    },
+    "notes": "Local and hosted native EgoLint executables are separately hashed; source/lock identity and exact canonical output agree. No binary reproducibility claim."
+  },
+  "control_provider": {
+    "status": "passed",
+    "observed_at": "2026-12-08T13:55:22.129205+00:00",
+    "scope": "Actual deliberately invalid-candidate checksum control and explicit genuine last-known fallback; not a historical collector outage or production selection",
+    "provider": {
+      "id": 48074403887,
+      "run_attempt": 1,
+      "head_sha": "7c5fe2b5e06d88fbf3c88fc5df61cab5b473b4c9",
+      "head_branch": "main",
+      "event": "workflow_dispatch",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-08T13:49:45Z",
+      "run_started_at": "2026-12-08T13:49:45Z",
+      "updated_at": "2026-12-08T13:50:55Z",
+      "html_url": "https://github.com/egohygiene/relay/actions/runs/48074403887"
+    },
+    "artifact": {
+      "id": 16173646947,
+      "name": "public-repository-intelligence-fleet-v1-48074403887-1",
+      "digest": "sha256:a947b07df3bc9fa8fa38a34fe635c75f05358c70aa289f6fb4c604d7490155b3",
+      "size_in_bytes": 5749,
+      "expired": false,
+      "created_at": "2026-12-08T13:50:52Z",
+      "expires_at": "2027-01-07T13:50:50Z",
+      "workflow_run": {
+        "id": 48074403887,
+        "repository_id": 1321918958,
+        "head_repository_id": 1321918958,
+        "head_branch": "main",
+        "head_sha": "7c5fe2b5e06d88fbf3c88fc5df61cab5b473b4c9"
+      }
+    },
+    "zip_sha256": "a947b07df3bc9fa8fa38a34fe635c75f05358c70aa289f6fb4c604d7490155b3",
+    "fleet_sha256": "02745332118de73cfda63228f9af7b1782b28ad4e3f7c99c504927882d4d4ad2",
+    "manifest_sha256": "c0354ccffcd2d5114a83739e1640bd3fd142a2b82a1b4b131908d275776e0699",
+    "manifest_acquisition": "github-read-only",
+    "native_replay_acquisition": "captured-inputs",
+    "native_replay_exact_canonical_bytes": true,
+    "candidate_acquisition_state": "malformed",
+    "last_known_acquisition_state": "available",
+    "relay_status": "last_known",
+    "relay_reason": "UNAVAILABLE",
+    "source_freshness": "stale",
+    "seed_original_observed_at": "2026-12-08T13:30:36Z",
+    "control_evaluated_at": "2026-12-08T13:37:15Z",
+    "canonical_core_rows": 1,
+    "selected_public_slots": 2,
+    "record_status": "unknown",
+    "primary_good_artifact_still_retained": {
+      "id": 16172267538,
+      "digest": "sha256:dbfee82e571d6e9b11cc67f1c6ec206d431947c849cd847b371c7957af972f23",
+      "expired": false
+    },
+    "primary_production_selection_changed": false,
+    "prior_failed_attempt": {
+      "run_id": 48073177260,
+      "conclusion": "failure",
+      "artifacts": 0,
+      "cause": "not established; sanitized preparation denial only",
+      "evidence": "#/first_control_failure"
+    },
+    "limits": [
+      "Control is an intentional invalid-checksum selection, not an observed historical outage.",
+      "The successful primary artifact and selected production path remain independent and unchanged.",
+      "This artifact proof does not establish host rollback or Pages publication; those require their own consumer receipts."
+    ]
+  },
+  "consumer_scope": "This ordinary canonical-main artifact proof does not itself establish website export/companion receipt, Pages selection, live publication or host recovery; those remain separately owned evidence.",
+  "decision_impact": "ADR not required: execute existing immutable artifact/owner and consumer-owned publication boundaries (Relay ADR0007/0010).",
+  "strict_manifest_validation": {
+    "status": "passed",
+    "schema_sha256": "9e0b4a3da56e7df434ce03229ac53f8c7f07c643dd095b7a45e21e13f6a2850c",
+    "validator": "jsonschema[format]==4.26.0",
+    "actual_manifests": 2,
+    "primary_and_control_strict_formats": true
+  },
+  "first_control_failure": {
+    "status": "observed failed attempt; no fallback-provider success claimed",
+    "observed_at": "2026-12-08T13:47:37.900607+00:00",
+    "control_run_id": 48073177260,
+    "run_attempt": 1,
+    "producer_source": "7c5fe2b5e06d88fbf3c88fc5df61cab5b473b4c9",
+    "provider_head_branch": "main",
+    "provider_conclusion": "failure",
+    "ordinary_artifacts": 0,
+    "plan_sha256": "e159905bfa4c7049c8b987f5105034abc7381963ec371d3d08dd2d960843121f",
+    "dispatch_sha256": "a391b77d1ca8c9280f19aaddb62d7ed41726088f45a851fc11e41ac2295a9e96",
+    "jobs": [
+      {
+        "id": 147501151681,
+        "name": "Validate explicit ordinary artifact mode",
+        "status": "completed",
+        "conclusion": "success",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Validate mode and public Relay carrier before checkout or source lookup",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 147501154745,
+        "name": "Generate Repository Intelligence site artifact",
+        "status": "completed",
+        "conclusion": "skipped",
+        "steps": []
+      },
+      {
+        "id": 147501221540,
+        "name": "Retain the exact public fleet handoff",
+        "status": "completed",
+        "conclusion": "failure",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Select the supported Python runtime",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Acquire and retain the exact public fleet handoff",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "name": "Require the genuine ordinary fleet upload and canonical bindings",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Post Select the supported Python runtime",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      {
+        "id": 147501224936,
+        "name": "Retain one real normalized public snapshot seed",
+        "status": "completed",
+        "conclusion": "skipped",
+        "steps": []
+      }
+    ],
+    "bounded_failure_log": [
+      "2026-12-08T13:43:16.0758314Z ##[end-action id=fleet.plan;outcome=success;conclusion=success;duration_ms=814]",
+      "2026-12-08T13:43:34.5035183Z Public fleet artifact: catalog, source or artifact admission denied",
+      "2026-12-08T13:43:34.5152672Z ##[error]Process completed with exit code 3.",
+      "2026-12-08T13:43:34.5162365Z ##[end-action id=fleet.prepare;outcome=failure;conclusion=failure;duration_ms=18438]",
+      "2026-12-08T13:43:34.5170332Z ##[end-action id=fleet.upload;outcome=skipped;conclusion=skipped;duration_ms=0]"
+    ],
+    "native_same_input_captured_reproduction": "passes exact owner prepare and retains original stale last-known; does not diagnose actual provider/runtime acquisition failure",
+    "primary_artifact_still_retained": {
+      "artifact_id": 16172267538,
+      "digest": "sha256:dbfee82e571d6e9b11cc67f1c6ec206d431947c849cd847b371c7957af972f23",
+      "expired": false
+    },
+    "primary_selector_changed": false,
+    "scope": "Deliberate bad-checksum control. Failed real attempt remains separate from successful main production; no fabricated outage or replay-as-provider claim."
+  }
+}

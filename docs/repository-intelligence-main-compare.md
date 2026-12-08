@@ -70,7 +70,48 @@ establish a usable comparison or publication. Baseline denial preserves the
 prior immutable artifact and its original clocks; unavailable/expired input is
 never called observed-empty or healthy.
 
-## Current actual-source proof
+## Actual hosted comparison and native preview
+
+[Run 48079271197/1](https://github.com/egohygiene/relay/actions/runs/48079271197)
+completed successfully at main source
+`ef4aa1a0111711177f2bad24ac7e71a8586a720f`, with actual generator
+`ed6c596d461aa7b8da18d73f948e8e49f3d7e761`. The genuine before observation
+remains `2026-12-08T04:28:27Z`; the new after capture is
+`2026-12-08T14:15:33Z`. This is a new run, separate from the preserved failed
+attempt. Collection, baseline admission/composition, all ordinary uploads and
+the final actual-evidence gate succeeded.
+
+| Ordinary artifact | Actual hosted artifact |
+| --- | --- |
+| Current original pair and manifest | [16174039856](https://github.com/egohygiene/relay/actions/runs/48079271197/artifacts/16174039856) |
+| Independent operational receipt | [16175821786](https://github.com/egohygiene/relay/actions/runs/48079271197/artifacts/16175821786) |
+| Exact comparison JSON | [16174989250](https://github.com/egohygiene/relay/actions/runs/48079271197/artifacts/16174989250) |
+| Native preview, including `compare/index.html` | [16175921726](https://github.com/egohygiene/relay/actions/runs/48079271197/artifacts/16175921726) |
+
+The downloaded four ZIP digests match provider/upload evidence. The exact
+native owner re-normalizes both original pairs and recomputes the hosted
+comparison byte-for-byte:
+`3b143aafb0bc80ea79848292f5f480e38c0c80c838641380a181073b4d0e11e7`.
+It remains `partial`, with an `available` baseline. Its 32 structural records
+come from eight added/eight removed entities and eight added/eight removed
+Git events in the two bounded windows; this is not evidence of deleted commits
+or a causal explanation.
+
+All 30 native bundle files validate, including truthful immutable generator
+provenance and the exact source receipt/current pair. The Compare page also
+matches the pinned native renderer byte-for-byte. The actual manifest digest is
+`66300ecfd9be5e2e9cac61d491dde1ef00f8ab35d2a0708d933093e6f84f0862`;
+the bundle digest is
+`2b44aab56ed98edeb611c2b92b3319a5b8fd6fa2738d8c1d13bbceb70cc47654`.
+
+Chromium verifies the actual downloaded preview at 1440/768/390, original
+before/after links, partial disclosure, 32 records, keyboard access and no
+JavaScript. Page, console, request and HTTP failures are zero, and all sealed
+bytes remain unchanged. Native validation uses an exact byte-identical copy under the clean EF4
+consumer's `dist`, preserving the existing path boundary. These ordinary
+hosted review artifacts do not establish live consumer or organization Compare.
+
+## Earlier exact-source local qualification
 
 The [bounded verification](evidence/main-compare-source-2026-12-08.json)
 records actual first seed `47986805057/1` and canonical-main seed
@@ -94,7 +135,7 @@ changed view digests. Window membership changes do not prove commits were
 deleted, uncollected domains changed, defects were resolved or a causal story.
 The native partial state remains visible.
 
-A later real `snapshot-compare` provider run takes its own fresh after capture;
+Every later `snapshot-compare` provider run takes its own fresh after capture;
 its exact represented commit, clock and comparison digest must be recorded
 from that run, rather than copied from the local `ed18`→`7c5` proof.
 
@@ -122,8 +163,9 @@ native action replay uses fixed generator `ed6c596`, mutable wrapper `d31c5ea`
 and actual consumer `7c5fe2b` as distinct identities. It reproduces the hosted
 current pair exactly under the unchanged runtime. The unchanged composer
 rejects both wrong generator pins without modifying bytes, then admits the
-matching fixed pin with only Compare and its manifest changed. This remains
-local qualification; a new actual provider run must establish its own result.
+matching fixed pin with only Compare and its manifest changed. That remains
+local qualification; the separately recorded actual run above establishes its
+own provider result.
 
 ## Remaining consumer acceptance
 
