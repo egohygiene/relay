@@ -1,0 +1,10 @@
+/* Copyright 2026 Ego Hygiene */
+/* SPDX-License-Identifier: MIT */
+
+.ri-organization-return {
+    padding: .75rem 1.25rem;
+    border-bottom: 1px solid currentColor;
+    font: inherit;
+}
+.ri-organization-return a { color: inherit; text-underline-offset: .2em; }
+.ri-organization-return a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }

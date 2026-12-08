@@ -4,7 +4,7 @@
 (() => {
     "use strict";
     const contextKeys = new Set([
-        "q", "state", "kind", "from", "to", "entity", "compare-left", "compare-right",
+        "q", "state", "kind", "from", "to", "entity", "repository", "evidence", "compare-left", "compare-right",
         "journey-left", "journey-right", "relationship", "assertion", "freshness", "scope",
         "check-state", "readiness", "implementation", "owner", "date", "domain", "component",
         "roadmap", "chapter", "release", "decision", "actor",

@@ -129,6 +129,13 @@ inputs:
       for this repository; requires identity-manifest and a selected web favicon.
     required: false
     default: ""
+  organization-dashboard-url:
+    description: >-
+      Optional explicit canonical public HTTPS organization Intelligence URL.
+      Adds a return link on every generated page for public consumers only;
+      no host is discovered or publication authorized.
+    required: false
+    default: ""
   observatory-comparison:
     description: >-
       Optional repository-relative path to a public-safe Observatory Repository
@@ -1059,9 +1066,11 @@ runs:
         INPUT_OUTPUT_DIRECTORY: "${{ inputs.output-directory }}"
         INPUT_IDENTITY_MANIFEST: "${{ inputs.identity-manifest }}"
         INPUT_IDENTITY_MODEL: "${{ inputs.identity-model }}"
+        INPUT_ORGANIZATION_DASHBOARD_URL: "${{ inputs.organization-dashboard-url }}"
         RESOLVED_GENERATOR_COMMIT: "${{ steps.metadata.outputs.generator-commit }}"
         RESOLVED_GENERATOR_VERSION: "${{ steps.metadata.outputs.generator-version }}"
         RESOLVED_REPOSITORY: "${{ steps.metadata.outputs.repository }}"
+        RESOLVED_REPOSITORY_VISIBILITY: "${{ steps.metadata.outputs.repository-visibility }}"
         RESOLVED_SOURCE_COMMIT: "${{ steps.metadata.outputs.source-commit }}"
         RESOLVED_SOURCE_EPOCH: "${{ steps.metadata.outputs.source-epoch }}"
       run: |
@@ -1073,6 +1082,14 @@ runs:
             --repository "${RESOLVED_REPOSITORY}" \
             --identity-manifest "${INPUT_IDENTITY_MANIFEST}" \
             --identity-model "${INPUT_IDENTITY_MODEL}"
+        fi
+        if [[ -n "${INPUT_ORGANIZATION_DASHBOARD_URL}" ]]; then
+          python3 "${GITHUB_ACTION_PATH}/scripts/apply_repository_navigation.py" \
+            --repository-root "${GITHUB_WORKSPACE}" \
+            --output-root "${GITHUB_WORKSPACE}/${INPUT_OUTPUT_DIRECTORY}" \
+            --repository "${RESOLVED_REPOSITORY}" \
+            --repository-visibility "${RESOLVED_REPOSITORY_VISIBILITY}" \
+            --organization-dashboard-url "${INPUT_ORGANIZATION_DASHBOARD_URL}"
         fi
         python3 "${GITHUB_ACTION_PATH}/scripts/create_repository_intelligence_build_manifest.py" \
           --repository-root "${GITHUB_WORKSPACE}" \

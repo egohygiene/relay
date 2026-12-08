@@ -22,6 +22,22 @@ inputs:
   output-directory:
     description: New review directory under an existing trusted parent; never a publication destination.
     required: true
+  navigation-directory:
+    description: Optional independently selected existing public repository-directory source file for exact root destinations, separate from candidate export bytes.
+    required: false
+    default: ""
+  navigation-directory-sha256:
+    description: Exact reviewed SHA-256 of navigation-directory; required together. This selects destinations, not publication truth.
+    required: false
+    default: ""
+  navigation-publications:
+    description: Optional independently selected existing public repository-publications source file for its explicit canonical child routes.
+    required: false
+    default: ""
+  navigation-publications-sha256:
+    description: Exact reviewed SHA-256 of navigation-publications; required together.
+    required: false
+    default: ""
 outputs:
   review-directory:
     description: Local verified review directory, including manifest and intake receipt.
@@ -52,8 +68,19 @@ runs:
         INTAKE_ORIGIN: ${{ inputs.origin }}
         INTAKE_BASE_PATH: ${{ inputs.base-path }}
         INTAKE_OUTPUT_DIRECTORY: ${{ inputs.output-directory }}
+        INTAKE_NAVIGATION_DIRECTORY: ${{ inputs.navigation-directory }}
+        INTAKE_NAVIGATION_DIRECTORY_SHA256: ${{ inputs.navigation-directory-sha256 }}
+        INTAKE_NAVIGATION_PUBLICATIONS: ${{ inputs.navigation-publications }}
+        INTAKE_NAVIGATION_PUBLICATIONS_SHA256: ${{ inputs.navigation-publications-sha256 }}
       run: |
         set -euo pipefail
+        navigation_arguments=()
+        if [[ -n "$INTAKE_NAVIGATION_DIRECTORY" || -n "$INTAKE_NAVIGATION_DIRECTORY_SHA256" ]]; then
+          navigation_arguments+=(--navigation-directory "$INTAKE_NAVIGATION_DIRECTORY" --navigation-directory-sha256 "$INTAKE_NAVIGATION_DIRECTORY_SHA256")
+        fi
+        if [[ -n "$INTAKE_NAVIGATION_PUBLICATIONS" || -n "$INTAKE_NAVIGATION_PUBLICATIONS_SHA256" ]]; then
+          navigation_arguments+=(--navigation-publications "$INTAKE_NAVIGATION_PUBLICATIONS" --navigation-publications-sha256 "$INTAKE_NAVIGATION_PUBLICATIONS_SHA256")
+        fi
         python3 -I "${GITHUB_ACTION_PATH}/scripts/static_intake.py" \
           --archive "$INTAKE_ARCHIVE" \
           --archive-sha256 "$INTAKE_ARCHIVE_SHA256" \
@@ -61,5 +88,6 @@ runs:
           --producer-commit "$INTAKE_PRODUCER_COMMIT" \
           --origin "$INTAKE_ORIGIN" \
           --base-path "$INTAKE_BASE_PATH" \
+          "${navigation_arguments[@]}" \
           --output-directory "$INTAKE_OUTPUT_DIRECTORY" \
           --github-output "$GITHUB_OUTPUT"
