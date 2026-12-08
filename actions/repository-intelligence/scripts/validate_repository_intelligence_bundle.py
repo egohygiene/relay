@@ -23,6 +23,10 @@ _identity_spec = importlib.util.spec_from_file_location("relay_bundle_identity",
     Path(__file__).with_name("apply_repository_identity.py"))
 identity_pack = importlib.util.module_from_spec(_identity_spec)
 _identity_spec.loader.exec_module(identity_pack)
+_navigation_spec = importlib.util.spec_from_file_location("relay_bundle_navigation",
+    Path(__file__).with_name("apply_repository_navigation.py"))
+organization_navigation = importlib.util.module_from_spec(_navigation_spec)
+_navigation_spec.loader.exec_module(organization_navigation)
 
 ROUTED_BUNDLE_FILES = {
     "build-manifest.json",
@@ -195,10 +199,14 @@ class ReferenceCollector(HTMLParser):
         self.references: list[tuple[str, str]] = []
         self.fragments: set[str] = set()
         self.source_repositories: set[str] = set()
+        self.organization_returns: list[str] = []
 
     def handle_starttag(
         self, tag: str, attrs: list[tuple[str, str | None]]
     ) -> None:
+        attributes = dict(attrs)
+        if tag == "a" and "data-organization-return" in attributes and attributes.get("href"):
+            self.organization_returns.append(attributes["href"])
         for key, value in attrs:
             if key in {"href", "src"} and value is not None:
                 self.references.append((tag, value))
@@ -274,6 +282,7 @@ def canonical_output_root(repository_root: Path, output_root: Path) -> tuple[Pat
 def expected_bundle_files(output_root: Path) -> set[str]:
     try:
         branding = identity_pack.bundle_files(output_root)
+        branding |= organization_navigation.bundle_files(output_root)
     except (ValueError, OSError, KeyError, TypeError) as error:
         raise BundleValidationError("Identity selection payload is incompatible") from error
     if not (output_root / "now/index.html").is_file():
@@ -1439,11 +1448,19 @@ def validate_html_references(
     destinations: set[str] = set()
     expected_files = expected_bundle_files(output_root)
     collectors: dict[Path, ReferenceCollector] = {}
+    try:
+        organization_selection = organization_navigation.selection(output_root, repository)
+    except (ValueError, OSError, KeyError, TypeError) as error:
+        raise BundleValidationError("Organization navigation selection is incompatible") from error
     for relative_name in sorted(name for name in expected_files if name.endswith(".html")):
         html_path = output_root / relative_name
         collector = ReferenceCollector()
         collector.feed(html_path.read_text(encoding="utf-8"))
         collectors[html_path.resolve()] = collector
+        if organization_selection is not None:
+            if (len(collector.organization_returns) != 1
+                    or not organization_navigation.admitted_return(collector.organization_returns[0], organization_selection)):
+                raise BundleValidationError("Every selected page requires one bound organization return link")
     document_fragments = {
         path: collector.fragments for path, collector in collectors.items()
     }
@@ -1453,7 +1470,10 @@ def validate_html_references(
             for repository_name in collector.source_repositories
         ):
             raise BundleValidationError("generated source repository is invalid")
-        for _, value in collector.references:
+        for tag, value in collector.references:
+            if (tag == "a" and value in collector.organization_returns
+                    and organization_navigation.admitted_return(value, organization_selection)):
+                continue
             destination = resolve_local_reference(
                 output_root,
                 value,
@@ -1728,6 +1748,8 @@ def validate_bundle(
     """Validate the complete generated subtree."""
 
     root, output = canonical_output_root(repository_root, output_root)
+    if (output / organization_navigation.RECEIPT).exists() and repository_visibility != "public":
+        raise BundleValidationError("Public organization navigation requires a public consumer")
     if not REPOSITORY_PATTERN.fullmatch(repository):
         raise BundleValidationError("consumer repository must use owner/name form")
     if not FULL_SHA_PATTERN.fullmatch(source_commit):

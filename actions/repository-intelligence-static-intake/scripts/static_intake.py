@@ -26,7 +26,8 @@ import shutil
 import stat
 import struct
 import sys
-from urllib.parse import unquote, urljoin, urlsplit
+import types
+from urllib.parse import parse_qsl, unquote, urljoin, urlsplit, urlunsplit
 import zipfile
 import xml.etree.ElementTree as ET
 
@@ -40,6 +41,11 @@ ADMISSION_PATH = ROOT.parent / "repository-intelligence/scripts/public_catalog_a
 ADMISSION_LOCK = CONTRACTS / "public-catalog-admission.hygiene-49639c1.v1.lock.json"
 ADMISSION_LOCK_SHA256 = "c7ed36734d8474bb11e866286e159c5af13fae0d69d64884db9d9973f786fe32"
 ADMISSION_ARTIFACT = ROOT.parent / "repository-intelligence/contracts/public-repositories.hygiene-49639c1.json"
+CURRENT_ADMISSION_LOCK = CONTRACTS / "public-catalog-admission.hygiene-eaee94c.v1.lock.json"
+CURRENT_ADMISSION_LOCK_SHA256 = "a22729eb9d593e3107f17d7e4a49c8f480ce00902b174446a9b29363a496956c"
+CURRENT_ADMISSION_ARTIFACT = ROOT.parent / "repository-intelligence/contracts/public-repositories.hygiene-eaee94c.json"
+NAVIGATION_REGISTRY = ROOT.parent / "repository-intelligence/contracts/repository-intelligence-routes.v1.registry.json"
+NAVIGATION_REGISTRY_SHA256 = "95c9db34dc0b66bb090bd92f89ce16cb7f850a0bbf9a47bd3d64f7ac3d0ad7f3"
 MAX_FILE = 16 * 1024 * 1024
 MAX_TOTAL = 64 * 1024 * 1024
 MAX_ARCHIVE = 80 * 1024 * 1024
@@ -110,7 +116,7 @@ def shape(value, schema):
     descriptive = {"$schema", "$id", "title", "description", "$comment"}
     supported = {"type", "const", "enum", "properties", "required", "additionalProperties",
                  "items", "minItems", "maxItems", "uniqueItems", "minLength", "maxLength",
-                 "pattern", "minimum", "maximum", "format", "allOf", "anyOf", "if", "then", "else"}
+                 "pattern", "minimum", "maximum", "format", "allOf", "anyOf", "oneOf", "if", "then", "else"}
     require(isinstance(schema, dict) and not (set(schema) - descriptive - supported))
     if "type" in schema:
         kind = schema["type"]
@@ -133,6 +139,15 @@ def shape(value, schema):
             except ValueError:
                 pass
         require(valid)
+    if "oneOf" in schema:
+        matches = 0
+        for child in schema["oneOf"]:
+            try:
+                shape(value, child)
+                matches += 1
+            except ValueError:
+                pass
+        require(matches == 1)
     if "if" in schema:
         try:
             shape(value, schema["if"])
@@ -314,14 +329,228 @@ def asset_name(value):
     return ASSET.fullmatch(value) or BROWSER_MANIFEST.fullmatch(value) or IDENTITY_NOTICE.fullmatch(value)
 
 
+def navigation_instant(value):
+    require(isinstance(value, str)
+            and re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?Z", value))
+    return datetime.fromisoformat(value[:-1] + "+00:00")
+
+
+def navigation_base(value):
+    parsed = clean_url(value)
+    require(parsed.scheme == "https" and parsed.netloc == parsed.hostname
+            and not parsed.query and not parsed.fragment and "%" not in parsed.path)
+    host = public_host(parsed.hostname)
+    require(not re.search(r"(?:^|\.)(?:onion|home|lan|corp|intranet|arpa)$", host)
+            and not re.search(r"(?:^|\.)(?:[0-9]+|0x[a-f0-9]+)$", host))
+    require(re.fullmatch(r"/(?:[A-Za-z0-9_.-]+/)*intelligence/", parsed.path)
+            and all(part not in {".", "..", ".git"} for part in parsed.path.split("/")))
+    return parsed
+
+
+def navigation_provenance(value, repository, *, revision=None, run=False):
+    parsed = clean_url(value)
+    require(parsed.scheme == "https" and parsed.netloc == "github.com"
+            and not parsed.query and not parsed.fragment and "%" not in parsed.path)
+    prefix = "/" + repository + "/"
+    require(parsed.path.startswith(prefix))
+    path = parsed.path[len(prefix):]
+    if run:
+        require(re.fullmatch(r"actions/runs/[1-9][0-9]*(?:/attempts/[1-9][0-9]*)?", path))
+    else:
+        require(isinstance(revision, str) and HEX40.fullmatch(revision)
+                and re.fullmatch(r"blob/" + revision + r"/[A-Za-z0-9._/-]+", path)
+                and all(part not in {"", ".", "..", ".git"} for part in path.split("/")))
+
+
+def navigation_source(value, public_names, as_of):
+    require(isinstance(value, dict) and set(value) == {"repository", "revision", "path", "sha256", "observed_at"}
+            and value.get("repository") in public_names)
+    require(isinstance(value["revision"], str) and HEX40.fullmatch(value["revision"])
+            and isinstance(value["sha256"], str) and HEX64.fullmatch(value["sha256"]))
+    path_name(value["path"])
+    require(navigation_instant(value["observed_at"]) <= as_of)
+
+
+def navigation_routes():
+    """Use the existing immutable Hygiene repository profile, not guessed aliases."""
+    content = read_regular(NAVIGATION_REGISTRY, MAX_FILE)
+    require(sha256(content) == NAVIGATION_REGISTRY_SHA256)
+    value = document(content)
+    require(value.get("schema") == "egohygiene.public-site-surface-registry/v1"
+            and value.get("version") == "1.0.0-alpha.1")
+    result = {}
+    for row in value["surfaces"]:
+        binding = row.get("route_bindings", {}).get("repository")
+        if row.get("renderer_contract") != "relay-compatible" or not isinstance(binding, dict):
+            continue
+        canonical = binding.get("canonical_route")
+        if isinstance(canonical, str) and canonical.startswith("/intelligence/"):
+            require(re.fullmatch(r"/intelligence/(?:[a-z0-9-]+/)*", canonical))
+            result[row["id"]] = canonical
+    require(result.get("intelligence") == "/intelligence/")
+    return result
+
+
+class NavigationObject(dict):
+    """Keep duplicate-key ambiguity until a row's public identity is admitted."""
+    def __init__(self, entries):
+        super().__init__(entries)
+        self.entries = entries
+
+    def values_for(self, key):
+        return [value for name, value in self.entries if name == key]
+
+
+def navigation_unique(value):
+    if isinstance(value, NavigationObject):
+        require(len(value.entries) == len(value))
+        for item in value.values():
+            navigation_unique(item)
+    elif isinstance(value, list):
+        for item in value:
+            navigation_unique(item)
+
+
+def navigation_destinations(content, expected_sha256, public_names, as_of, *, expected_schema=None):
+    """Project exact routes from a separately caller-selected existing owner input.
+
+    This deliberately does not read declarations from candidate HTML or create
+    publication evidence. Nonpublic rows are excluded before inspecting URLs or
+    source/provenance fields, and no raw input hash/count is published.
+    """
+    if content is None:
+        require(expected_sha256 is None)
+        return set()
+    require(isinstance(content, bytes) and len(content) <= MAX_FILE
+            and isinstance(expected_sha256, str) and HEX64.fullmatch(expected_sha256)
+            and sha256(content) == expected_sha256)
+    value = json.loads(text(content), object_pairs_hook=NavigationObject,
+                       parse_constant=lambda unused: require(False))
+    require(isinstance(value, NavigationObject) and len(value.entries) == len(value))
+    clock = navigation_instant(as_of)
+    schema = value.get("schema")
+    require(expected_schema is None or schema == expected_schema)
+    directory = schema == "egohygiene.repository-dashboard-directory/v1"
+    if directory:
+        for key in ("scope", "catalog", "source_inventory"):
+            navigation_unique(value.get(key))
+        require(set(value) == {"schema", "scope", "catalog", "source_inventory", "entries"}
+                and isinstance(value["scope"], dict)
+                and value["scope"].get("kind") == "fixed-reviewed-public-roster"
+                and value["scope"].get("organization_total_claim") is False
+                and value["scope"].get("model_evidence") is False)
+        navigation_source(value["catalog"], public_names, clock)
+        navigation_source(value["source_inventory"], public_names, clock)
+        rows = value["entries"]
+    else:
+        require(schema == "egohygiene.website.repository-publications/v1"
+                and set(value) == {"schema", "visibility", "publications"} and value["visibility"] == "public")
+        rows = value["publications"]
+    require(isinstance(rows, list) and len(rows) <= 100000)
+    route_bindings = navigation_routes()
+    selected = set()
+    destinations = set()
+    destination_owners = {}
+    for row in rows:
+        if not isinstance(row, NavigationObject):
+            continue
+        if not directory and "public" not in row.values_for("visibility"):
+            continue
+        if not any(isinstance(name, str) and name in public_names for name in row.values_for("repository")):
+            continue
+        navigation_unique(row)
+        repository = row.get("repository")
+        require(isinstance(repository, str) and repository in public_names)
+        require(repository not in selected)
+        selected.add(repository)
+        if directory:
+            require(set(row) == {"repository", "repository_id", "repository_url", "source_observation", "dashboard"}
+                    and type(row["repository_id"]) is int and row["repository_id"] > 0
+                    and row["repository_url"] == "https://github.com/" + repository)
+            observation = row["source_observation"]
+            require(isinstance(observation, dict) and set(observation) == {"revision", "observed_at", "state"}
+                    and isinstance(observation["revision"], str) and HEX40.fullmatch(observation["revision"])
+                    and navigation_instant(observation["observed_at"]) <= clock)
+            dashboard = row["dashboard"]
+            require(isinstance(dashboard, dict) and {"url", "link_state", "publication"} <= set(dashboard)
+                    <= {"url", "link_state", "publication", "availability"})
+            state = dashboard["link_state"]
+            require(state in {"unknown", "source-declared", "publication-recorded"})
+            if state == "unknown":
+                require(dashboard["url"] is None)
+                continue
+            if state == "source-declared":
+                require(observation["state"] == "pages-composition-source-declared")
+            else:
+                publication = dashboard["publication"]
+                require(isinstance(publication, dict) and publication.get("state") == "recorded"
+                        and isinstance(publication.get("source_revision"), str) and HEX40.fullmatch(publication["source_revision"])
+                        and type(publication.get("run_attempt")) is int and publication["run_attempt"] > 0
+                        and navigation_instant(publication.get("observed_at")) <= clock)
+                navigation_provenance(publication.get("run_url"), repository, run=True)
+                navigation_source(publication.get("evidence"), public_names, clock)
+            base = navigation_base(dashboard["url"])
+            surfaces = ["intelligence"]
+        else:
+            require({"repository", "visibility", "intelligence_base_url", "surfaces", "source_commit",
+                     "generator_commit", "observed_at", "configuration_url", "evidence_url"} <= set(row)
+                    <= {"repository", "visibility", "intelligence_base_url", "surfaces", "source_commit",
+                        "generator_commit", "observed_at", "configuration_url", "evidence_url", "cname_url"})
+            require(isinstance(row["source_commit"], str) and HEX40.fullmatch(row["source_commit"])
+                    and isinstance(row["generator_commit"], str) and HEX40.fullmatch(row["generator_commit"])
+                    and navigation_instant(row["observed_at"]) <= clock)
+            navigation_provenance(row["configuration_url"], repository, revision=row["source_commit"])
+            evidence = row["evidence_url"]
+            require(isinstance(evidence, str))
+            if "/actions/runs/" in evidence:
+                navigation_provenance(evidence, repository, run=True)
+            else:
+                navigation_provenance(evidence, repository, revision=row["source_commit"])
+            if row.get("cname_url") is not None:
+                navigation_provenance(row["cname_url"], repository, revision=row["source_commit"])
+            base = navigation_base(row["intelligence_base_url"])
+            surfaces = row["surfaces"]
+            require(isinstance(surfaces, list) and 0 < len(surfaces) <= 64
+                    and all(isinstance(item, str) for item in surfaces)
+                    and len(surfaces) == len(set(surfaces)) and "intelligence" in surfaces)
+        base_string = urlunsplit((base.scheme, base.netloc, base.path, "", ""))
+        require(destination_owners.get(base_string, repository) == repository)
+        destination_owners[base_string] = repository
+        for surface in surfaces:
+            require(surface in route_bindings)
+            canonical = route_bindings[surface]
+            destination = urljoin(base_string, canonical[len("/intelligence/"):])
+            require(destination.startswith(base_string))
+            destinations.add(destination)
+    return destinations
+
+
+def navigation_context(parsed, *, organization=False):
+    allowed = {"q", "state", "evidence", "kind", "entity", "freshness", "from", "to"}
+    if organization:
+        allowed |= {"repository", "evidence", "view", "graph"}
+    require(len(parsed.query) <= 4096)
+    if parsed.query:
+        require(all(re.fullmatch(r"[a-z][a-z-]*", part.split("=", 1)[0]) for part in parsed.query.split("&")))
+        query = parse_qsl(parsed.query, keep_blank_values=True, strict_parsing=True, max_num_fields=len(allowed))
+        require(len(query) == len({key for key, unused in query}))
+        for key, item in query:
+            require(key in allowed and len(item) <= (1024 if key == "graph" else 512)
+                    and not re.search(r"[\\\x00-\x1f\x7f]", item) and not re.search(r"%[a-fA-F0-9]{2}", item))
+    if parsed.fragment:
+        fragment = unquote(parsed.fragment, errors="strict")
+        require(re.fullmatch(r"[A-Za-z0-9_.:~-]{1,2048}", fragment))
+
+
 class Profile:
-    def __init__(self, manifest, site, public_names):
+    def __init__(self, manifest, site, public_names, navigation=None):
         self.manifest = manifest
         self.site = site
         self.origin = manifest["target"]["origin"]
         self.base = manifest["target"]["base_path"]
         self.routes = {self.base.rstrip("/") + row["path"]: row for row in manifest["routes"]}
         self.public_names = public_names
+        self.navigation = navigation or set()
 
     def resource(self, value, filename, suffixes=None):
         parsed = clean_url(value)
@@ -341,6 +570,10 @@ class Profile:
         if resolved.scheme == "https" and resolved.netloc == urlsplit(self.origin).netloc:
             if resolved.path in self.routes:
                 return
+        destination = urlunsplit((resolved.scheme, resolved.netloc, resolved.path, "", ""))
+        if destination in self.navigation:
+            navigation_context(resolved)
+            return
         require(parsed.scheme == "https" and parsed.netloc == parsed.hostname and not parsed.query)
         host = public_host(parsed.hostname)
         components = [part for part in parsed.path.split("/") if part]
@@ -720,22 +953,38 @@ def owner_resources():
     return lock, document(MANIFEST_SCHEMA.read_bytes()), document(ROUTES.read_bytes())["routes"]
 
 
-def admission_module():
-    # The mirrored producer schema declares Hygiene496/af9. A later shared
-    # default must not silently replace that immutable admission contract.
-    # This newly loaded module is private to this intake call; other collectors
-    # and the shared helper's default lock/resources are unchanged.
-    require(sha256(ADMISSION_LOCK.read_bytes()) == ADMISSION_LOCK_SHA256)
-    specification = importlib.util.spec_from_file_location("relay_static_export_public_catalog", ADMISSION_PATH)
-    require(specification is not None and specification.loader is not None)
-    module = importlib.util.module_from_spec(specification)
-    specification.loader.exec_module(module)
-    module.LOCK_PATH = ADMISSION_LOCK
-    module.PUBLIC_ARTIFACT = ADMISSION_ARTIFACT
+def admission_module(metadata=None):
+    # Only these two independently selected owner profiles are supported. The
+    # legacy review source and the shared admission default are not repinned.
+    profiles = ((ADMISSION_LOCK, ADMISSION_LOCK_SHA256, ADMISSION_ARTIFACT),
+                (CURRENT_ADMISSION_LOCK, CURRENT_ADMISSION_LOCK_SHA256, CURRENT_ADMISSION_ARTIFACT))
+    selected = None
+    for lock_path, expected, artifact_path in profiles:
+        raw = lock_path.read_bytes()
+        require(sha256(raw) == expected)
+        pin = document(raw)
+        if metadata is None and lock_path == ADMISSION_LOCK or isinstance(metadata, dict) and all(
+            metadata.get(key) == value for key, value in {
+                "schema": "egohygiene.relay.public-catalog-admission/v1", "owner": pin["owner"],
+                "revision": pin["revision"], "artifact_path": pin["artifact_path"],
+                "artifact_sha256": pin["files"][pin["artifact_path"]],
+                "helper_sha256": pin["files"][pin["helper_path"]],
+                "schema_sha256": pin["files"][pin["schema_path"]]}.items()):
+            selected = lock_path, artifact_path
+    require(selected is not None)
+    # The caller retains/verifies this source along with its selected resource
+    # set. Execute those bytes directly instead of consulting adjacent caches.
+    source = ADMISSION_PATH.read_bytes()
+    module = types.ModuleType("relay_static_export_public_catalog")
+    module.__file__ = str(ADMISSION_PATH)
+    exec(compile(source, str(ADMISSION_PATH), "exec"), module.__dict__)
+    module.LOCK_PATH, module.PUBLIC_ARTIFACT = selected
     return module
 
 
-def validate(files, directories, *, manifest_sha256, producer_commit, target_origin, target_base):
+def validate(files, directories, *, manifest_sha256, producer_commit, target_origin, target_base,
+             navigation_directory=None, navigation_directory_sha256=None,
+             navigation_publications=None, navigation_publications_sha256=None, navigation_as_of=None):
     require(isinstance(manifest_sha256, str) and HEX64.fullmatch(manifest_sha256)
             and isinstance(producer_commit, str) and HEX40.fullmatch(producer_commit))
     origin(target_origin)
@@ -748,7 +997,7 @@ def validate(files, directories, *, manifest_sha256, producer_commit, target_ori
     require(type(manifest) is dict and manifest.get("visibility") == "public")
     scope = manifest.get("scope")
     require(type(scope) is dict and scope.get("kind") == "organization")
-    admission = admission_module()
+    admission = admission_module(scope.get("admission"))
     admission.validate_identities(scope.get("repositories"), scope.get("admission"))
     lock, schema, routes = owner_resources()
     shape(manifest, schema)
@@ -775,7 +1024,15 @@ def validate(files, directories, *, manifest_sha256, producer_commit, target_ori
         require(len(content) == row["size_bytes"] and sha256(content) == row["sha256"])
     public_names = {row["full_name"] for row in admission.public_document()["repositories"]
                     if row["visibility"] == "public"}
-    profile = Profile(manifest, site, public_names)
+    if navigation_as_of is not None:
+        require((navigation_directory is not None or navigation_publications is not None)
+                and navigation_instant(navigation_as_of) <= datetime.now(UTC))
+    navigation_clock = manifest["as_of"] if navigation_as_of is None else navigation_as_of
+    navigation = navigation_destinations(navigation_directory, navigation_directory_sha256, public_names, navigation_clock,
+        expected_schema="egohygiene.repository-dashboard-directory/v1")
+    navigation |= navigation_destinations(navigation_publications, navigation_publications_sha256, public_names, navigation_clock,
+        expected_schema="egohygiene.website.repository-publications/v1")
+    profile = Profile(manifest, site, public_names, navigation)
     by_file = {row["file"]: row for row in routes}
     for name, content in site.items():
         suffix = PurePosixPath(name).suffix
@@ -864,10 +1121,29 @@ def main():
     parser.add_argument("--base-path", required=True)
     parser.add_argument("--output-directory", required=True)
     parser.add_argument("--github-output")
+    parser.add_argument("--navigation-directory")
+    parser.add_argument("--navigation-directory-sha256")
+    parser.add_argument("--navigation-publications")
+    parser.add_argument("--navigation-publications-sha256")
+    parser.add_argument("--navigation-as-of")
     try:
         args = parser.parse_args()
         source = local_path(args.archive or args.directory)
         output = local_path(args.output_directory)
+        navigation_inputs = {}
+        for kind in ("directory", "publications"):
+            filename = getattr(args, "navigation_" + kind)
+            checksum = getattr(args, "navigation_" + kind + "_sha256")
+            require(bool(filename) == bool(checksum))
+            content = None
+            if filename:
+                navigation_path = local_path(filename)
+                require(navigation_path != source and source not in navigation_path.parents
+                        and navigation_path != output and output not in navigation_path.parents)
+                content = read_regular(navigation_path, MAX_FILE)
+            navigation_inputs["navigation_" + kind] = content
+            navigation_inputs["navigation_" + kind + "_sha256"] = checksum
+        navigation_inputs["navigation_as_of"] = args.navigation_as_of
         require(output != source and source not in output.parents and output not in source.parents)
         if args.archive:
             files, directories = input_archive(source, args.archive_sha256)
@@ -875,7 +1151,8 @@ def main():
             require(args.archive_sha256 is None)
             files, directories = input_directory(source)
         manifest, lock = validate(files, directories, manifest_sha256=args.manifest_sha256,
-            producer_commit=args.producer_commit, target_origin=args.origin, target_base=args.base_path)
+            producer_commit=args.producer_commit, target_origin=args.origin, target_base=args.base_path,
+            **navigation_inputs)
         evidence = receipt(manifest, lock, manifest_sha256=args.manifest_sha256,
                            archive_sha256=args.archive_sha256)
         shape(evidence, document(RECEIPT_SCHEMA.read_bytes()))

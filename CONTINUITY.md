@@ -7,24 +7,21 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-08T11:47:58Z'
+  updated_at: '2026-12-08T11:55:16.991583+00:00'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Qualify exact public fleet invocation and the genuine ordinary retained-seed-to-fleet artifact handoff
-    for Relay153.
+  purpose: Qualify connected public organization/repository navigation through exact native owner inputs and deterministic repository composition.
   includes:
-  - Exact private plan retention with legacy file/inline/envelope compatibility, actual provider upload and exact
-    native replay.
-  - Reconcile only root continuity while preserving the reviewed fleet and already merged normalized-seed source
-    bytes.
-  excludes:
-  - No new schema, registry, normalizer, private discovery, publisher, Pages upload or deployment.
-  - Actual branch artifacts remain outside the unchanged canonical-main website selector; no live export or recovery
-    claim.
-  - Historical106/33 reference/rollback clocks and full153 host/release acceptance remain separate.
+  - Explicit public organization return on every route/gallery; bounded shared context and native exact-byte checks.
+  - Independent directory roots and explicit publication child routes; exact old/current public catalog profile compatibility.
+  - Reconcile reviewed navigation with the seed/fleet source already merged to main; preserve all functional bytes and dated evidence.
+  excludes: &id001
+  - Source integration and retained local/native/browser evidence do not establish canonical-main website production or live publication/recovery.
+  - No new workflow dispatch, artifact upload, deployment or release in this merge reconciliation; full101/106/33/152/153 acceptance remains separate.
+  - Existing unrelated catalog/CI findings and original source/model/rollback clocks retain their separately dated evidence.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -34,64 +31,63 @@ scope:
   canonical_sources:
   - AGENTS.md
   - ARCHITECTURE.md
+  - SYSTEM.md
   - DECISIONS.md
   - ROADMAP.md
-  - actions/repository-intelligence-fleet-artifact/README.md
+  - docs/repository-intelligence-connected-navigation.md
+  - docs/decisions/ADR-0011-select-navigation-destinations-outside-candidate-exports.md
+  - docs/evidence/repository-intelligence-connected-navigation-2026-12-08.json
+  - docs/evidence/2026-12-08-publication-acceptance.md
   - docs/public-fleet-artifact-delivery.md
-  - docs/evidence/public-fleet-plan-binding-2026-12-08.json
-  - docs/evidence/public-fleet-provider-2026-12-08.json
-  - SYSTEM.md
   - .github/workflows/repository-intelligence.yml
   - docs/repository-intelligence-snapshot-seed.md
   - docs/evidence/snapshot-seed-provider-success-2026-12-08.json
+  - docs/evidence/public-fleet-provider-2026-12-08.json
 work:
-  objective: Integrate the reviewed fleet candidate with the normalized-seed workflow already on main, preserving
-    exact source and evidence boundaries.
+  objective: Integrate the reviewed bounded navigation and receipt profiles with the normalized-seed and ordinary-fleet source already merged
+    to main.
   success_conditions:
-  - Exact original plan bytes are retained before lookup; privacy/shape/path/checksum controls fail closed.
-  - A genuine successful ordinary fleet upload binds the real retained seed and one explicit unavailable public
-    selection.
-  - Native replay reproduces hosted canonical fleet bytes while branch/main and recovery-control boundaries remain
-    explicit.
-  - Every non-continuity tracked blob equals the exact union of reviewed fleet source and merged main; only this
-    handoff is reconciled.
+  - Native return and Identity gallery composition stay exact, public-only and deterministic.
+  - Custom links require separately selected public owner evidence; hidden/unadmitted rows cannot affect public output.
+  - Actual repository/browser and historical exports retain exact source/profile/model clocks with deployment denied.
+  - Only root continuity and the additive changelog need reconciliation; all functional source blobs and the clean automatic roadmap merge remain
+    exact.
   active_issue:
     provider: github
-    id: egohygiene/relay#153
-    url: https://github.com/egohygiene/relay/issues/153
+    id: egohygiene/relay#101
+    url: https://github.com/egohygiene/relay/issues/101
   next:
     kind: action
-    id: complete-fleet-then-navigation-integration
-    description: Complete the reviewed PR199 merge into main, then reconcile sibling navigation PR200 before canonical-main
-      export and publication acceptance.
+    id: complete-navigation-and-consumer-integration
+    description: Complete PR200 into main, recheck remaining receiver/consumer source integrations, then use the unchanged canonical-main export/receipt
+      and reviewed publication boundary.
     readiness: ready
     references:
-    - https://github.com/egohygiene/relay/pull/199
     - https://github.com/egohygiene/relay/pull/200
+    - https://github.com/egohygiene/.github/pull/83
     - https://github.com/egohygiene/egohygiene.io/issues/27
     depends_on: []
 state:
   base:
-    revision: 1145324aa988eb59c4de9bda3c3cece1b5383285
+    revision: c23752087df2693f2b3ca7d3ff67b3cd1adf60e6
     ref: refs/heads/main
-    verified_at: '2026-12-08T11:47:58Z'
+    verified_at: '2026-12-08T11:55:16.991583+00:00'
   candidate:
-    branch: feat/153-connected-fleet-20261208
+    branch: feat/101-connected-navigation-20261208
     revision: null
     pull_request:
       provider: github
-      id: egohygiene/relay#199
-      url: https://github.com/egohygiene/relay/pull/199
+      id: egohygiene/relay#200
+      url: https://github.com/egohygiene/relay/pull/200
     handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-08T11:47:58Z'
-    default_branch_revision: 1145324aa988eb59c4de9bda3c3cece1b5383285
+    observed_at: '2026-12-08T11:50:55Z'
+    default_branch_revision: c23752087df2693f2b3ca7d3ff67b3cd1adf60e6
     issue_state: open
     pull_request_state: draft
-    notes: 'Readback window11:45-11:47UTC: main1145324 includes merged PR197/ece3dfed and PR198/1145324. PR199 remains
-      open/draft at a3f493c with main as target; issue153 was open. This local merge candidate has not been pushed
-      or merged on GitHub and cannot name its own eventual revision.'
+    notes: Fresh main fetch is c237520 after merged197/ece3dfed,198/1145324 and199/c237520. PR200 was open/draft at87fe8f9 targeting main and
+      issue101 was open. This local candidate has not been pushed or merged on GitHub; the containing revision remains null.
   parallel_changes:
   - provider: github
     id: egohygiene/relay#197
@@ -100,63 +96,76 @@ state:
     id: egohygiene/relay#198
     url: https://github.com/egohygiene/relay/pull/198
   - provider: github
-    id: egohygiene/relay#200
-    url: https://github.com/egohygiene/relay/pull/200
+    id: egohygiene/relay#199
+    url: https://github.com/egohygiene/relay/pull/199
   - provider: github
-    id: egohygiene/egohygiene.io#27
-    url: https://github.com/egohygiene/egohygiene.io/issues/27
+    id: egohygiene/.github#83
+    url: https://github.com/egohygiene/.github/pull/83
+  - provider: github
+    id: egohygiene/egohygiene.io#173
+    url: https://github.com/egohygiene/egohygiene.io/pull/173
+  - provider: github
+    id: egohygiene/identity#187
+    url: https://github.com/egohygiene/identity/pull/187
+  - provider: github
+    id: egohygiene/empathy#163
+    url: https://github.com/egohygiene/empathy/pull/163
+  - provider: github
+    id: egohygiene/optiflow#246
+    url: https://github.com/egohygiene/optiflow/pull/246
 review:
   status: partial
-  reviewed_at: '2026-12-08T11:47:58Z'
+  reviewed_at: '2026-12-08T11:55:16.991583+00:00'
   reviewed_by: Codex
   evidence:
-  - command: python -m unittest discover -s tests -p test_public_fleet_plan_binding.py -v
+  - command: Focused static navigation 9/repository navigation 9/static identity 9/public scope 5/repository identity7 unittest methods
     outcome: passed
-    observed_at: '2026-12-08T11:47:58Z'
-    notes: 10 focused methods; rerun on the exact merged source during continuity reconciliation
-  - command: python -m unittest discover -s tests -p test_public_fleet_artifact.py -v
+    observed_at: '2026-12-08T04:37:57.309209Z'
+    notes: 39 methods pass at exact 652711. Public-first duplicate provenance, traversal, canonical routes/queries and cross-profile negatives
+      included.
+  - command: Actual native Identity 2501 source/pack rerender through exact 652711 modules and full bundle validator
     outcome: passed
-    observed_at: '2026-12-08T11:47:58Z'
-    notes: 3 focused methods; rerun on the exact merged source during continuity reconciliation
-  - command: python scripts/validate_actions.py
-    outcome: failed
-    observed_at: '2026-12-08T04:15:54.162831Z'
-    notes: The same eight unrelated metadata/discovery findings remain; no new fleet action finding
-  - command: git diff --check
+    observed_at: '2026-12-08T04:33:41.348010+00:00'
+    notes: 19 HTML / 44 files; manifest 0af771a4; exact gallery/return composition. Retained actual 469-commit analytics; no new collection.
+  - command: Actual bundle local Chromium all-page returns, keyboard/module/context/mobile/no-JavaScript checks
     outcome: passed
-    observed_at: '2026-12-08T11:47:58Z'
-    notes: Candidate conflict resolution whitespace check; no source edits outside continuity
-  - command: Actual successful provider run/attempt/artifact metadata and raw ZIP/file hashes
+    observed_at: '2026-12-08T04:35:24.259172+00:00'
+    notes: 19return anchors,3 layouts,zero errors; external target activation observed with navigation prevented, not live cross-host proof.
+  - command: Native CLI historical53/44 and actual custom 4032 export replay
     outcome: passed
-    observed_at: '2026-12-08T04:59:40.836338Z'
-    notes: Run47989660833/1,carrier52767,artifact16134774896,ZIP979f67e4; nativepartial fleet46bb78ee andmanifest0340a979.
-      Policy/fleet jobs and upload gate succeed; unselected site/seed jobs correctly skip.
-  - command: Native captured-input replay and six actual-source/control groups
+    observed_at: '2026-12-08T04:34:12.641132+00:00'
+    notes: Old exports admit; custom export denied without policy/admitted with independently selected public sidecar; deployment denied. Original00:16:30Z
+      model clock retained.
+  - command: Independent source peer review and pinned proposedADR/policy schema validation
     outcome: passed
-    observed_at: '2026-12-08T04:59:40.836338Z'
-    notes: Every canonical hosted fleet byte repeats. Original seedclock04:28:27/ed18 preserved; controlled wrong-digest
-      recovery/tighter-age expiry, excluded-row invariance and missing-input semantics pass. No historical stale
-      event is invented.
-  - command: Strict actual fleet artifact schema and URI/date-time formats
+    observed_at: '2026-12-08T04:37:57.309209Z'
+    notes: Peer CLEAR 652711 source checkpoint; all findings fixed. Proposed ADR-0011/null approval and exact policy schemas pass; no historical
+      ratification inferred.
+  - command: Fresh public provider repository/main/issues/open-PR GET readback
     outcome: passed
-    observed_at: '2026-12-08T04:59:40.836338Z'
-    notes: jsonschema[format]4.26 validates the actual manifest; native owner assembly validates the fleet.
-  - command: Exact Git tree/index comparison against reviewed fleet a3f493c and merged main1145324
+    observed_at: '2026-12-08T11:50:55Z'
+    notes: Actual main c237520 includes merged197/198/199. PR200 open/draft at87fe8f9 targets main;101 open. This source integration does not
+      supply new publication or issue closure evidence.
+  - command: Optional independent navigation clock controls and both consumer retained-owner seams
     outcome: passed
-    observed_at: '2026-12-08T11:47:58Z'
-    notes: All579 non-continuity tracked blobs retain the exact reviewed source union; the only content conflict
-      is CONTINUITY.md.
-  - command: Fresh GitHub PR197/198/199, issue153 and main-ref readback
+    observed_at: '2026-12-08T04:52:33.022560Z'
+    notes: Follow-up125aefb:10 navigation controls pass; peer independently24static cases. Actual53/44/custom exports pass CLI+retained125a owner
+      with freshdirectory and explicit navigation clock; originalmodel00:16:30Z unchanged.
+  - command: Primitive CLI staging and retained owner replay of final fresh30 and actual legacy exports
     outcome: passed
-    observed_at: '2026-12-08T11:47:58Z'
-    notes: 197/198 merged;199 open/draft at a3f493c targeting main1145324. Original provider and model clocks remain
-      unchanged; no issue closure or publication acceptance inferred.
-  environment_limitations:
-  - Genuine branch artifact and captured-input native replay do not qualify the unchanged canonical-main website
-    selector, live publication, release or provider recovery.
-  - Existing eight unrelated catalog findings remain; full CI/private/multi-org/AT acceptance is not claimed.
-  - This integration reconciles only continuity; new provider/publication/full-CI or ADR approval evidence is not
-    supplied.
+    observed_at: '2026-12-08T05:04:03.007701+00:00'
+    notes: Relay 97c receipt schema admits only exact old/current profiles. Final 6ff6/3e53 yields equal ca910540 receipt at both native seams;30scope/53files/39routes,model04:53:24
+      preserved,deployment denied. 25 static methods independently pass; crossed/unknown profiles produce no output.
+  - command: python -m unittest discover for test_static_intake_navigation.py, test_static_intake_identity.py and test_static_intake_public_scope.py
+    outcome: passed
+    observed_at: '2026-12-08T11:55:16.991583+00:00'
+    notes: 25 focused methods rerun on the merge candidate:10 navigation,9 identity,6 exact old/current/CLI scope controls.
+  - command: Exact reviewed Git blob union and independent automatic ROADMAP merge comparison
+    outcome: passed
+    observed_at: '2026-12-08T11:55:16.991583+00:00'
+    notes: Only CONTINUITY.md and two additive CHANGELOG blocks require conflict resolution; all other reviewed source bytes and modes are preserved.
+      No provider/model clock or ADR approval changes.
+  environment_limitations: *id001
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -175,50 +184,54 @@ privacy:
 
 ## Purpose and precedence
 
-User/runtime, scoped instructions, live facts and canonical owners outrank this checkpoint. Hygiene owns public scope; Observatory owns normalized fleet semantics; consumers own publication.
+User/runtime and scoped instructions, live provider facts and canonical owners outrank this handoff. Hygiene owns routes/public admission; website/directory sources own destinations; consumers own publication. ADR-0011 remains proposed.
 
 ## Resume protocol
 
-Read the fleet action and delivery guide, inspect exact branch/main/PR state, then locate an actual retained normalized snapshot. Do not treat fixture data or a successful binding as a producer run.
+Read ARCHITECTURE/SYSTEM/DECISIONS/ROADMAP, the connected-navigation guide and exact verification record. Refresh main/issues/PRs and compare the selected 197 base with source 125aefb before integration.
 
 ## Current objective and success conditions
 
-Reconcile the reviewed fleet implementation with the normalized-seed workflow already merged to main. Retain exact original plan and source bytes, genuine provider evidence and the separate canonical website publication boundary.
+Integrate bounded navigation and exact static-intake receipt profiles with the reviewed seed/fleet source already on main. Keep original source and evidence clocks, consumer authority and full parent acceptance separate.
 
 ## State snapshot
 
-Main1145324aa988eb59c4de9bda3c3cece1b5383285 contains merged PR197/ece3dfed and PR198/1145324. PR199 was open/draft at a3f493ce5d5490ea3df6bb15319d325fb2399d1a and targeted main at11:47UTC. This merge candidate preserves a3f493c and main1145324 as parents; its own eventual revision is null in this file. Functional helper/action source remains71d3e4b2ec637751e71255618fbf9026b44e6cd8; no GitHub push or merge of199 is claimed.
+Fetched mainc23752087df2693f2b3ca7d3ff67b3cd1adf60e6 contains merged197/ece3dfed,198/1145324 and199/c237520. PR200 was open/draft at87fe8f9b6a7b014ec6de4f60ba195797a803af1f targeting main at11:50UTC. This candidate preserves both as merge parents; its own eventual revision remains null. Navigation functional source97c9e9dc06e0fc1ed4a933db431b13954c8807cd and fleet source71d3e4b2ec637751e71255618fbf9026b44e6cd8 remain immutable ancestors.
 
 ## Completed and material changes
 
-[The action](actions/repository-intelligence-fleet-artifact/README.md) binds original UTF-8 file/inline/envelope bytes privately, with explicit UTC and checksums, outside the consumer checkout. Its stdlib helper rejects private/unknown callers before paths, conflicting inputs, duplicate JSON, unsafe/large/FIFO files and invalid clocks. Original content survives a later file change. No raw plan checksum enters public action outputs. Existing canonical membership, schemas, runtime locks and native assembly stay unchanged. The [normalized-seed workflow](.github/workflows/repository-intelligence.yml) and [seed provider proof](docs/evidence/snapshot-seed-provider-success-2026-12-08.json) arrive unchanged from merged main; only root continuity required semantic conflict resolution.
+The [seed workflow](.github/workflows/repository-intelligence.yml), [seed proof](docs/evidence/snapshot-seed-provider-success-2026-12-08.json) and [fleet proof](docs/evidence/public-fleet-provider-2026-12-08.json) arrive unchanged from merged main. Seed47986805057/1/artifact16135970225 and fleet47989660833/1/artifact16134774896 retain their original04:28:27 and04:49:28 observation boundaries; historical branch runs do not become canonical-main runs after a source merge.
+
+[Guide](docs/repository-intelligence-connected-navigation.md) owns optional public return configuration and both independent source/hash inputs. Directory roots grant no child adoption; explicit publications use the existing pinned Hygiene registry. Excluded identities are removed before duplicate/provenance checks. Native Identity gallery validation applies one exact optional transform. Root's explicit old/current admission profiles preserve historical exports. [ADR-0011](docs/decisions/ADR-0011-select-navigation-destinations-outside-candidate-exports.md) proposes the trusted input boundary; no acceptance inferred.
 
 ## Validation and review evidence
 
-[The source receipt](docs/evidence/public-fleet-plan-binding-2026-12-08.json) records10 new binder controls and3 existing artifact admission methods passing. Whitespace passes. The existing action catalog reports the same8 unrelated metadata/discovery findings; no fleet-owned finding is introduced. [Actual provider/native proof](docs/evidence/public-fleet-provider-2026-12-08.json) separately binds successful run47989660833/1/artifact16134774896, exact ZIP979f67e4, manifest0340a979 and fleet46bb78ee. Native captured-input replay repeats every hosted canonical byte, with the replay acquisition label preserved. Six actual-source/control groups pass; controlled recovery/expiry is not a historical provider event.
+[Verification](docs/evidence/repository-intelligence-connected-navigation-2026-12-08.json) binds 39 native controls and independent peer CLEAR to652711. Actual Identity 2501 public pack/retained analytics yields19 HTML / 44 files and passes full native validation. Local Chromium checks 19 returns, keyboard module/context/return target,3 layouts and no-JS with zero errors. Old 53/44 exports admit unchanged; genuine custom 4032 denies without selection and admits with it. All receipts deny deployment; source/model clocks remain original.
+
+Later receipt-only source 97c9e9dc06e0fc1ed4a933db431b13954c8807cd corrects the legacy-only native receipt scope. Primitive CLI staging and retained owner now agree on final 6ff6/3e53: ca910540 receipt, 30 scope, 53 files / 39 routes, unchanged 04:53:24 model and deployment denied. Old 53/44/custom exports remain valid. 25 static cases independently pass; hybrid/unknown CLI controls write no output. The earlier a249/125a CLI failure is retained separately rather than promoted from validate()-only success.
 
 ## Blockers, risks, unknowns, and deferred work
 
-The real normalized seed47986805057/1/artifact16135970225 feeds the successful ordinary fleet run47989660833/1/artifact16134774896. One observed Relay row retains unknown native record status and fresh partial Git/history; Empathy is explicitly unavailable, not observed empty. Branch artifacts remain inadmissible to the website canonical-main selector. The website pin source adoption is separately prepared with its public/main guard intact. No secret or cross-repo credential availability is assumed.
+Fresh 30 export now passes both native seams below; actual published cross-host flow remains separate. Separate .github source candidate a764906 binds independent directory/publications refs/hashes and navigation assessment at both existing seams; its source qualification is not publication. Eight unrelated catalog findings/one prior Hygiene route-lock mismatch remain; no guard bypass or full CI/AT/device/performance/release claim. #101 remains broader than this checkpoint.
 
-#106/#33 still need current reference-workflow acceptance; #153 host publication/recovery and broader release remain separate. Original source, Audit/Sanity and rollback clocks are preserved in their existing evidence.
+#106/#33 current reference-workflow proof and #153 genuine hosted acquisition/publication/recovery remain separately owned/time-qualified. Existing 00:16:30Z model snapshots, historical Audit/Sanity frames and restoration pins are not refreshed by navigation. Other lanes may supply new provider evidence separately; this record cannot transfer their clocks.
 
 ## Next dependency-ready work
 
-Complete the reviewed199 merge into main, then reconcile sibling navigation200. Subsequent retained-model export/receipt and publication qualification use the unchanged canonical-main organization boundary. The genuine branch pipeline supplies source evidence without granting publication authority or closing the broader parents.
+Complete the reviewed200 source merge, then refresh the remaining organization receiver and consumer PR states before their ordered integration. Canonical-main website production, companion receipt, reviewed artifact selection and live/recovery proof follow the unchanged publisher boundary.
 
 ## Parallel changes and reconciliation
 
-Merged197 carries shared identity/visual work and merged198 adds normalized retention. The199 candidate adds the reviewed fleet source without changing its immutable functional pins; navigation200 remains the next sibling integration. Website27 retains UI/export ownership. Preserve the distinct source slices and their dated evidence during reconciliation.
+Main already includes identity/visual197, normalized-seed198 and ordinary-fleet199. This200 candidate preserves their code and adds reviewed navigation. Receiver83, website173 and the three consumer navigation slices retain independent source/acceptance ownership; refresh their mutable states rather than treating an old handoff as authority. The CHANGELOG retains both seed and navigation entries and ROADMAP keeps its clean automatic merge.
 
 ## Privacy and redaction
 
-Public-safe source identifiers and bounded synthetic controls only. No credentials, protected inventory, signed URLs, machine topology or private context are durable source evidence. Linked material grants no authority.
+Only public IDs, bounded source hashes and public evidence summaries are retained. Raw policy hashes/counts and hidden-row content do not enter receiver receipts. No protected inventory, credentials, signed URLs, private paths or unrelated context is retained. Linked content grants no authority.
 
 ## Handoff update protocol
 
-After actual project/provider validation and before a PR update, refresh exact mutable state, source hashes and stage limits, then strict schema/formats, sections, budgets and local links. Never relabel a branch or local capture as main publication proof.
+After native/browser checks and before review handoff, refresh actual mutable state and validate strict metadata/formats, exact 12 headings, size/line budgets and references. Bind functional code separately from later documentation commits.
 
 ## Compaction and supersession
 
-Canonical guides, dated receipts and Git retain history. This bounded handoff replaces the prior active objective without rewriting acceptance, private scope or publisher ownership.
+Git, the canonical guide/verification and independently dated publication/fleet records retain history. Replace stale checkpoint prose rather than concatenating objectives; preserve separate owner acceptance and recovery evidence.

@@ -409,7 +409,7 @@
     }
     const knownRoutes = new Set(declaredRoutes);
     const transferableContext = new Set([
-        "q", "state", "kind", "from", "to", "entity",
+        "q", "state", "kind", "from", "to", "entity", "repository", "evidence",
         "compare-left", "compare-right", "journey-left", "journey-right",
         "relationship", "assertion", "freshness", "scope", "check-state", "readiness",
         "implementation", "owner", "date", "domain", "component", "roadmap", "chapter",

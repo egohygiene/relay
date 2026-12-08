@@ -1,0 +1,275 @@
+{
+  "schema": "egohygiene.relay.connected-navigation-review/v1",
+  "observed_at": "2026-12-08T04:37:57.309209Z",
+  "repository": "egohygiene/relay",
+  "functional_revision": "97c9e9dc06e0fc1ed4a933db431b13954c8807cd",
+  "base_revision": "db2469f10fc4bf75dd7ff9dbb73467d8322a94dd",
+  "deployment_authorized": false,
+  "native_tests": {
+    "static_navigation": 9,
+    "repository_navigation": 9,
+    "static_identity": 9,
+    "static_public_scope": 5,
+    "repository_identity": 7,
+    "outcome": "passed",
+    "revision": "652711b0eae7f01dffad6ddc12df67bab6cd93c6"
+  },
+  "actual_repository": {
+    "repository": "egohygiene/identity",
+    "consumer_revision": "2501d5fc25d5216519be0dfdf211f1736c032b53",
+    "generator_revision": "652711b0eae7f01dffad6ddc12df67bab6cd93c6",
+    "native_validator": "passed",
+    "html_files": 19,
+    "files": 44,
+    "manifest_sha256": "0af771a46177f4997201144216b8507c5cbe3395697f14b4cf37af1e77bc2eb1",
+    "scope": "Local re-render of retained actual commit-scoped analytics and native selected public pack; no new provider collection/publication."
+  },
+  "browser": {
+    "outcome": "passed",
+    "scope": "Exact actual-source bundle served locally without asset interception. External return href and keyboard activation recorded with navigation prevented; no live cross-host publication proof.",
+    "layouts": [
+      {
+        "viewport": 1440,
+        "document": 1440,
+        "passed": true
+      },
+      {
+        "viewport": 768,
+        "document": 768,
+        "passed": true
+      },
+      {
+        "viewport": 390,
+        "document": 390,
+        "passed": true
+      }
+    ],
+    "keyboard_module_then_return": {
+      "passed": true,
+      "target": "https://egohygiene.github.io/.github/intelligence/?repository=egohygiene%2Fidentity&view=work&q=source&state=open&evidence=source&entity=commit-2501"
+    },
+    "late_history_context": "passed",
+    "no_javascript_static_return": "passed",
+    "errors": []
+  },
+  "browser_html_returns": 19,
+  "actual_export_replays": [
+    {
+      "name": "previous-53",
+      "outcome": "admitted",
+      "expected": true,
+      "producer_revision": "04dad54b3b8eb4a694a26b6e7f2b2e72b7f97ead",
+      "manifest_sha256": "3e48f0fb709f96701f5f120d993826aa7e7a2535742e8ed6a0ea5e90de0713cd",
+      "as_of": "2026-12-08T00:16:30Z",
+      "files": 53,
+      "routes": 39,
+      "deployment_authorized": false,
+      "receipt_sha256": "37c521d525876947e360a0da0f72d2080c7bbc8377d692ed6046184de2470d16"
+    },
+    {
+      "name": "previous-44",
+      "outcome": "admitted",
+      "expected": true,
+      "producer_revision": "a40fa42bd4b012ad1f43b2f056a9434d94da2eaf",
+      "manifest_sha256": "c1ec2ce58acfab2eaa715dc47124de853387afb2e855461d0d332c984ba4203d",
+      "as_of": "2026-12-08T00:16:30Z",
+      "files": 44,
+      "routes": 39,
+      "deployment_authorized": false,
+      "receipt_sha256": "526da7ba18709a990081c6d09963f583752985cacdde01b5a2644b60642a3cec"
+    },
+    {
+      "name": "custom-without-selection",
+      "outcome": "denied",
+      "expected": false,
+      "producer_revision": "4032e6ce3ea46c8e6ae5fb6d299ab3a835f52dcd",
+      "manifest_sha256": "1b421fcd7f36cae4b99ab523789f134e7792c0031a2046e7f2e8d970d5a28950",
+      "as_of": "2026-12-08T00:16:30Z",
+      "files": 44,
+      "routes": 39
+    },
+    {
+      "name": "custom-independent-selection",
+      "outcome": "admitted",
+      "expected": true,
+      "producer_revision": "4032e6ce3ea46c8e6ae5fb6d299ab3a835f52dcd",
+      "manifest_sha256": "1b421fcd7f36cae4b99ab523789f134e7792c0031a2046e7f2e8d970d5a28950",
+      "as_of": "2026-12-08T00:16:30Z",
+      "files": 44,
+      "routes": 39,
+      "deployment_authorized": false,
+      "receipt_sha256": "6138b91377b94af79d7f5dabe86ecc93fdf2e0c886fe689d322b3558db7a61fa"
+    }
+  ],
+  "public_scope": {
+    "old": "Hygiene49639c1/catalogaf9",
+    "current": "Hygieneeaee94c/catalog3d45",
+    "owner_schema_source": "f9e87ad458de5f6be2e9cf4d04059cbe3dc1a58f",
+    "owner_schema_sha256": "5e810f850a8c4fc9167fb65b9b707e7ea75e45eafa98f31a0dc5437806464957",
+    "semantics": "exact source-profile alternatives; unknown/crossed pins denied"
+  },
+  "independent_peer": {
+    "observed_at": "2026-12-08T04:34:38.687091+00:00",
+    "decision": "CLEAR combined navigation/native public30 source checkpoint",
+    "revision": "652711b0eae7f01dffad6ddc12df67bab6cd93c6",
+    "resolved_findings": [
+      "root-only-authority",
+      "decorator-basename",
+      "shared-evidence-query",
+      "hidden-duplicate-json",
+      "identity-gallery-composition"
+    ]
+  },
+  "provider_readback": {
+    "observed_at": "2026-12-08T04:35:49Z",
+    "main": "5af71bda51fd5ae72996b591f7a460c966f462d2",
+    "issue_states": [
+      {
+        "number": 101,
+        "url": "https://github.com/egohygiene/relay/issues/101",
+        "state": "open"
+      },
+      {
+        "number": 106,
+        "url": "https://github.com/egohygiene/relay/issues/106",
+        "state": "open"
+      },
+      {
+        "number": 33,
+        "url": "https://github.com/egohygiene/relay/issues/33",
+        "state": "open"
+      },
+      {
+        "number": 153,
+        "url": "https://github.com/egohygiene/relay/issues/153",
+        "state": "open"
+      }
+    ],
+    "parent_pr": {
+      "number": 197,
+      "url": "https://github.com/egohygiene/relay/pull/197",
+      "state": "open",
+      "draft": true,
+      "branch": "feat/intelligence-branding-20261208",
+      "head": "db2469f10fc4bf75dd7ff9dbb73467d8322a94dd"
+    },
+    "candidate_pr": null
+  },
+  "limits": [
+    "Final fresh30 sealed export and both independently selected native seams now qualified in receipt follow-up; full provider/publisher preparation and live publication remain separate.",
+    "Browser return target activation was observed locally with external navigation prevented; no published cross-host proof.",
+    "No provider workflow was dispatched by this navigation checkpoint. No upload, release, merge, publisher, job graph or permissions change.",
+    "Eight unrelated catalog findings and one prior Hygiene route-lock mismatch remain separately recorded; full CI, AT, device/performance and release acceptance are not claimed.",
+    "106/33 reference workflow and153 hosted acquisition/publication/recovery retain their separate evidence clocks and owner acceptance.",
+    "ADR-0011 is proposed with null approval."
+  ],
+  "navigation_clock_follow_up": {
+    "functional_revision": "125aefb25deda5d0544234db4f1da41291127699",
+    "navigation_cases": 10,
+    "peer_static_cases": 24,
+    "consumer_adoption_revision": "a764906476e1e34ec4717583c17119e965be9f7b",
+    "consumer_seams": "Both review CLI and retained publisher owner snapshots admit prior53/44/genuinecustom exports with independently selected sources and navigation assessment. Model/publication clocks remain original.",
+    "candidate_pr": {
+      "url": "https://github.com/egohygiene/relay/pull/200",
+      "state": "open",
+      "draft": true,
+      "observed_at": "2026-12-08T04:56:25Z"
+    }
+  },
+  "receipt_scope_follow_up": {
+    "functional_revision": "97c9e9dc06e0fc1ed4a933db431b13954c8807cd",
+    "receipt_schema_sha256": "baa4c21d58f2d653da15b455b880923f2a03621beb06e186c79b734632f5cabb",
+    "public_scope_methods": 6,
+    "independent_static_methods": 25,
+    "consumer_adoption_revision": "73a5ff71fc2d96b340841e977a96ed26420733ad",
+    "final_export": {
+      "observed_at": "2026-12-08T05:04:03.007701+00:00",
+      "relay_revision": "97c9e9dc06e0fc1ed4a933db431b13954c8807cd",
+      "navigation_assessed_at": "2026-12-08T04:49:22Z",
+      "cases": [
+        {
+          "name": "fresh-30",
+          "producer_revision": "3e533ad9f2a8221ff0ba9db9b67f86095899464d",
+          "manifest_sha256": "6ff6f23ae683bfee02801b575e654c8763b26854eb5747a8a2655660b25cc6f7",
+          "as_of": "2026-12-08T04:53:24Z",
+          "files": 53,
+          "routes": 39,
+          "review_cli": "passed",
+          "retained_publisher_owner": "passed",
+          "receipt_equal": true,
+          "deployment_authorized": false,
+          "receipt_sha256": "ca9105405dfab07e6fec7c4dddc92d2c845220328d2cd62fe1807387f07c7b6b"
+        }
+      ],
+      "scope": "Exact selected trusted directory/publications bytes through native CLI review seam and retained publisher owner snapshot; no artifact acquisition, publication preparation or deployment claim."
+    },
+    "earlier_exports": {
+      "observed_at": "2026-12-08T05:03:19.539400+00:00",
+      "relay_revision": "97c9e9dc06e0fc1ed4a933db431b13954c8807cd",
+      "navigation_assessed_at": "2026-12-08T04:49:22Z",
+      "cases": [
+        {
+          "name": "previous-53",
+          "producer_revision": "04dad54b3b8eb4a694a26b6e7f2b2e72b7f97ead",
+          "manifest_sha256": "3e48f0fb709f96701f5f120d993826aa7e7a2535742e8ed6a0ea5e90de0713cd",
+          "as_of": "2026-12-08T00:16:30Z",
+          "files": 53,
+          "routes": 39,
+          "review_cli": "passed",
+          "retained_publisher_owner": "passed",
+          "receipt_equal": true,
+          "deployment_authorized": false,
+          "receipt_sha256": "5be00e24aff94a5261cec554b45cbe18975afd17ebced827d1b46c785507bda1"
+        },
+        {
+          "name": "previous-44",
+          "producer_revision": "a40fa42bd4b012ad1f43b2f056a9434d94da2eaf",
+          "manifest_sha256": "c1ec2ce58acfab2eaa715dc47124de853387afb2e855461d0d332c984ba4203d",
+          "as_of": "2026-12-08T00:16:30Z",
+          "files": 44,
+          "routes": 39,
+          "review_cli": "passed",
+          "retained_publisher_owner": "passed",
+          "receipt_equal": true,
+          "deployment_authorized": false,
+          "receipt_sha256": "a793b5a193f76daa0050edd4f39d120ab506ec6eae5f830e72a24aa1f1a9d69e"
+        },
+        {
+          "name": "genuine-custom",
+          "producer_revision": "4032e6ce3ea46c8e6ae5fb6d299ab3a835f52dcd",
+          "manifest_sha256": "1b421fcd7f36cae4b99ab523789f134e7792c0031a2046e7f2e8d970d5a28950",
+          "as_of": "2026-12-08T00:16:30Z",
+          "files": 44,
+          "routes": 39,
+          "review_cli": "passed",
+          "retained_publisher_owner": "passed",
+          "receipt_equal": true,
+          "deployment_authorized": false,
+          "receipt_sha256": "2b2cd076febcdf4b26cb4c8ccd95bbcd67039b895e89781012ad8c94d155ad33"
+        }
+      ],
+      "scope": "Exact selected trusted directory/publications bytes through native CLI review seam and retained publisher owner snapshot; no artifact acquisition, publication preparation or deployment claim."
+    },
+    "prior_boundary": {
+      "observed_at": "2026-12-08T05:04:50.585563+00:00",
+      "initial_export": {
+        "producer_revision": "23b3217a23b26afad78974b987fd5dbbdeb2832a",
+        "manifest_sha256": "a2497ba7882e2183ef8359633c6930075405d64dd5b9541dac8e1e3929f62abf"
+      },
+      "prior_verifier": "125aefb25deda5d0544234db4f1da41291127699",
+      "prior_outcome": {
+        "retained_validate": "admitted",
+        "primitive_cli": "denied before stage because receipt schema only admitted legacy496 profile",
+        "review_directory_written": false
+      },
+      "corrected_verifier": "97c9e9dc06e0fc1ed4a933db431b13954c8807cd",
+      "correction": "Receipt scope admission uses exactly the same old/current oneOf alternatives as the retained owner export schema. Crossed/unknown profiles remain denied before writes.",
+      "initial_export_corrected_receipt_sha256": "dba2389a022595e3928c97a4ad9e0ad6563060d0f2f9e98b442c2156cd349a77",
+      "final_export_receipt_sha256": "ca9105405dfab07e6fec7c4dddc92d2c845220328d2cd62fe1807387f07c7b6b",
+      "limitations": "Local qualification; no producer/artifact reselection or publication."
+    },
+    "independent_final_cli_receipt_sha256": "ca9105405dfab07e6fec7c4dddc92d2c845220328d2cd62fe1807387f07c7b6b",
+    "limits": "Local native owner/CLI stage only; full provider artifact authentication, publisher preparation, deployment and live recovery remain separate."
+  },
+  "original_functional_revision": "652711b0eae7f01dffad6ddc12df67bab6cd93c6"
+}

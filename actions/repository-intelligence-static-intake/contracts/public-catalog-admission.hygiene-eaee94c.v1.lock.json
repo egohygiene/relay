@@ -1,0 +1,15 @@
+{
+  "artifact_path": "catalog/public-repositories.json",
+  "contract": "egohygiene.repository-public-catalog/v1",
+  "files": {
+    "catalog/public-repositories.json": "3d45e21d319328aa4b8b05698481d2e65403bcc585d471fe5d394fcc74566201",
+    "schemas/repository-public-catalog.v1.schema.json": "eeb88b6a99de987500b946bd71c987e1fb7d0bd7350f466885c11ac7603c96d8",
+    "tools/public_inventory.py": "fd3bb2099f2b9040502f19a8e582e4c4100653bd6cf2ea640cc36338dcfc4273"
+  },
+  "helper_path": "tools/public_inventory.py",
+  "owner": "egohygiene/hygiene",
+  "revision": "eaee94c059e286530e739fe82a9498afd0a4bf00",
+  "schema": "egohygiene.relay.public-catalog-admission-lock/v1",
+  "schema_path": "schemas/repository-public-catalog.v1.schema.json",
+  "tree": "4169875d8e7e156d3ab2a451128e1b4e9cd26596"
+}

@@ -8,6 +8,10 @@ All notable changes to Relay are documented in this file. The format follows
 
 ### Added
 
+- Optional public organization returns with bounded repository/view/query
+  context, exact Identity gallery composition, and independently selected
+  directory/publication destinations in the existing static intake. Explicit
+  old/current public catalog profiles preserve historical export admission.
 - Explicit public Relay `snapshot-seed` and `fleet` modes in the existing
   artifact-only Intelligence workflow. A first native seed retains its original
   projection/snapshot/manifest and independent upload receipt; default site

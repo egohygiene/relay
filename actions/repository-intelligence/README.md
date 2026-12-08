@@ -345,6 +345,7 @@ See [production Journey/Releases composition](../../docs/repository-journey-rele
 | `observatory-snapshot`      | empty                            | Optional commit-matched public-safe Repository Intelligence read model    |
 | `identity-manifest` | empty | Optional existing Identity compiler manifest; requires matching `identity-model` outside output |
 | `identity-model` | empty | Optional public Identity Brand Kit model for this repository; selected web favicon required |
+| `organization-dashboard-url` | empty | Explicit canonical public HTTPS Intelligence root; public consumers receive organization returns on every page with bounded shared context |
 | `observatory-hygiene` | empty | Optional exact owner conformance model; requires explicit `as-of` |
 | `observatory-audits` | empty | Optional exact owner audit model for `/audits/`; requires explicit `as-of` |
 | `observatory-sanity` | empty | Optional exact owner architecture review model for `/sanity/`; requires explicit `as-of` |
