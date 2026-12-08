@@ -1,0 +1,44 @@
+{
+  "scope": "Exact data-only public fleet invocation binding; provider acquisition and upload remain separate stages",
+  "base": "db2469f10fc4bf75dd7ff9dbb73467d8322a94dd",
+  "functional_revision": "71d3e4b2ec637751e71255618fbf9026b44e6cd8",
+  "observed_at_utc": "2026-12-08T04:15:54.162831Z",
+  "implemented": [
+    "Legacy file-plan compatibility, exact inline plan hashes and one closed request-json invocation envelope",
+    "Private retained plan bytes outside consumer source before acquisition; no consumer code execution",
+    "Private/unknown caller denial before path reads; duplicate/clock/path/size/FIFO and conflicting-input denial",
+    "No raw plan checksum exposed through public action outputs"
+  ],
+  "checks": [
+    {
+      "command": "python -m unittest discover -s tests -p test_public_fleet_plan_binding.py -v",
+      "outcome": "passed",
+      "methods": 10
+    },
+    {
+      "command": "python -m unittest discover -s tests -p test_public_fleet_artifact.py -v",
+      "outcome": "passed",
+      "methods": 3
+    },
+    {
+      "command": "python scripts/validate_actions.py",
+      "outcome": "failed",
+      "notes": "The same eight unrelated metadata/discovery findings remain; no new fleet action finding"
+    },
+    {
+      "command": "git diff --check",
+      "outcome": "passed"
+    }
+  ],
+  "files": {
+    "actions/repository-intelligence/scripts/bind_public_fleet_plan.py": "314b7f1967f2d6289f76726531b3bb2fb83ed164181c3fe26ebf5416e1e11e3e",
+    "actions/repository-intelligence-fleet-artifact/action.yml": "87eddff6769e349d4acf1fdb56416f751475073e4538f599610ef9728519ca4c",
+    "tests/test_public_fleet_plan_binding.py": "9ffe19b271c2dbed9e6bcfa69e046b817764ebf0c8584c9905e4831459492b20"
+  },
+  "admission_and_schemas": "Unchanged fleet artifact schema, native assembler/runtime locks, canonical Hygiene catalog and public-before-provider admission",
+  "authority": "Ordinary read-only artifact transport only; no Pages, deployment, source mutation, private discovery or release authority",
+  "provider_state": "not-run in this source checkpoint; requires actual retained seed and a separately observed successful provider run/attempt/artifact",
+  "canonical_host_gate": "Branch artifacts may be genuine; website canonical-main producer selection and main-only workflow guards remain unchanged",
+  "historical_limits": "Relay106/33 current reference proof and existing153 host/publication/recovery gates remain open with original clocks",
+  "decision_impact": "ADR not required: additive invocation binding within existing bounded sibling transport and deterministic artifact/deployment separation (Relay ADR0007/0010)"
+}

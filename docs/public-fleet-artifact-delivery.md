@@ -9,6 +9,30 @@ repository artifacts, invokes the pinned Observatory fleet model and retains
 one ordinary handoff artifact. It does not discover a fleet, execute consumer
 code, modify canonical intent, install a schedule, upload Pages or deploy.
 
+## Exact invocation binding
+
+The action accepts the historical explicit `plan` file or exact inline
+`plan-json` with `plan-sha256`, plus the explicit UTC `as-of`. A single
+`request-json` envelope can carry those three string values as
+`plan_json`, `plan_sha256`, and `as_of` when a registered manual workflow has a
+bounded input count. Envelope and individual fields cannot be mixed. The
+original UTF-8 plan bytes are retained without reserialization in the private
+runner workspace before catalog/runtime acquisition. The binder performs no
+provider lookup and does not decide canonical membership.
+
+The coordinated registered `repository-intelligence.yml` artifact-only
+continuation can read a retained same-repository seed using only its ordinary
+job token, then upload an ordinary fleet artifact. This avoids assuming a
+cross-repository artifact credential. Its source integration and a real
+successful run/attempt/upload must be reviewed independently; a local fixture
+or a plan-binding pass is not hosted acquisition evidence.
+
+A candidate branch artifact can be genuine while remaining inadmissible to a
+host's canonical-main selection. In particular, the website's existing manual
+fleet refresh and retained-model export keep their main-only guards. This
+checkpoint does not relax those guards or transfer a branch observation into a
+main publication claim.
+
 ## Admission and compatibility
 
 The action requires a full Relay commit pin. It optionally accepts a trusted Hygiene Git
