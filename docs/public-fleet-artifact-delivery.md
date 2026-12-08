@@ -9,6 +9,66 @@ repository artifacts, invokes the pinned Observatory fleet model and retains
 one ordinary handoff artifact. It does not discover a fleet, execute consumer
 code, modify canonical intent, install a schedule, upload Pages or deploy.
 
+## Exact invocation binding
+
+The action accepts the historical explicit `plan` file or exact inline
+`plan-json` with `plan-sha256`, plus the explicit UTC `as-of`. A single
+`request-json` envelope can carry those three string values as
+`plan_json`, `plan_sha256`, and `as_of` when a registered manual workflow has a
+bounded input count. Envelope and individual fields cannot be mixed. The
+original UTF-8 plan bytes are retained without reserialization in the private
+runner workspace before catalog/runtime acquisition. The binder performs no
+provider lookup and does not decide canonical membership.
+
+The coordinated registered `repository-intelligence.yml` artifact-only
+continuation can read a retained same-repository seed using only its ordinary
+job token, then upload an ordinary fleet artifact. This avoids assuming a
+cross-repository artifact credential. Its source integration and a real
+successful run/attempt/upload must be reviewed independently; a local fixture
+or a plan-binding pass is not hosted acquisition evidence.
+
+A candidate branch artifact can be genuine while remaining inadmissible to a
+host's canonical-main selection. In particular, the website's existing manual
+fleet refresh and retained-model export keep their main-only guards. This
+checkpoint does not relax those guards or transfer a branch observation into a
+main publication claim.
+
+## Genuine ordinary handoff — 2026-12-08 UTC
+
+Actual [Relay run 47989660833/1](https://github.com/egohygiene/relay/actions/runs/47989660833)
+at carrier source `52767b22ea12cb8f3284c07f141cad14edfe475f` completed the
+read-only fleet job and ordinary upload. Generator
+`71d3e4b2ec637751e71255618fbf9026b44e6cd8` consumed the real normalized seed from
+[run 47986805057/1](https://github.com/egohygiene/relay/actions/runs/47986805057),
+artifact `16135970225`, preserving its `04:28:27Z` source observation and
+`ed18ef48da6a943c50ff4797a2b41da9d1755d99` represented commit.
+
+The ordinary artifact `16134774896` is a 5,752-byte ZIP with SHA-256
+`979f67e44661764a3e85447b6ed201533cb7b3d52d2eee7b83919ea2b0734d6a`.
+Its two files are `fleet.json` (SHA-256
+`46bb78eefdfb501853192abe860d1a3de0681fc6c26d7a1910229b4b36b54ad8`)
+and `fleet-artifact.json` (SHA-256
+`0340a979684c918bd768ed4db16e0dd5d869dbeed84eca850a8b22527faa7710`).
+The manifest declares `github-read-only` acquisition and partial assembly at
+`2026-12-08T04:49:28Z`. One native Relay row has current partial Git/history
+coverage; native record status remains unknown. Empathy was explicitly
+unselected/unavailable and is not a native observed-empty row. Other domains
+remain uncollected.
+
+[The provider/native receipt](evidence/public-fleet-provider-2026-12-08.json)
+binds the actual run/attempt, upload, branch, exact ZIP/file hashes and source
+clocks. Independent captured-input replay reproduces the hosted canonical fleet
+bytes, while retaining its different `captured-inputs` acquisition label. Native
+controls use the genuine seed for a deliberately wrong-candidate digest followed
+by explicit last-known recovery, and a tighter recovery-age policy at the same
+actual clock. Those cases are controls, not invented historical refresh events.
+Excluded-row invariance and missing-input behavior pass as well.
+
+This is ordinary provider artifact evidence. The carrier is still a candidate
+branch and fails the website's canonical-main producer rule by design. Website
+main integration, retained-model export/receipt, live publication and recovery
+remain separate. Full before/after Compare is not supplied by a single seed.
+
 ## Admission and compatibility
 
 The action requires a full Relay commit pin. It optionally accepts a trusted Hygiene Git

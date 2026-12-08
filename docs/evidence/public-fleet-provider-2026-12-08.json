@@ -1,0 +1,124 @@
+{
+  "observed_at_utc": "2026-12-08T04:56:21.538794+00:00",
+  "scope": "Actual hosted ordinary fleet provider evidence plus exact native captured-input replay and explicitly controlled negative policy cases; no new dispatch/upload/publication",
+  "provider": {
+    "id": 47989660833,
+    "html_url": "https://github.com/egohygiene/relay/actions/runs/47989660833",
+    "head_sha": "52767b22ea12cb8f3284c07f141cad14edfe475f",
+    "head_branch": "feat/152-retained-seed-20261208",
+    "event": "workflow_dispatch",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "run_started_at": "2026-12-08T04:50:52Z",
+    "updated_at": "2026-12-08T04:51:52Z"
+  },
+  "artifact": {
+    "id": 16134774896,
+    "name": "public-repository-intelligence-fleet-v1-47989660833-1",
+    "digest": "sha256:979f67e44661764a3e85447b6ed201533cb7b3d52d2eee7b83919ea2b0734d6a",
+    "size_in_bytes": 5752,
+    "expired": false,
+    "created_at": "2026-12-08T04:51:50Z",
+    "expires_at": "2027-01-07T04:51:49Z",
+    "workflow_run": {
+      "id": 47989660833,
+      "repository_id": 1321918958,
+      "head_repository_id": 1321918958,
+      "head_branch": "feat/152-retained-seed-20261208",
+      "head_sha": "52767b22ea12cb8f3284c07f141cad14edfe475f"
+    }
+  },
+  "zip_sha256": "979f67e44661764a3e85447b6ed201533cb7b3d52d2eee7b83919ea2b0734d6a",
+  "manifest_sha256": "0340a979684c918bd768ed4db16e0dd5d869dbeed84eca850a8b22527faa7710",
+  "fleet_sha256": "46bb78eefdfb501853192abe860d1a3de0681fc6c26d7a1910229b4b36b54ad8",
+  "native_source": "71d3e4b2ec637751e71255618fbf9026b44e6cd8",
+  "observed_at": "2026-12-08T04:49:28Z",
+  "seed_observed_at": "2026-12-08T04:28:27Z",
+  "canonical_fleet_repositories": 1,
+  "selected_public_slots": 2,
+  "assembly_status": "partial",
+  "provider_acquisition": "github-read-only",
+  "local_replay_acquisition": "captured-inputs",
+  "native_replay_exact_canonical_bytes": true,
+  "checks": [
+    "Exact native captured-input replay reproduces every canonical fleet byte from the actual hosted artifact; replay remains labelled captured-inputs",
+    "Repeated actual-source assembly is byte-identical",
+    "Controlled wrong-candidate digest retains the explicit genuine seed as last-known/stale with its original represented commit and observation clock",
+    "At the same actual evaluation clock, an explicitly tighter one-minute recovery policy refuses the older seed; no fabricated historical/future clock is used",
+    "Synthetic excluded rows do not change public native bytes or diagnostics",
+    "Absent selected source never becomes an observed-empty fleet"
+  ],
+  "limits": [
+    "Native record_status remains unknown; Git/history collection is fresh partial and seven domains remain uncollected.",
+    "Empathy was explicitly unselected/unavailable, not observed empty.",
+    "Negative digest and tighter age policy cases are controls, not historical provider refresh events.",
+    "Branch producer52767 is genuine and deliberately remains outside canonical-main website selection.",
+    "No live publication, new release or provider recovery claim."
+  ],
+  "jobs": [
+    {
+      "id": 147218563153,
+      "name": "Validate explicit ordinary artifact mode",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Validate mode and public Relay carrier before checkout or source lookup",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147218564765,
+      "name": "Generate Repository Intelligence site artifact",
+      "conclusion": "skipped",
+      "steps": []
+    },
+    {
+      "id": 147218605897,
+      "name": "Retain the exact public fleet handoff",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success"
+        },
+        {
+          "name": "Select the supported Python runtime",
+          "conclusion": "success"
+        },
+        {
+          "name": "Acquire and retain the exact public fleet handoff",
+          "conclusion": "success"
+        },
+        {
+          "name": "Require the genuine ordinary fleet upload and canonical bindings",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Select the supported Python runtime",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 147218607704,
+      "name": "Retain one real normalized public snapshot seed",
+      "conclusion": "skipped",
+      "steps": []
+    }
+  ],
+  "strict_manifest_schema_formats": "passed with jsonschema[format]==4.26.0"
+}
