@@ -239,9 +239,9 @@ and [proposed ADR-0011](docs/decisions/ADR-0011-select-navigation-destinations-o
 describe the source-selection trust boundary. The
 [verification record](docs/evidence/repository-intelligence-connected-navigation-2026-12-08.json)
 retains 39 focused native controls, an actual Identity source/pack bundle,
-bounded browser checks and old 44/53/custom export replays. Fresh 30 sealed export
-and both organization controller input-selection seams are later integration
-checks; full #101/#106/#33/#153 acceptance and publication remain separate.
+bounded browser checks and old 44/53/custom export replays. Receipt follow-up `97c9e9d` and consumer `73a5ff7` now qualify the final fresh
+30 export through both exact native seams. Full #101/#106/#33/#153 acceptance
+and actual publication remain separate.
 
 **Identity/visual source checkpoint (2026-12-07 America/New_York):**
 [Relay #101](https://github.com/egohygiene/relay/issues/101) now has a bounded

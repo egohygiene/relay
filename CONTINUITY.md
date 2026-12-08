@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-08T04:56:47.320383Z'
+  updated_at: '2026-12-08T05:06:27.343440Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -19,8 +19,8 @@ scope:
   - Explicit public organization return on every route/gallery; bounded shared context and native exact-byte checks.
   - Independent directory roots and explicit publication child routes; exact old/current public catalog profile compatibility.
   excludes: &id001
-  - Source/local-native/browser qualification only; fresh 30 sealed export and both organization controller selection
-    seams need integration.
+  - Source/local-native/browser qualification only; full provider/publisher preparation and live cross-host flow remain
+    separate.
   - No new live publication, workflow dispatch, upload, merge or release; full101/106/33/153 acceptance remains separate.
   - Existing unrelated 8 catalog findings/one Hygiene route-lock mismatch retained; source/model/recovery clocks unchanged.
   precedence:
@@ -53,9 +53,9 @@ work:
     url: https://github.com/egohygiene/relay/issues/101
   next:
     kind: action
-    id: qualify-fresh30-selected-owner-export
-    description: Review Relay125a and separate consumer a764 adoption, then qualify fresh30 sealed export through
-      the independently bound owner seams.
+    id: review-complete-source-stack
+    description: Review the complete source stack and final exact native export qualification before any new artifact
+      selection, provider publication preparation, deployment or live recovery.
     readiness: ready
     references:
     - https://github.com/egohygiene/relay/issues/101
@@ -77,12 +77,12 @@ state:
     handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-08T04:56:25Z'
+    observed_at: '2026-12-08T05:05:30Z'
     default_branch_revision: 5af71bda51fd5ae72996b591f7a460c966f462d2
     issue_state: open
     pull_request_state: draft
-    notes: 'Fresh main/101 readback at04:56:14Z and PR200 readback at04:56:25Z: main5af,101open,200open/draft at125aefb.
-      Other parent/issues retain separately dated prior observations.'
+    notes: 'Fresh main/PR200 readback: main 5af, 200 open/draft at 9ca. Local 97c receipt fix awaits root push; issue
+      facts retain separately dated observations.'
   parallel_changes:
   - provider: github
     id: egohygiene/relay#197
@@ -101,7 +101,7 @@ state:
     url: https://github.com/egohygiene/egohygiene.io/issues/27
 review:
   status: partial
-  reviewed_at: '2026-12-08T04:56:47.320383Z'
+  reviewed_at: '2026-12-08T05:06:27.343440Z'
   reviewed_by: Codex
   evidence:
   - command: Focused static navigation 9/repository navigation 9/static identity 9/public scope 5/repository identity7
@@ -139,6 +139,12 @@ review:
     observed_at: '2026-12-08T04:52:33.022560Z'
     notes: Follow-up125aefb:10 navigation controls pass; peer independently24static cases. Actual53/44/custom exports
       pass CLI+retained125a owner with freshdirectory and explicit navigation clock; originalmodel00:16:30Z unchanged.
+  - command: Primitive CLI staging and retained owner replay of final fresh30 and actual legacy exports
+    outcome: passed
+    observed_at: '2026-12-08T05:04:03.007701+00:00'
+    notes: Relay 97c receipt schema admits only exact old/current profiles. Final 6ff6/3e53 yields equal ca910540
+      receipt at both native seams;30scope/53files/39routes,model04:53:24 preserved,deployment denied. 25 static methods
+      independently pass; crossed/unknown profiles produce no output.
   environment_limitations: *id001
 privacy:
   classification: public-repository
@@ -180,15 +186,17 @@ Selected base db2469f10fc4bf75dd7ff9dbb73467d8322a94dd is draft 197; default mai
 
 [Verification](docs/evidence/repository-intelligence-connected-navigation-2026-12-08.json) binds 39 native controls and independent peer CLEAR to652711. Actual Identity 2501 public pack/retained analytics yields19 HTML / 44 files and passes full native validation. Local Chromium checks 19 returns, keyboard module/context/return target,3 layouts and no-JS with zero errors. Old 53/44 exports admit unchanged; genuine custom 4032 denies without selection and admits with it. All receipts deny deployment; source/model clocks remain original.
 
+Later receipt-only source 97c9e9dc06e0fc1ed4a933db431b13954c8807cd corrects the legacy-only native receipt scope. Primitive CLI staging and retained owner now agree on final 6ff6/3e53: ca910540 receipt, 30 scope, 53 files / 39 routes, unchanged 04:53:24 model and deployment denied. Old 53/44/custom exports remain valid. 25 static cases independently pass; hybrid/unknown CLI controls write no output. The earlier a249/125a CLI failure is retained separately rather than promoted from validate()-only success.
+
 ## Blockers, risks, unknowns, and deferred work
 
-Fresh 30 sealed export and actual published cross-host flow remain integration checks. Separate .github source candidate a764906 binds independent directory/publications refs/hashes and navigation assessment at both existing seams; its source qualification is not publication. Eight unrelated catalog findings/one prior Hygiene route-lock mismatch remain; no guard bypass or full CI/AT/device/performance/release claim. #101 remains broader than this checkpoint.
+Fresh 30 export now passes both native seams below; actual published cross-host flow remains separate. Separate .github source candidate a764906 binds independent directory/publications refs/hashes and navigation assessment at both existing seams; its source qualification is not publication. Eight unrelated catalog findings/one prior Hygiene route-lock mismatch remain; no guard bypass or full CI/AT/device/performance/release claim. #101 remains broader than this checkpoint.
 
 #106/#33 current reference-workflow proof and #153 genuine hosted acquisition/publication/recovery remain separately owned/time-qualified. Existing 00:16:30Z model snapshots, historical Audit/Sanity frames and restoration pins are not refreshed by navigation. Other lanes may supply new provider evidence separately; this record cannot transfer their clocks.
 
 ## Next dependency-ready work
 
-Review source 125aefb and the separate .github a764906 adoption, then qualify the fresh 30 export. Consumer immutable generator adoption remains within each existing publisher.
+Review source 97c and separate .github 73a5 adoption with the qualified final 6ff6 export. Consumer immutable generator adoption remains within each existing publisher.
 
 ## Parallel changes and reconciliation
 
