@@ -234,6 +234,16 @@ class RepositoryIntelligenceWorkflowGateTests(unittest.TestCase):
         self.assertIn(expected, self.validate_workflow(condition_mutation))
         self.assertIn(expected, self.validate_workflow(continue_mutation))
 
+    def test_artifact_jobs_cannot_expand_their_exact_authority(self) -> None:
+        prefix = "repository-intelligence workflow job permissions must match the exact read-only mode contract: "
+        for original, replacement, job in [
+            ("    permissions: {}", "    permissions:\n      contents: read", "artifact_policy"),
+            ("      actions: read\n    outputs:", "      actions: read\n      issues: read\n    outputs:", "snapshot_seed"),
+            ("      actions: read\n    outputs:", "      actions: write\n    outputs:", "snapshot_seed"),
+        ]:
+            with self.subTest(job=job, replacement=replacement):
+                self.assertIn(prefix + job, self.validate_workflow(self.workflow.replace(original, replacement, 1)))
+
     def test_final_reassertion_comparisons_fail_closed(self) -> None:
         marker = (
             "name: Reassert Repository Intelligence result after evidence preservation"

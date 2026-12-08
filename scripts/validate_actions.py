@@ -171,15 +171,31 @@ def validate_repository_intelligence_workflow(
             "contents: read"
         )
     jobs = workflow_job_blocks(workflow)
+    expected_job_permissions = {
+        "generate": {"contents": "read"},
+        "artifact_policy": {},
+        "snapshot_seed": {"contents": "read", "actions": "read"},
+        "fleet": {"contents": "read", "actions": "read"},
+    }
     for job_name, job in jobs.items():
-        if not re.search(
-            r"^    permissions:\s*\n      contents:\s*read\s*$",
-            job,
-            re.MULTILINE,
-        ):
+        permission_block = re.search(
+            r"^    permissions:[ \t]*(?P<empty>\{\})?[ \t]*\n(?P<body>(?:^      .+\n)*)",
+            job, re.MULTILINE,
+        )
+        observed = {}
+        malformed = permission_block is None
+        if permission_block is not None:
+            for line in permission_block.group("body").splitlines():
+                match = re.fullmatch(r"      ([a-z-]+):[ \t]*(read|write|none)[ \t]*", line)
+                if match is None or match.group(1) in observed:
+                    malformed = True
+                    continue
+                observed[match.group(1)] = match.group(2)
+            malformed = malformed or bool(permission_block.group("empty") and observed)
+        if malformed or job_name not in expected_job_permissions or observed != expected_job_permissions.get(job_name):
             errors.append(
-                "repository-intelligence workflow job permissions must be exactly "
-                f"contents: read: {job_name}"
+                "repository-intelligence workflow job permissions must match the exact "
+                f"read-only mode contract: {job_name}"
             )
 
     if re.search(r"^\s+secrets\s*:", workflow, re.MULTILINE) or re.search(
