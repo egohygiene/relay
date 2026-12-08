@@ -663,7 +663,14 @@ runs:
         generator_ref="${RELAY_ACTION_REF}"
         generator_commit=""
         generator_immutable="false"
-        if [[ "${RELAY_WORKFLOW_REPOSITORY}" == "egohygiene/relay" \
+        # An explicitly pinned action identifies the code that actually runs.
+        # The independently recorded wrapper workflow may be a different commit
+        # or a mutable main ref; it must not replace an available action SHA.
+        if [[ "${generator_repository}" == "egohygiene/relay" \
+          && "${generator_ref}" =~ ^[0-9a-f]{40}$ ]]; then
+          generator_commit="${generator_ref}"
+          generator_immutable="true"
+        elif [[ "${RELAY_WORKFLOW_REPOSITORY}" == "egohygiene/relay" \
           && ( "${RELAY_WORKFLOW_REF}" == egohygiene/relay/.github/workflows/repository-intelligence.yml@* \
             || "${RELAY_WORKFLOW_REF}" == egohygiene/relay/.github/workflows/repository-intelligence-captures.yml@* ) \
           && "${RELAY_WORKFLOW_SHA}" =~ ^[0-9a-f]{40}$ ]]; then
@@ -674,10 +681,6 @@ runs:
             && "${BASH_REMATCH[1]}" == "${generator_commit}" ]]; then
             generator_immutable="true"
           fi
-        elif [[ "${generator_repository}" == "egohygiene/relay" \
-          && "${generator_ref}" =~ ^[0-9a-f]{40}$ ]]; then
-          generator_commit="${generator_ref}"
-          generator_immutable="true"
         fi
         if [[ "${generator_repository}" != "egohygiene/relay" ]]; then
           printf 'Repository Intelligence generator must resolve to egohygiene/relay\n' >&2
