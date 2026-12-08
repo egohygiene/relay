@@ -13,10 +13,13 @@ code, modify canonical intent, install a schedule, upload Pages or deploy.
 
 The action requires a full Relay commit pin. It optionally accepts a trusted Hygiene Git
 object store, or acquires only the separately locked public catalog source selected by
-`public-catalog-admission.v1.lock.json`. That profile consumes Hygiene #97's
-derived public projection, rather than validating its new fields against the
+`public-fleet-catalog-admission.v1.lock.json`. This fleet-only selection consumes
+Hygiene #36's refreshed native public projection at immutable source
+`eaee94c059e286530e739fe82a9498afd0a4bf00`, rather than validating its fields against the
 historical raw catalog schema. Canonical role/gate authority remains Hygiene;
 fresh identity observations do not refresh older role/gate declarations.
+The shared historical `public-catalog-admission.v1.lock.json` and its mirror
+continue to serve existing dependency and review-feed consumers unchanged.
 
 The historical `public-fleet.v1.lock.json`, default `legacy-review` assembler
 profile and review envelope are preserved. The opt-in `public-catalog-v1`
@@ -113,9 +116,16 @@ An optional prepared runtime must also live outside the consumer checkout.
 
 ## Deferred evidence
 
-Static source/AST/JSON-schema/YAML/shell inspection is separate from execution.
-No runtime acquisition, normalization, artifact download/upload, real canary,
-tests, builds, CI, browser, publication or recovery exercise ran for this change.
-Real retained repository pairs, exact provider upload identities, host intake
-selection and mixed-state live refresh/recovery proof remain acceptance inputs.
-Cross-organization namespaces/profile compatibility remain upstream work.
+The existing offline engine now has actual mixed-state public source execution,
+native normalization, recovery/privacy controls and historical admission
+compatibility proof; see [the assembler qualification](public-fleet-assembler.md#qualified-public-source-replay).
+That local native fleet is supplied to the existing site preview without a
+hosted manifest. It has no synthetic or borrowed producer run identity.
+
+Actual current Akashic/Empathy publication artifacts do not expose the required
+standalone Compare three-file pair. Their successful publication runs must not
+be relabeled as fleet producers. The action's private-before-read and
+public-before-artifact-validation guards have focused unit coverage, but actual
+provider acquisition, ordinary fleet upload, selected producer intake and live
+failed-refresh/recovery remain open. No workflow dispatch, upload, Pages
+deployment, schedule, release or private collection was performed.

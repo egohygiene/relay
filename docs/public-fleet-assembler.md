@@ -17,6 +17,10 @@ This section describes the preserved `legacy-review` profile. The additive
 `public-catalog-v1` profile and ordinary artifact transport consume Hygiene #97's
 reviewed public projection; see [public fleet artifact delivery](public-fleet-artifact-delivery.md).
 Their existence does not establish real producer/host publication acceptance.
+The current public-catalog fleet selection is separately pinned to Hygiene
+`eaee94c059e286530e739fe82a9498afd0a4bf00` in
+`public-fleet-catalog-admission.v1.lock.json`. The historical shared admission
+lock and its dependency/review-feed consumers are unchanged.
 
 Hygiene #36 still owns the reviewed catalog-minimum and public allowlist. Its
 October 20 checkpoint records a historical 27-record catalog, the legacy
@@ -176,11 +180,50 @@ digest convention. The host must review/extract these exact bytes and retain its
 own deployment provenance; neither wrapper readiness nor local output establishes
 publication.
 
-## Deferred qualification
+## Qualified public source replay
 
-The user deferred tests, CI and polish. No native execution, synthetic privacy
-matrix, real-source canary, cross-checkout replay, large-fleet performance,
-provider refresh, workflow integration, site publication or recovery exercise is
-claimed. Static syntax and source inspection are separate from those acceptance
-gates. Hygiene #36, the first real compatible public source, and the consumer
-host's reviewed artifact admission remain explicit dependencies.
+The [source qualification](evidence/public-fleet-source-qualification-2026-12-07.json)
+records actual native execution against exact owner sources and the refreshed
+Hygiene public projection. Its evaluation boundary is
+`2026-12-08T00:16:30Z`; that clock is retained on replay.
+
+- Relay `615d058df0ff5be4cd646230ef368ec13072c879`: an actual fresh immutable
+  Git read supplies eight bounded commits, current partial Git/history coverage
+  and nine normalized entities. It does not establish complete history or
+  collection of the other seven domains.
+- Akashic `37c05735a6b0bd05e2064dcb8fae1553777412ac`: actual public Work capture
+  artifact `15980829068`, from run `47635455146/1`, supplies 233 normalized
+  entities. Its original December 6 issue/PR observation clocks remain stale.
+- Empathy `8d985721…`: the selected current publication supplies no compatible
+  standalone native snapshot. Its selected public directory row is unavailable;
+  no empty normalized repository is fabricated.
+
+The resulting two-repository native `fleet.json` is 233,104 bytes, SHA-256
+`2b09505b0a19f7d0d0e114a4f352b9661f5ee97137c56ee32cf12714ef788edc`.
+The public catalog has a separate December 8 observation and 30 admitted public
+identities. That directory size is not a claim of 30 observed fleet snapshots.
+
+`tests/qualify_public_fleet.py` calls the existing native engine on supplied
+retained inputs. Nine groups cover actual current/stale/unavailable output,
+byte repeatability, unknown-input invariance, checksum/version isolation,
+explicit last-known recovery and expiry, rejected-private hash suppression,
+directory independence and unavailable-not-empty behavior. Seven focused unit
+methods cover runtime/cache replacement and transport admission; twelve existing
+dependency/review-feed methods retain historical default compatibility.
+
+Fleet execution retains the same bytes it verifies for every locked owner
+module/schema and the receipt-bound native binary, then runs them from a private
+temporary tree. Caller bytecode and later edits to the original runtime cannot
+replace those inputs. The prepared runtime remains an explicitly trusted
+operator input; this is not signed-release or compiler-attestation verification.
+
+For an authorized **local source preview**, the host may consume the exact
+native candidate as its existing standalone fleet input, with manifest and
+publication selections absent. This does not promote the publication-denied
+review envelope or pretend that a local derivation has a GitHub producer run.
+
+Real retained Compare-pair acquisition/upload, producer workflow execution,
+consumer publication, failed hosted refresh/recovery, full fleet coverage and
+cross-organization/private adoption remain open. No workflow was dispatched,
+site deployed, schedule installed, private inventory read or source findings
+silenced by this qualification. Existing broader Relay failures remain separate.

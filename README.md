@@ -110,6 +110,13 @@ https://repository.example/intelligence/dashboard/
 The action contract does not depend on a custom domain or a specific root-site
 stack.
 
+For an organization overview, the [public fleet assembler](docs/public-fleet-assembler.md)
+reuses Observatory's native fleet model and Hygiene's reviewed public identities.
+Its [ordinary artifact transport](docs/public-fleet-artifact-delivery.md) preserves
+the consumer-owned host boundary. The bounded source qualification supplies a
+real mixed-state local preview; hosted fleet production and publication remain
+separate acceptance gates.
+
 The consumer first captures its unrelated route baseline before the Intelligence
 step. After its own deployment step, it can invoke the provenance action again
 with `record-receipt` to bind the deterministic manifest to the consumer run,

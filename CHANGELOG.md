@@ -65,6 +65,10 @@ All notable changes to Relay are documented in this file. The format follows
 
 ### Fixed
 
+- Public fleet execution now retains verified owner modules, schemas and the
+  native executable before use, preventing caller bytecode and post-check
+  replacement. A fleet-only public catalog pin consumes the refreshed Hygiene
+  projection while existing dependency/review-feed selections remain unchanged.
 - Repository Intelligence isolates checkout-context inline Python from
   caller-controlled module shadowing before parsing timestamps or provenance.
 - CI report preservation rejects symbolic-link path components before creating
