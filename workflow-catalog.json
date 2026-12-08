@@ -782,7 +782,7 @@
       "id": "repository-intelligence",
       "path": ".github/workflows/repository-intelligence.yml",
       "owner": "egohygiene/relay",
-      "purpose": "Build, provenance-check, and upload the complete routed Repository Intelligence site under a read-only event/trust contract, then preserve a sanitized run report for success or actionable failure. Explicit Relay-only snapshot-seed/fleet modes retain ordinary normalized data artifacts; site remains the default and no mode deploys.",
+      "purpose": "Build, provenance-check, and upload the complete routed Repository Intelligence site under a read-only event/trust contract, then preserve a sanitized run report for success or actionable failure. Explicit Relay-only snapshot-seed/snapshot-compare/fleet modes retain ordinary normalized data artifacts; site remains the default and no mode deploys.",
       "audience": "reusable",
       "status": "beta",
       "triggers": [
@@ -810,7 +810,7 @@
           "type": "string",
           "required": false,
           "default": "site",
-          "description": "Existing site mode by default; snapshot-seed and fleet are explicit public Relay artifact-only dogfood modes with contents/actions read permission."
+          "description": "Existing site mode by default; snapshot-seed, snapshot-compare and fleet are explicit public Relay artifact-only dogfood modes with contents/actions read permission."
         },
         {
           "name": "fleet-request-json",
@@ -1035,6 +1035,30 @@
           "type": "string",
           "required": false,
           "description": "Actual UTC clock captured in this attempt before fresh source collection."
+        },
+        {
+          "name": "comparison-artifact-id",
+          "type": "string",
+          "required": false,
+          "description": "Exact ordinary artifact ID for the pinned comparison in explicitly selected snapshot-compare mode."
+        },
+        {
+          "name": "comparison-artifact-digest",
+          "type": "string",
+          "required": false,
+          "description": "Actual comparison upload ZIP SHA-256, separate from canonical comparison bytes."
+        },
+        {
+          "name": "compare-preview-artifact-id",
+          "type": "string",
+          "required": false,
+          "description": "Exact ordinary review artifact for the completed native bundle after source-preserving Compare composition."
+        },
+        {
+          "name": "compare-preview-artifact-digest",
+          "type": "string",
+          "required": false,
+          "description": "Actual native preview upload ZIP SHA-256, never a Pages upload or deployment receipt."
         },
         {
           "name": "fleet-artifact-id",

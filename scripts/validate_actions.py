@@ -175,6 +175,7 @@ def validate_repository_intelligence_workflow(
         "generate": {"contents": "read"},
         "artifact_policy": {},
         "snapshot_seed": {"contents": "read", "actions": "read"},
+        "snapshot_compare": {"contents": "read", "actions": "read"},
         "fleet": {"contents": "read", "actions": "read"},
     }
     for job_name, job in jobs.items():
