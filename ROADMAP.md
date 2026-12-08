@@ -8,7 +8,7 @@ status: provisional
 owners:
   - egohygiene
 created: 2026-08-19
-updated: 2026-12-06
+updated: 2026-12-07
 governed_by:
   - architecture-roadmap
 depends_on:
@@ -230,6 +230,18 @@ prove and publish the exact caller-built static bytes.
 This track turns the validated organization read model into a low-cognitive-load
 repository story. It is additive to the release-automation quest line above and
 follows the dependency order defined in Relay issue #27.
+
+**Identity/visual source checkpoint (2026-12-07 America/New_York):**
+[Relay #101](https://github.com/egohygiene/relay/issues/101) now has a bounded
+[public Identity/visual adapter](docs/repository-intelligence-identity-visuals.md)
+with immediate honest overview charts/open map and a narrow organization browser
+resource profile. Functional `ae37eb55` passes focused native tests, five actual
+native public-pack/local-bundle canaries and bounded browser replay. The
+[verification record](docs/evidence/repository-intelligence-identity-visuals-2026-12-08.json)
+retains exact source hashes,122 rehashed native outputs,90 route heads and the
+unchanged catalog/route-lock findings. Consumer immutable-pin adoption, hosted
+publication and full101 acceptance remain separate; #106/#33 and #153 keep the
+reference/fleet gates below. Source-qualified visuals do not refresh evidence.
 
 **Public fleet source checkpoint (2026-12-07 America/New_York):**
 [#153](https://github.com/egohygiene/relay/issues/153) now qualifies the existing
