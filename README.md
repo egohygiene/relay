@@ -14,6 +14,7 @@ and deployment.
 | ---------- | --------------- |
 | Artifact size and performance budgets | `egohygiene/relay/actions/artifact-budget@v1` |
 | Repository Intelligence site | `egohygiene/relay/actions/repository-intelligence@v1` |
+| Experimental public fleet artifact transport | `egohygiene/relay/actions/repository-intelligence-fleet-artifact@v1` |
 | Repository Intelligence deployment provenance | `egohygiene/relay/actions/repository-intelligence-deployment-provenance@v1` |
 | Validated repository journal | `egohygiene/relay/actions/repository-journal@v1` |
 | Canonical labels and pull-request metadata | `egohygiene/relay/actions/repository-labels@v1` |

@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-08T00:56:37Z'
+  updated_at: '2026-12-08T01:03:21Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -68,16 +68,21 @@ state:
   candidate:
     branch: feat/153-public-fleet-20261208
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/relay#196
+      url: https://github.com/egohygiene/relay/pull/196
+    handoff_state: review-reference-recorded
   live:
     status: verified
     observed_at: '2026-12-08T00:56:37Z'
     default_branch_revision: 615d058df0ff5be4cd646230ef368ec13072c879
     issue_state: open
-    pull_request_state: not-applicable
-    notes: Issue153 is open; no open Relay PR was returned before this candidate. Source interface d3f1df8d3de2bd680eed9b8eee65512752b671cd
-      is pushed. Source-only execution is separate from actual producer/publication gates.
+    pull_request_state: open
+    notes: PR196 was created open/draft on main615d058 with source46c00df. Its native continuity/dependency jobs
+      passed; catalog validation stopped at ten known metadata findings. This documentation-only follow-up repairs
+      the two directly owned fleet README/alias omissions; local validation retains eight unrelated findings. Production
+      proof remains d3f1df8.
   parallel_changes:
   - provider: github
     id: egohygiene/relay#106
@@ -125,13 +130,18 @@ review:
     observed_at: '2026-12-08T00:57:54Z'
     notes: All strict checks pass; basic jsonschema without its date-time extras was insufficient and is not used
       as final proof.
+  - command: python3 scripts/validate_actions.py
+    outcome: failed
+    observed_at: '2026-12-08T01:03:21Z'
+    notes: After repairing the fleet action README/discovery alias, eight existing unrelated metadata findings remain.
+      The earlier46c exact-head hosted job stopped at the original ten; it is not a current-head all-green claim.
   environment_limitations:
   - No actual retained Compare three-file pair was found in the selected current canary publications; no provider
     acquisition, ordinary fleet upload, producer workflow or live host refresh/recovery is inferred.
   - Current native fleet has two observed repositories from a selected three-repository slice; the fresh30-entry
     public catalog is not thirty observed fleet rows. Original capture/as-of clocks remain unchanged.
-  - Existing broad Relay catalog metadata and action-harness/native suite failures are outside this bounded qualification.
-    No all-CI-green, full-fleet, platform or private-adoption claim.
+  - Eight existing unrelated action catalog metadata findings remain after the two scoped fleet documentation repairs.
+    Broader native/action-harness failures are outside this qualification; no all-CI-green claim.
   - Final draft-head peer readback remains after creation. Released native continuity conformance is unavailable;
     pinned structural/format checks do not promote the draft contract or authorize merge.
 privacy:
@@ -164,7 +174,7 @@ Qualify the existing source implementation with actual public data, fresh canoni
 
 ## State snapshot
 
-Base/main is 615d058df0ff5be4cd646230ef368ec13072c879 at the recorded live clock. Pushed functional source is d3f1df8d3de2bd680eed9b8eee65512752b671cd. The containing revision/pre-PR pointer stays null; #153 remains open.
+Base/main is 615d058df0ff5be4cd646230ef368ec13072c879 at the recorded live clock. Pushed functional source is d3f1df8d3de2bd680eed9b8eee65512752b671cd. PR #196 was created open/draft; the containing revision remains null and #153 remains open. This follow-up changes documentation only.
 
 ## Completed and material changes
 
@@ -178,7 +188,7 @@ Nine native replay/control groups pass, plus seven new focused methods and twelv
 
 ## Blockers, risks, unknowns, and deferred work
 
-No bounded source blocker is observed. Genuine producer pair acquisition/upload, exact hosted fleet artifact intake, live failed-refresh/recovery and private/cross-organization acceptance remain open. Missing artifacts are not reconstructed from rendered HTML. Broad Relay baseline failures remain visible; no gates were weakened.
+No bounded source blocker is observed. Genuine producer pair acquisition/upload, exact hosted fleet artifact intake, live failed-refresh/recovery and private/cross-organization acceptance remain open. Missing artifacts are not reconstructed from rendered HTML. The two fleet action README/discovery omissions are repaired; eight unrelated catalog findings remain visible. No gate was weakened.
 
 ## Next dependency-ready work
 

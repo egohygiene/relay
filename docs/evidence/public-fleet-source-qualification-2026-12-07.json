@@ -36,6 +36,14 @@
       "status": "open-upstream-scope"
     }
   ],
+  "action_catalog_followup": {
+    "current_local_unrelated_findings": 8,
+    "earlier_findings": 10,
+    "earlier_hosted_head": "46c00df1ef0b265f2acbc224db9e3594a7bc6f9f",
+    "earlier_hosted_run_id": 47958638033,
+    "global_green": false,
+    "scope": "Own fleet action README and discovery alias only; production code unchanged"
+  },
   "authority": {
     "adoption_authorized": false,
     "hosted_producer_run": null,
