@@ -8,6 +8,9 @@ All notable changes to Relay are documented in this file. The format follows
 
 ### Added
 
+- Explicit manual `snapshot-compare` artifact mode selects one committed exact
+  baseline and retains a source-preserving native Compare preview separately
+  from its comparison JSON, snapshot and operational receipt; no deployer is added.
 - Optional public organization returns with bounded repository/view/query
   context, exact Identity gallery composition, and independently selected
   directory/publication destinations in the existing static intake. Explicit

@@ -1,0 +1,92 @@
+{
+  "scope": "Bounded manual Compare source and actual two-provider-snapshot local qualification; no new hosted Compare upload or live publication claim",
+  "checked_at": "2026-12-08T13:51:05.056634+00:00",
+  "functional_revision": "86bc1d133aa7149850ce2dc2f9c0ffa48a09d4a2",
+  "baseline_selection_sha256": "b6edcfaf401bd2fae1e8f85508c9f8216bf290719756f6c22ebf9aa606e8cf66",
+  "actual_inputs": {
+    "before": {
+      "repository": "egohygiene/relay",
+      "source_commit": "ed18ef48da6a943c50ff4797a2b41da9d1755d99",
+      "run_id": 47986805057,
+      "run_attempt": 1,
+      "artifact_id": 16135970225,
+      "artifact_zip_sha256": "3e1e2ab36fa5afd8cdf7980992585f43a8591b8102e40aa954f644298583b15c",
+      "snapshot_sha256": "fc632b367c281f5d4c5de766063800307569cc3438ba6eb0b5ed8d022d722b06",
+      "projection_sha256": "8cac7a302d1ce2f7772e75009677c0078dfdd947fef63b65d4e89f7a6a50521e",
+      "observed_at": "2026-12-08T04:28:27Z"
+    },
+    "after": {
+      "repository": "egohygiene/relay",
+      "source_commit": "7c5fe2b5e06d88fbf3c88fc5df61cab5b473b4c9",
+      "run_id": 48070883002,
+      "run_attempt": 1,
+      "artifact_id": 16172991276,
+      "artifact_zip_sha256": "59fdf760ae8e940fd07f37cbc911a3dbee7c9fccef7a8765bdbb6cec637ecfeb",
+      "snapshot_sha256": "eabd21e611467609713d6b9204a1bc65a4aef993a21e2fe266e503235ec37647",
+      "projection_sha256": "fb228139c078a84d13c237f0d948975ad8ac90c72f11bfa8f16dc847121f6ed2",
+      "observed_at": "2026-12-08T13:30:36Z"
+    }
+  },
+  "native": {
+    "status": "partial",
+    "baseline_state": "available",
+    "comparison_sha256": "7b6522d3f8b68d37cbe7aaf69c079d25ecd01f9dbf769e67a10af14d06643a62",
+    "normalization_profile": "legacy-adr",
+    "runtime_lock_sha256": "44e9b34d5c2531c5c8c4cae83111146f4e812a0188bb665288e69af4bfdfdb6c",
+    "after_original_pair_byte_equal_to_hosted_artifact": true,
+    "native_builder_source": "db2469f10fc4bf75dd7ff9dbb73467d8322a94dd",
+    "native_compare_source": "db2469f10fc4bf75dd7ff9dbb73467d8322a94dd",
+    "changed_payload_paths": [
+      "build-manifest.json",
+      "compare/index.html"
+    ],
+    "other_payload_files_unchanged": 28,
+    "total_native_files": 30,
+    "full_bundle_validation": "passed before and after composition"
+  },
+  "browser": {
+    "status": "passed",
+    "version": "151.0.7922.173",
+    "check_groups": 5,
+    "layouts": [
+      {
+        "width": 1440,
+        "document": 1440
+      },
+      {
+        "width": 768,
+        "document": 768
+      },
+      {
+        "width": 390,
+        "document": 390
+      }
+    ],
+    "page_errors": [],
+    "console_errors": [],
+    "failed_requests": [],
+    "http_failures": [],
+    "no_javascript": true,
+    "sealed_after_review": true
+  },
+  "source_checks": {
+    "compare_mode_methods": 8,
+    "existing_mode_methods": 8,
+    "workflow_gate_methods": 7,
+    "default_seed_fleet_jobs_unchanged": true,
+    "manual_input_count": 25,
+    "embedded_bash_python": "passed",
+    "existing_action_catalog_findings": 8
+  },
+  "limits": [
+    "Local comparison evidence is not a new hosted Compare run or live page.",
+    "Third fresh provider capture will have its own exact after source, clock and digest.",
+    "Organization fleet Compare remains unavailable without an accepted comparison projection; no ad-hoc normalizer is added.",
+    "Partial windows do not establish deletions, causality, health, ratification or changes in uncollected domains.",
+    "Full consumer publication, wrong/expired/failed-refresh/recovery and parent release acceptance remain separately owned."
+  ],
+  "earlier_attempts": [
+    "Default environment jsonschema4.26 correctly failed exact runtime guard; existing pinned4.23 environment passed.",
+    "Local browser harness needed narrower orientation selectors and case normalization; no application bytes were changed."
+  ]
+}

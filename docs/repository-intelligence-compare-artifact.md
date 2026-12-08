@@ -5,6 +5,10 @@ The existing registered workflow's optional
 real native capture to this ordinary artifact path. Its first seed keeps
 Compare unavailable; it does not claim two-snapshot or live publication proof.
 
+The explicit [manual main Compare carrier](repository-intelligence-main-compare.md)
+selects a committed exact baseline, composes a fresh native capture and retains
+comparison/preview artifacts without changing that first-seed behavior.
+
 The existing [offline retention CLI](repository-intelligence-snapshot-retention.md)
 already admits exact original projection/snapshot pairs, computes the pinned
 Observatory comparison and protects local pointer refresh with an explicit

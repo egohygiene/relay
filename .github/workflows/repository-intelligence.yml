@@ -9,7 +9,7 @@ on:
   workflow_call:
     inputs:
       artifact-mode:
-        description: Existing site build by default; Relay-only snapshot-seed or fleet dogfood produces ordinary artifacts without publication.
+        description: Existing site build by default; Relay-only snapshot-seed, snapshot-compare or fleet modes produce ordinary artifacts without publication.
         required: false
         default: site
         type: string
@@ -146,6 +146,18 @@ on:
       snapshot-observed-at:
         description: Actual UTC source collection and retention boundary from this workflow attempt.
         value: "${{ jobs.snapshot_seed.outputs.observed-at }}"
+      comparison-artifact-id:
+        description: Exact ordinary artifact ID containing the pinned comparison JSON from explicit snapshot-compare mode.
+        value: "${{ jobs.snapshot_compare.outputs.comparison-artifact-id }}"
+      comparison-artifact-digest:
+        description: Actual comparison upload ZIP SHA-256, separate from the canonical comparison bytes.
+        value: "${{ jobs.snapshot_compare.outputs.comparison-artifact-digest }}"
+      compare-preview-artifact-id:
+        description: Exact ordinary artifact ID for the same completed native bundle with only Compare recomposed.
+        value: "${{ jobs.snapshot_compare.outputs.preview-artifact-id }}"
+      compare-preview-artifact-digest:
+        description: Actual native Compare preview upload ZIP SHA-256; never a Pages upload or deployment receipt.
+        value: "${{ jobs.snapshot_compare.outputs.preview-artifact-digest }}"
       fleet-artifact-id:
         description: Exact ordinary public fleet artifact ID from explicit fleet mode.
         value: "${{ jobs.fleet.outputs.fleet-artifact-id }}"
@@ -192,6 +204,7 @@ on:
         options:
           - site
           - snapshot-seed
+          - snapshot-compare
           - fleet
       fleet-request-json:
         description: Closed fleet invocation containing exact plan_json, plan_sha256 and as_of strings; only used in fleet mode.
@@ -343,7 +356,7 @@ jobs:
         run: |
           set -euo pipefail
           case "${ARTIFACT_MODE}" in
-            snapshot-seed | fleet) ;;
+            snapshot-seed | snapshot-compare | fleet) ;;
             *) printf 'Unsupported ordinary artifact mode\n' >&2; exit 2 ;;
           esac
           case "${ARTIFACT_EVENT}" in
@@ -352,6 +365,10 @@ jobs:
           esac
           if [[ "${ARTIFACT_MODE}" == "fleet" && "${ARTIFACT_EVENT}" != "workflow_dispatch" ]]; then
             printf 'Fleet dogfood requires an explicit manual selection\n' >&2
+            exit 2
+          fi
+          if [[ "${ARTIFACT_MODE}" == "snapshot-compare" && "${ARTIFACT_EVENT}" != "workflow_dispatch" ]]; then
+            printf 'Compare dogfood requires an explicit manual selection\n' >&2
             exit 2
           fi
           if [[ "${ARTIFACT_VISIBILITY}" != "public" || "${ARTIFACT_REPOSITORY}" != "egohygiene/relay" ]]; then
@@ -429,6 +446,167 @@ jobs:
           set -euo pipefail
           [[ "${SNAPSHOT_ID}" =~ ^[1-9][0-9]*$ && "${RECEIPT_ID}" =~ ^[1-9][0-9]*$ ]]
           [[ "${SNAPSHOT_DIGEST}" =~ ^(sha256:)?[a-f0-9]{64}$ && "${RECEIPT_DIGEST}" =~ ^(sha256:)?[a-f0-9]{64}$ ]]
+
+  snapshot_compare:
+    name: Compare an exact retained baseline with a fresh native public capture
+    needs: artifact_policy
+    if: "${{ inputs.artifact-mode == 'snapshot-compare' }}"
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      comparison-artifact-id: "${{ steps.comparison_upload.outputs.artifact-id }}"
+      comparison-artifact-digest: "${{ steps.comparison_upload.outputs.artifact-digest }}"
+      preview-artifact-id: "${{ steps.preview_upload.outputs.artifact-id }}"
+      preview-artifact-digest: "${{ steps.preview_upload.outputs.artifact-digest }}"
+    steps:
+      - name: Harden runner
+        # step-security/harden-runner v2.21.0
+        uses: step-security/harden-runner@05e31511f85b41b11d1cf0ef85d0992719546e2c
+        with:
+          egress-policy: audit
+      - name: Checkout the actual represented public source with complete history
+        # actions/checkout v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: "${{ github.sha }}"
+          fetch-depth: 0
+          persist-credentials: false
+          lfs: false
+          submodules: false
+      - name: Select the committed exact baseline before collecting or looking up evidence
+        id: baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -I - <<'PYTHON'
+          import json, os, re, stat
+          from pathlib import Path
+          def deny():
+              raise SystemExit('Select one complete committed immutable Compare baseline')
+          root = Path(os.environ['GITHUB_WORKSPACE'])
+          path = root / '.github/repository-intelligence-compare-baseline.json'
+          if root.is_symlink() or path.parent.is_symlink() or path.is_symlink() or not path.is_file():
+              deny()
+          try:
+              directory = os.open(path.parent, os.O_RDONLY | os.O_DIRECTORY | getattr(os, 'O_NOFOLLOW', 0))
+              try:
+                  descriptor = os.open(path.name, os.O_RDONLY | os.O_NONBLOCK | getattr(os, 'O_NOFOLLOW', 0), dir_fd=directory)
+              finally:
+                  os.close(directory)
+              with os.fdopen(descriptor, 'rb') as handle:
+                  observed = os.fstat(handle.fileno())
+                  if not stat.S_ISREG(observed.st_mode) or not 0 < observed.st_size <= 2048:
+                      deny()
+                  raw = handle.read(2049)
+          except OSError:
+              deny()
+          if not 0 < len(raw) <= 2048:
+              deny()
+          def unique(pairs):
+              value = {}
+              for key, item in pairs:
+                  if key in value:
+                      deny()
+                  value[key] = item
+              return value
+          try:
+              value = json.loads(raw, object_pairs_hook=unique)
+          except (UnicodeDecodeError, ValueError, RecursionError):
+              deny()
+          patterns = {'lease': r'[0-9a-f]{64}:[0-9a-f]{64}',
+                      'artifact_id': r'[1-9][0-9]{0,19}',
+                      'artifact_digest': r'(?:sha256:)?[0-9a-f]{64}',
+                      'source_commit': r'[0-9a-f]{40}',
+                      'run_id': r'[1-9][0-9]{0,19}',
+                      'run_attempt': r'[1-9][0-9]{0,5}'}
+          if not isinstance(value, dict) or set(value) != set(patterns) or any(
+                  not isinstance(value[key], str) or not re.fullmatch(pattern, value[key])
+                  for key, pattern in patterns.items()):
+              deny()
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as target:
+              for key in patterns:
+                  target.write(key + '=' + value[key] + '\n')
+          PYTHON
+      - name: Collect and normalize the actual bounded Git source
+        id: comparison_collection
+        # The same immutable builder/Compare source keeps the native receipt and runtime profile exact.
+        uses: egohygiene/relay/actions/repository-intelligence@db2469f10fc4bf75dd7ff9dbb73467d8322a94dd
+        with:
+          repository: "${{ github.repository }}"
+          source-commit: "${{ github.sha }}"
+          default-branch: "${{ github.event.repository.default_branch }}"
+          work-directory: .cache/repository-intelligence-compare
+          output-directory: dist/intelligence-compare/intelligence
+          collect-journey: "true"
+          journey-maximum-commits: "8"
+          activity-since: 1 day ago
+          as-of: "${{ needs.artifact_policy.outputs.as-of }}"
+      - name: Admit the exact baseline and compose only Compare in the completed native bundle
+        id: compare
+        uses: egohygiene/relay/actions/repository-intelligence-compare-artifact@db2469f10fc4bf75dd7ff9dbb73467d8322a94dd
+        with:
+          source-directory: "${{ github.workspace }}/.cache/repository-intelligence-compare/sources"
+          intelligence-directory: dist/intelligence-compare/intelligence
+          as-of: "${{ needs.artifact_policy.outputs.as-of }}"
+          expected-baseline: "${{ steps.baseline.outputs.lease }}"
+          baseline-artifact-id: "${{ steps.baseline.outputs.artifact_id }}"
+          baseline-artifact-digest: "${{ steps.baseline.outputs.artifact_digest }}"
+          baseline-source-commit: "${{ steps.baseline.outputs.source_commit }}"
+          baseline-run-id: "${{ steps.baseline.outputs.run_id }}"
+          baseline-run-attempt: "${{ steps.baseline.outputs.run_attempt }}"
+          normalization-profile: legacy-adr
+          retention-days: "${{ inputs.artifact-retention-days }}"
+      - name: Retain the exact pinned comparison separately from snapshot and operational evidence
+        id: comparison_upload
+        if: "${{ steps.compare.outputs.comparison-path != '' }}"
+        # actions/upload-artifact v7.0.1; one exact file, no Pages authority.
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: "repository-intelligence-comparison-v1-${{ github.repository_id }}-${{ github.run_id }}-${{ github.run_attempt }}"
+          path: "${{ steps.compare.outputs.comparison-path }}"
+          if-no-files-found: error
+          overwrite: false
+          retention-days: "${{ inputs.artifact-retention-days }}"
+          compression-level: 9
+      - name: Retain the same validated native bundle as an ordinary review preview
+        id: preview_upload
+        if: "${{ steps.compare.outputs.comparison-path != '' }}"
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: "repository-intelligence-compare-preview-v1-${{ github.repository_id }}-${{ github.run_id }}-${{ github.run_attempt }}"
+          path: dist/intelligence-compare/intelligence
+          if-no-files-found: error
+          overwrite: false
+          retention-days: "${{ inputs.artifact-retention-days }}"
+          compression-level: 9
+      - name: Require actual Compare evidence, native composition and ordinary uploads
+        shell: bash
+        env:
+          COMPARISON_STATUS: "${{ steps.compare.outputs.status }}"
+          COMPOSITION_STATUS: "${{ steps.compare.outputs.composition-status }}"
+          SNAPSHOT_ID: "${{ steps.compare.outputs.artifact-id }}"
+          SNAPSHOT_DIGEST: "${{ steps.compare.outputs.artifact-digest }}"
+          RECEIPT_ID: "${{ steps.compare.outputs.receipt-artifact-id }}"
+          RECEIPT_DIGEST: "${{ steps.compare.outputs.receipt-artifact-digest }}"
+          COMPARISON_ID: "${{ steps.comparison_upload.outputs.artifact-id }}"
+          COMPARISON_DIGEST: "${{ steps.comparison_upload.outputs.artifact-digest }}"
+          PREVIEW_ID: "${{ steps.preview_upload.outputs.artifact-id }}"
+          PREVIEW_DIGEST: "${{ steps.preview_upload.outputs.artifact-digest }}"
+          FINAL_MANIFEST: "${{ steps.compare.outputs.manifest-sha256 }}"
+          FINAL_BUNDLE: "${{ steps.compare.outputs.bundle-digest }}"
+        run: |
+          set -euo pipefail
+          [[ "${COMPARISON_STATUS}" == "ready" || "${COMPARISON_STATUS}" == "partial" ]]
+          [[ "${COMPOSITION_STATUS}" == "refreshed" ]]
+          for value in "${SNAPSHOT_ID}" "${RECEIPT_ID}" "${COMPARISON_ID}" "${PREVIEW_ID}"; do
+            [[ "${value}" =~ ^[1-9][0-9]*$ ]]
+          done
+          for value in "${SNAPSHOT_DIGEST}" "${RECEIPT_DIGEST}" "${COMPARISON_DIGEST}" "${PREVIEW_DIGEST}" "${FINAL_MANIFEST}" "${FINAL_BUNDLE}"; do
+            [[ "${value}" =~ ^(sha256:)?[a-f0-9]{64}$ ]]
+          done
 
   fleet:
     name: Retain the exact public fleet handoff

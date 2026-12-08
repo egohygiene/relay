@@ -266,6 +266,12 @@ unsupported artifact modes fail before checkout. Actual
 retained one genuine three-file snapshot and its independent upload receipt at
 source `ed18ef4`; original ZIP digests, manifest and native normalization replay
 are [verified](docs/evidence/snapshot-seed-provider-success-2026-12-08.json).
+The [manual main Compare carrier](docs/repository-intelligence-main-compare.md)
+adds one closed committed baseline selection and separately retained comparison/
+native-preview artifacts. Actual old/new provider snapshots now pass local
+owner comparison and browser proof; its new hosted mode and same-consumer live
+acceptance remain separately qualified.
+
 A first seed is sufficient for the partial fleet but leaves historical Compare
 unavailable and canonical record status unknown. Candidate-branch artifacts do
 not replace the website's canonical-main producer gate.

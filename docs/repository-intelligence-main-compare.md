@@ -1,0 +1,110 @@
+# Manual main-source Compare carrier — Relay #152
+
+The existing artifact workflow now has an explicit `snapshot-compare` mode.
+It uses the existing pinned native builder, snapshot-retention action,
+Observatory comparison and source-preserving Compare composer. It uploads
+ordinary review artifacts only. The default site, first-seed and fleet jobs
+are unchanged; the manual trigger still has 25 inputs.
+
+## Operator selection
+
+Review the six-string
+[baseline selection](../.github/repository-intelligence-compare-baseline.json)
+in the same immutable source revision as the workflow. It selects the genuine
+first Relay seed, rather than a display name, latest lookup or reconstructed
+projection:
+
+- producer `47986805057/1`, source `ed18ef48da6a943c50ff4797a2b41da9d1755d99`;
+- snapshot artifact `16135970225`, ZIP digest `3e1e2ab36fa5afd8cdf7980992585f43a8591b8102e40aa954f644298583b15c`;
+- original observation `2026-12-08T04:28:27Z` and retention/profile/runtime bindings;
+- original canonical `snapshot:projection` digest lease, preserved exactly.
+
+The fixed-path reader rejects absent, symlinked, oversized, duplicated,
+incomplete, extra or incorrectly typed fields before source collection or
+provider lookup. It executes no selected file. The existing action still owns
+provider run/attempt/repository/digest/expiry admission and re-normalizes both
+original projections under the exact `legacy-adr` runtime. This file is a
+reviewed immutable artifact selection, not a second registry or mutable cloud
+baseline pointer. Replace an expired/incompatible selection only through an
+explicitly reviewed successor; never silently select latest.
+
+After the source is reviewed on main, dispatch the already registered
+`.github/workflows/repository-intelligence.yml` with `ref: main` and
+`artifact-mode: snapshot-compare`, preserving the existing required defaults.
+The lane permits only a public Relay manual attempt. It grants `contents: read`
+and `actions: read`, has a 15-minute bound, uses immutable actions and has no
+Pages, OIDC, named secret, protected environment or second deployer.
+
+Do not start it while another run of this same workflow/ref is active: the
+existing same-target cancellation group is intentionally unchanged. An
+ordinary successful after snapshot must represent its own actual source/run;
+do not rebind a downloaded previous pair to a new attempt.
+
+## Artifact and native composition boundaries
+
+The new lane takes a fresh bounded Git capture at the actual policy clock.
+Both native actions use exact Relay `db2469f10fc4bf75dd7ff9dbb73467d8322a94dd`,
+matching the selected baseline's existing `legacy-adr`/`44e9` runtime lineage.
+No historical clock, projection or approval is invented.
+
+The action first validates the baseline/current pair, computes the pinned
+comparison, then changes only `compare/index.html` and `build-manifest.json`
+in its completed native bundle. Every other route, asset, provenance document
+and source-collection receipt remains unchanged and the full bundle is
+validated before and after composition.
+
+Four ordinary artifacts remain separate:
+
+1. the eligible current projection/snapshot/manifest artifact;
+2. the independent operational upload/retention receipt;
+3. the exact `comparison.json` artifact;
+4. the completed native review bundle, under `dist/intelligence-compare/intelligence`.
+
+No private work directory is uploaded as a site. The final lane gate requires
+`ready` or `partial` comparison evidence, successful native composition and
+actual IDs/digests for all four ordinary uploads. Upload success alone cannot
+establish a usable comparison or publication. Baseline denial preserves the
+prior immutable artifact and its original clocks; unavailable/expired input is
+never called observed-empty or healthy.
+
+## Current actual-source proof
+
+The [bounded verification](evidence/main-compare-source-2026-12-08.json)
+records actual first seed `47986805057/1` and canonical-main seed
+`48070883002/1` at source `7c5fe2b5e06d88fbf3c88fc5df61cab5b473b4c9`.
+Their original clocks are `04:28:27Z` and `13:30:36Z`. The exact native owner
+produces comparison digest
+`7b6522d3f8b68d37cbe7aaf69c079d25ecd01f9dbf769e67a10af14d06643a62`
+with `partial` coverage and an available baseline. Both original pairs
+re-normalize exactly; a full native action replay reproduces the actual
+canonical-main pair byte-for-byte.
+
+The local native composition contains 30 files: only Compare and its manifest
+change, with 28 other payload files unchanged. Chromium verifies real before/
+after links, partial disclosure, keyboard access, 1440/768/390 layouts and
+no-JavaScript text; page, console, request and HTTP failures are zero. Every
+payload byte remains sealed after that review. These are actual-source local
+proofs, not a hosted Compare upload or live consumer deployment.
+
+The two bounded eight-commit windows have 26 structural delta records and four
+changed view digests. Window membership changes do not prove commits were
+deleted, uncollected domains changed, defects were resolved or a causal story.
+The native partial state remains visible.
+
+A later real `snapshot-compare` provider run takes its own fresh after capture;
+its exact represented commit, clock and comparison digest must be recorded
+from that run, rather than copied from the local `ed18`→`7c5` proof.
+
+## Remaining consumer acceptance
+
+The primary fleet assembler currently consumes snapshot pairs, not this
+standalone comparison artifact. The organization Compare module must not be
+promoted merely because this separate native preview exists. A live repository
+consumer needs two compatible snapshots for that same repository and its
+existing publisher's explicit Compare opt-in. Relay's baseline cannot become
+Identity or Empathy history. Keep that consumer-owned publication/rollback and
+full #152 acceptance separate; no additional deployer is introduced here.
+
+Decision impact: ADR not required for this bounded wiring. Existing
+least-privilege, immutable-source, retention and consumer-owned-publication
+boundaries remain unchanged. Existing ADR proposals retain their dispositions.
