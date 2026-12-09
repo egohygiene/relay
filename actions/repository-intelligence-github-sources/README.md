@@ -55,12 +55,32 @@ See [exact intake](../../docs/repository-capture-artifact-intake.md).
 With a token, grant only the needed read permissions: `contents: read`,
 `issues: read`, `pull-requests: read`, and `checks: read`. The builder's existing
 artifact intake additionally needs `actions: read`. An empty token uses public
-unauthenticated requests and their lower rate limit. Repository visibility is
-always established through an unauthenticated request before inventory reads,
-then rechecked before writing captures. Releases/assets/tag resolution always
+unauthenticated REST requests and their lower rate limit. Before inventory reads
+and again before writing captures, public admission requires both:
+
+- Anonymous Git smart HTTP v2 negotiation and an actual read-only `ls-refs HEAD`
+  result from the exact declared repository on `github.com`. Capabilities alone,
+  missing or zero HEAD objects, redirects and malformed responses never suffice.
+- Exact `api.github.com` repository metadata: `private: false`, `visibility:
+  public`, matching full name and numeric repository ID. This REST request uses
+  the optional token when supplied; otherwise it remains anonymous.
+
+The Git requests receive no authorization or cookie headers, use no Git process
+or credential helper, reject redirects and retain normal HTTPS verification.
+Raw refs, object IDs, responses and headers are discarded; HEAD never becomes
+the represented source or an equality requirement on the caller's commit. The
+existing exact source-commit checks remain mandatory. The receipt's unchanged
+`unauthenticated-before-and-after` value identifies those actual anonymous Git
+reads, with the separately required metadata checks described here.
+
+Releases/assets/tag resolution always
 use public unauthenticated reads, so a token cannot admit draft releases or
 change public pagination by exposing drafts. Redirects are rejected; the token
-is sent only to the fixed GitHub API origin.
+is sent only to the fixed GitHub API origin. An exhausted anonymous release
+quota stays explicit `rate_limited`/unavailable evidence; this transport repair
+does not remove that source, use draft-visible authenticated pagination, or turn
+unavailable evidence into a complete empty inventory. See proposed
+[ADR-0012](../../docs/decisions/ADR-0012-prove-public-access-with-anonymous-git.md).
 
 ## Inputs and outputs
 
@@ -76,7 +96,12 @@ remaining next-page link keeps that inventory explicitly truncated. Neither a
 50-record page nor a short page is treated as exhausted while a next page exists.
 There are also hard limits of 128 requests, 2 MiB per response,
 32 MiB total responses and a 240-second request deadline. Each request has a
-15-second timeout; final public admission has a reserved request/time budget.
+15-second timeout. Git and REST share those counters. Each Git response is
+further capped at 8 KiB, with the two bodies bounded to 16 KiB per public proof.
+Final public admission reserves three requests, 45 seconds and 2 MiB plus 16 KiB
+of response capacity before inventory can use the remainder. Both complete
+fences consume six requests, including four additional Git reads; all global
+limits stay unchanged and exhausted inventories retain their partial states.
 No retries or rate-limit sleeps run inside this action. Git object reads have
 independent ten-second bounds. A capture file is capped at 1 MiB.
 
@@ -90,10 +115,16 @@ provider URLs, responses, headers and tokens are never rendered. A code identifi
 the existing failure category; it does not establish an underlying provider cause.
 
 The [diagnostic source checkpoint](../../docs/evidence/capture-safe-diagnostics-2026-12-09.json)
-records local non-leak and source-preservation controls. This changes the script's
-self-checksum in the existing producer receipt, binding it to the new source;
-receipt fields, capture schemas, collection behavior and admission stay unchanged.
+records local non-leak and source-preservation controls for the earlier stderr-only
+repair. Each source change updates the script's existing receipt self-checksum;
+receipt fields, capture schemas and the public-only admission contract stay
+unchanged. The separate transport repair changes how that contract is proved.
 Actual hosted adoption requires a coherently selected immutable Relay revision.
+
+The separate [public-proof source checkpoint](../../docs/evidence/github-public-proof-2026-12-09.json)
+records 40 focused controls and the one actual negotiated Git-only probe. That
+probe used two requests and 245 response bytes, then stopped before REST
+metadata: it is no complete hosted capture, eligible seed or publication proof.
 
 `maximum-age-seconds` defaults to 86,400 and accepts 1–2,678,400. This configures
 later freshness evaluation; it never changes original observations.

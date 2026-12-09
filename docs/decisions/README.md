@@ -18,3 +18,4 @@ no approval or migration state is reconstructed for historical records.
 | [ADR-0009](../../DECISIONS.md#adr-0009-separate-product-release-identity-from-artifact-validation-profile) | Separate product release identity from artifact validation profile | Accepted for Relay v1 publication | 2026-09-12 |
 | [ADR-0010](../../DECISIONS.md#adr-0010-separate-deterministic-repository-intelligence-builds-from-deployment-receipts) | Separate deterministic Repository Intelligence builds from deployment receipts | Accepted for Repository Intelligence deployment provenance | 2026-09-22 |
 | [ADR-0011](ADR-0011-select-navigation-destinations-outside-candidate-exports.md) | Select navigation destinations independently from candidate exports | proposed | 2026-12-07 |
+| [ADR-0012](ADR-0012-prove-public-access-with-anonymous-git.md) | Prove public repository access with anonymous Git and exact REST metadata | proposed | 2026-12-09 |
