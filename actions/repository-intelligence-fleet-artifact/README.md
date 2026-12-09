@@ -26,6 +26,24 @@ Outputs expose assembly `status`, exact fleet/manifest paths and byte hashes,
 the evaluation clock, and actual ordinary upload ID/digest when that stage runs.
 Assembly readiness does not establish upload, deployment or adoption success.
 
+Global preparation failures keep exit code 3 and the existing refusal prefix.
+The diagnostic adds only one fixed local `phase`: `invocation`,
+`catalog-acquisition`, `runtime-acquisition`, `plan-admission`,
+`output-initialization`, `artifact-acquisition`, `assembly` or `handoff-output`.
+Unknown, missing and nonbuiltin phase values retain the exact generic fallback.
+No exception text, class, request, URL, path, token or provider body is printed.
+Per-repository acquisition failures remain isolated under their original states;
+they are not converted into global failures. A runtime child retains its own
+exit result and diagnostic; the parent invents no second phase for that result.
+
+The [source review](../../docs/evidence/public-fleet-global-phases-2026-12-09.json)
+keeps the actual earlier generic failure unresolved. Its offline native golden
+preserves fleet, source plan and review bytes; only the manifest's existing
+`generator.implementation_sha256` changes to match the executed helper bytes.
+The existing workflow selects reviewed functional source
+`7a6cddb327aed41b8e05c7769e31753cf9370608`; a later carrier merge has its own
+source identity. This diagnostic adds no requests, retries, gates or deployer.
+
 For manual workflows with a bounded number of input fields, `request-json`
 accepts a single closed invocation envelope. It contains exactly the string
 fields `plan_json`, `plan_sha256` and `as_of`, and conflicts with every individual
