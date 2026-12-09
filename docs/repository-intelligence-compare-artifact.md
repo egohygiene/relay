@@ -252,3 +252,31 @@ Real two-revision domain capture, deterministic replay, provider
 artifact expiry/access and failure/cancellation scheduling, consumer preview,
 live Compare, upgrade and recoverable rollback remain acceptance under #152/#101.
 Refs [organization #41](https://github.com/egohygiene/.github/issues/41).
+
+## Selected native identity and organization context — 2026-12-09
+
+After full validation of the existing native bundle, Compare reuses the
+canonical Identity page decorator and explicit organization-navigation
+selection for its regenerated page. The existing icon/mark/manifest resources,
+selection receipts, organization URL and context assets remain exact. This
+reads the already selected presentation; it neither chooses artwork nor reads
+new consumer source. Every other page and asset remains byte-identical. The
+final manifest and full bundle validation still run, and failed final validation
+restores the previous Compare page and manifest atomically.
+
+The preceding functional owner `ed6c596d` reproduced a failure with a genuine
+Identity source build: regenerating Compare omitted the required organization
+return and strict final validation refused it. The repair keeps that validator
+intact. The same original-time seed replay now preserves all 44 native payload
+files exactly. A native available branch, explicitly tested as self-comparison
+of the same genuine immutable pair, changes only Compare and the manifest; it
+is not evidence of two historical captures. Wrong-generator and deliberate
+final-validation controls preserve every payload file. Three new component
+cases and sixteen existing Identity/navigation cases also pass. See the
+[bounded source proof](evidence/compare-native-context-2026-12-09.json).
+
+A consumer must adopt one exact qualified owner for its builder, Compare and
+provenance calls. Genuine successful producer uploads, two compatible
+consumer-owned snapshots, the existing publisher, served content and recovery
+remain separate acceptance. This local repair does not establish a live
+consumer comparison or complete Relay #152/#101.

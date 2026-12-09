@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "checked_at": "2026-12-09T06:30:57.067189+00:00",
+  "scope": "Local native repair replay on genuine35965/F captured output and exact profile; available branch is explicitly a same-pair self-comparison, not genuine two-snapshot provider/live acceptance",
+  "input_source_commit": "35965fa3dda4bb6dbb533232eaad05fda16bdd8f",
+  "input_generator_revision": "ed6c596d461aa7b8da18d73f948e8e49f3d7e761",
+  "original_capture_clock": "2026-12-09T05:40:56Z",
+  "normalization_profile": "search-attribution-v1",
+  "runtime_lock_sha256": "d5c915f16d3ca6cbe8ab5899f586aeb2ffc3f11ec9b91cd57935f0b8015e4830",
+  "patched_code_sha256": {
+    "apply_repository_identity.py": "18bfaf1f84b0123bf922367dbb6caa3349ba9c97efb63062f2d4206be55c0e28",
+    "compose_repository_intelligence_compare.py": "0550dd525d3de7ed027b78691fd7fd0eed206c0455d0e92eeaf5ea1c419938b5"
+  },
+  "cases": [
+    {
+      "case": "seed",
+      "status": "passed",
+      "baseline_state": "missing",
+      "retention_status": "unavailable",
+      "native_composition": "refreshed",
+      "changed_paths": [],
+      "all_other_payload_files_preserved": true,
+      "payload_files": 44,
+      "comparison_fixture": "none"
+    },
+    {
+      "case": "available-self-comparison",
+      "status": "passed",
+      "baseline_state": "available",
+      "retention_status": "partial",
+      "native_composition": "refreshed",
+      "changed_paths": [
+        "build-manifest.json",
+        "compare/index.html"
+      ],
+      "all_other_payload_files_preserved": true,
+      "payload_files": 44,
+      "comparison_fixture": "Native self-comparison of the same genuine immutable pair; no fabricated historical snapshot or change claim"
+    },
+    {
+      "case": "atomic-final-validator-failure",
+      "status": "denied",
+      "error": "Deliberate final-validator failure after native validation",
+      "all_payload_files_preserved": 44
+    },
+    {
+      "case": "wrong-generator",
+      "status": "denied",
+      "error": "Native Compare composition denied",
+      "all_payload_files_preserved": 44
+    }
+  ],
+  "shared_original_files_preserved": true,
+  "source_receipt_and_pair_bytes_preserved": true,
+  "baseline_guard_relaxed": false,
+  "provider_run_artifact_and_live_proof": "not-run",
+  "base_revision": "ebd08098e56eb3b5dea0c1e4d05cc7b4c4b3f330",
+  "functional_revision": "e6c916adc370bbedd718c95ff4dd3d08430b883f",
+  "original_failure": {
+    "generator_owner": "ed6c596d461aa7b8da18d73f948e8e49f3d7e761",
+    "error": "Every selected page requires one bound organization return link",
+    "all_original_output_files_restored": 44,
+    "original_source_receipt_and_pair_preserved": true
+  },
+  "focused_tests": {
+    "new_Compare_context": 3,
+    "existing_Identity_selection": 7,
+    "existing_organization_navigation": 9,
+    "status": "passed"
+  },
+  "decision_impact": "ADR not required: reuse the existing selected native presentation when replacing Compare; no source contract, canonical owner, normalization, trust, publication authority or human disposition changes."
+}
