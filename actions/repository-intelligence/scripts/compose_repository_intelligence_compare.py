@@ -50,6 +50,19 @@ def atomic(path, content):
         Path(temporary).unlink(missing_ok=True)
 
 
+def decorate_page(content, output, repository):
+    """Preserve the existing verified identity and navigation on Compare only."""
+    identity = module("relay_compose_compare_identity", "apply_repository_identity.py")
+    if (output / identity.RECEIPT).exists():
+        selected = identity.object_bytes(identity.local_file(output, identity.RECEIPT, 128 * 1024))
+        content = identity.decorate_page(content.decode("utf-8"), "compare/index.html", selected)
+    navigation = module("relay_compose_compare_navigation", "apply_repository_navigation.py")
+    selected = navigation.selection(output, repository)
+    if selected is not None:
+        content = navigation.decorate_page(content, "compare/index.html", selected)
+    return content
+
+
 def compose(args, current, comparison, runtime_identity):
     """Replace only Compare and its manifest, preserving the native source proof."""
     if not args.intelligence_directory:
@@ -118,6 +131,7 @@ def compose(args, current, comparison, runtime_identity):
             source_commit=args.source_commit, snapshot=snapshot)
     html = renderer.render_page(comparison=comparison, snapshot=snapshot, summary=summary,
         repository=args.repository, source_commit=args.source_commit).encode("utf-8")
+    html = decorate_page(html, output, args.repository)
     compare_path = output / "compare/index.html"
     manifest_path = output / manifest.BUILD_MANIFEST_NAME
     original_page, original_manifest = compare_path.read_bytes(), manifest_path.read_bytes()
