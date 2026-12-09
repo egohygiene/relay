@@ -5,7 +5,7 @@ name: Repository Intelligence GitHub Sources
 description: Capture bounded public Work, commit-matched Health and published Releases metadata, then pack an existing same-run artifact handoff without upload or publication.
 inputs:
   github-token:
-    description: Optional read-only GitHub token for issue/PR/check reads. Public admission and release/asset reads always use unauthenticated public endpoints.
+    description: Optional read-only GitHub token for repository metadata and issue/PR/check reads. Public admission also requires anonymous Git reads before and after capture. Release/asset/ref reads remain unauthenticated.
     required: false
     default: ""
   sources:

@@ -35,6 +35,10 @@ MAX_RESPONSE = 2 * 1024 * 1024
 MAX_FILE = 1024 * 1024
 MAX_TOTAL = 32 * 1024 * 1024
 MAX_REQUESTS = 128
+MAX_GIT_RESPONSE = 8192
+FINAL_PROOF_REQUESTS = 3
+FINAL_PROOF_SECONDS = 45
+FINAL_PROOF_BYTES = MAX_RESPONSE + 2 * MAX_GIT_RESPONSE
 OUTCOMES = {"complete", "rate_limited", "access_denied", "provider_unavailable", "collection_failed"}
 
 
@@ -91,9 +95,34 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
+def git_packets(raw):
+    """Read bounded packet sections without retaining or reporting reference text."""
+    require(isinstance(raw, bytes) and 0 < len(raw) <= MAX_GIT_RESPONSE, "PUBLIC_ADMISSION")
+    sections, rows, offset = [], [], 0
+    while offset < len(raw):
+        header = raw[offset:offset + 4]
+        require(re.fullmatch(rb"[0-9a-f]{4}", header), "PUBLIC_ADMISSION")
+        size = int(header, 16)
+        offset += 4
+        if size == 0:
+            require(rows, "PUBLIC_ADMISSION")
+            sections.append(rows)
+            rows = []
+            continue
+        require(4 < size <= MAX_GIT_RESPONSE and offset + size - 4 <= len(raw), "PUBLIC_ADMISSION")
+        row = raw[offset:offset + size - 4]
+        require(row.endswith(b"\n") and re.fullmatch(rb"[\x20-\x7e]+\n", row), "PUBLIC_ADMISSION")
+        rows.append(row)
+        require(sum(map(len, sections)) + len(rows) <= 128, "PUBLIC_ADMISSION")
+        offset += size - 4
+    require(not rows and sections, "PUBLIC_ADMISSION")
+    return sections
+
+
 class Client:
     def __init__(self, repository, token):
         self.prefix = "/repos/" + repository
+        self.git_origin = "https://github.com/" + repository + ".git/"
         self.token = token
         self.requests = 0
         self.bytes = 0
@@ -102,26 +131,37 @@ class Client:
         # cannot send an Authorization header to another host or route.
         self.opener = build_opener(NoRedirect())
 
-    def get(self, path, *, public_proof=False, admission=False):
-        require(path.startswith(self.prefix) and not path.startswith("//"), "INPUT")
-        # Reserve one request and up to fifteen seconds for final unauthenticated
-        # public admission, even after another endpoint exhausts its budget.
-        require(self.requests < MAX_REQUESTS - (0 if admission else 1)
-            and time.monotonic() < self.deadline - (0 if admission else 15), "BOUND")
+    def read(self, request, *, admission=False, maximum_response=MAX_RESPONSE, content_type=None):
+        git_routes = {self.git_origin + "info/refs?service=git-upload-pack": "GET",
+            self.git_origin + "git-upload-pack": "POST"}
+        if request.full_url in git_routes:
+            require(request.get_method() == git_routes[request.full_url]
+                and not {name.lower() for name, _value in request.header_items()} & {"authorization", "cookie", "cookie2"},
+                "INPUT")
+        else:
+            require(request.full_url.startswith("https://api.github.com" + self.prefix)
+                and request.get_method() == "GET", "INPUT")
+        # Final admission requires anonymous negotiation, an actual HEAD read,
+        # and authoritative repository metadata under the same global budgets.
+        require(self.requests < MAX_REQUESTS - (0 if admission else FINAL_PROOF_REQUESTS)
+            and time.monotonic() < self.deadline - (0 if admission else FINAL_PROOF_SECONDS), "BOUND")
+        available = MAX_TOTAL - self.bytes - (0 if admission else FINAL_PROOF_BYTES)
+        # Leave room for the overflow-detection byte inside the global budget.
+        limit = min(maximum_response, available - 1)
+        require(limit > 0, "BOUND")
         self.requests += 1
-        headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
-            "User-Agent": "egohygiene-relay-intelligence-public-capture"}
-        if self.token and not public_proof:
-            headers["Authorization"] = "Bearer " + self.token
-        request = Request("https://api.github.com" + path, headers=headers)
         try:
             with self.opener.open(request, timeout=min(15, max(1, self.deadline - time.monotonic()))) as response:
+                if content_type is not None:
+                    require(response.status == 200 and response.geturl() == request.full_url
+                        and response.headers.get("Content-Type", "").lower() == content_type,
+                        "PUBLIC_ADMISSION")
                 size = response.headers.get("Content-Length")
                 if size is not None:
-                    require(size.isdigit() and int(size) <= MAX_RESPONSE, "BOUND")
-                raw = response.read(MAX_RESPONSE + 1)
+                    require(size.isdigit() and int(size) <= limit, "BOUND")
+                raw = response.read(limit + 1)
                 self.bytes += len(raw)
-                require(len(raw) <= MAX_RESPONSE and self.bytes <= MAX_TOTAL, "BOUND")
+                require(len(raw) <= limit and self.bytes <= MAX_TOTAL and time.monotonic() < self.deadline, "BOUND")
                 link = response.headers.get("Link", "")
                 require(len(link) <= 8192, "PROVIDER")
         except HTTPError as error:
@@ -134,6 +174,18 @@ class Client:
             raise CaptureError("provider_unavailable") from None
         except (URLError, TimeoutError, OSError, http.client.HTTPException):
             raise CaptureError("provider_unavailable") from None
+        return raw, link
+
+    def get(self, path, *, public_proof=False, admission=False):
+        require(path.startswith(self.prefix) and not path.startswith("//"), "INPUT")
+        headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "egohygiene-relay-intelligence-public-capture"}
+        if self.token and not public_proof:
+            headers["Authorization"] = "Bearer " + self.token
+        if admission:
+            headers["Cache-Control"] = "no-cache"
+        request = Request("https://api.github.com" + path, headers=headers)
+        raw, link = self.read(request, admission=admission)
         try:
             value = json.loads(raw, object_pairs_hook=pairs,
                 parse_constant=lambda _value: require(False, "PROVIDER"))
@@ -144,12 +196,43 @@ class Client:
         return value, bool(re.search(r';\s*rel="next"(?:,|$)', link))
 
     def public_identity(self, repository, repository_id):
-        value, _ = self.get(self.prefix, public_proof=True, admission=True)
-        # Public visibility is established without credentials before reading
-        # IDs or any source inventory. Repeat after collection before output.
+        require(self.prefix == "/repos/" + repository and REPOSITORY.fullmatch(repository), "INPUT")
+        headers = {"Git-Protocol": "version=2", "Accept-Encoding": "identity", "Cache-Control": "no-cache",
+            "User-Agent": "egohygiene-relay-intelligence-public-capture"}
+        advertisement, _ = self.read(Request(self.git_origin + "info/refs?service=git-upload-pack",
+            headers={**headers, "Accept": "application/x-git-upload-pack-advertisement"}),
+            admission=True, maximum_response=MAX_GIT_RESPONSE,
+            content_type="application/x-git-upload-pack-advertisement")
+        sections = git_packets(advertisement)
+        if len(sections) == 2:
+            require(sections[0] == [b"# service=git-upload-pack\n"], "PUBLIC_ADMISSION")
+            sections = sections[1:]
+        require(len(sections) == 1 and sections[0][0] == b"version 2\n", "PUBLIC_ADMISSION")
+        capabilities = sections[0][1:]
+        require(all(re.fullmatch(rb"[a-z][a-z0-9-]*(?:=[\x20-\x7e]*)?\n", row) for row in capabilities)
+            and len({row.split(b"=", 1)[0].rstrip(b"\n") for row in capabilities}) == len(capabilities)
+            and any(row == b"ls-refs\n" or row.startswith(b"ls-refs=") for row in capabilities)
+            and all(row == b"object-format=sha1\n" for row in capabilities if row.startswith(b"object-format=")),
+            "PUBLIC_ADMISSION")
+        # Official read-only v2 RPC. No fetch, object download, cookies or Git
+        # credential machinery; this HEAD is not the caller's source identity.
+        payload = b"0014command=ls-refs\n00010014ref-prefix HEAD\n0000"
+        result, _ = self.read(Request(self.git_origin + "git-upload-pack", data=payload, method="POST",
+            headers={**headers, "Content-Type": "application/x-git-upload-pack-request",
+                "Accept": "application/x-git-upload-pack-result"}), admission=True,
+            maximum_response=min(MAX_GIT_RESPONSE, 2 * MAX_GIT_RESPONSE - len(advertisement) - 1),
+            content_type="application/x-git-upload-pack-result")
+        sections = git_packets(result)
+        require(len(sections) == 1 and len(sections[0]) == 1
+            and re.fullmatch(rb"[0-9a-f]{40} HEAD\n", sections[0][0])
+            and sections[0][0][:40] != b"0" * 40, "PUBLIC_ADMISSION")
+        # Anonymous repository access and exact authoritative public identity
+        # are independent requirements. The optional REST token never reaches Git.
+        value, _ = self.get(self.prefix, admission=True)
         require(isinstance(value, dict) and value.get("private") is False
             and value.get("visibility") == "public", "PUBLIC_ADMISSION")
-        require(value.get("full_name") == repository and value.get("id") == repository_id, "IDENTITY")
+        require(value.get("full_name") == repository and type(value.get("id")) is int
+            and value.get("id") == repository_id, "IDENTITY")
 
 
 def paginate(client, endpoint, transform, maximum_pages, maximum_records, *, parameters=None, list_key=None, public_only=False, per_page=100):
