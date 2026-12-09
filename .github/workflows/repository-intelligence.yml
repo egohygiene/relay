@@ -793,15 +793,32 @@ jobs:
           expected_repository = os.environ["EXPECTED_WORKFLOW_REPOSITORY"]
           expected_sha = os.environ["EXPECTED_WORKFLOW_SHA"]
           immutable = re.search(r"@([0-9a-f]{40})$", expected_ref)
-          if generator != {
+          expected_generator = {
               "name": "egohygiene/relay/actions/repository-intelligence",
               "version": generator["version"],
               "repository": expected_repository,
               "source_ref": expected_ref,
               "source_commit": expected_sha,
               "immutable": bool(immutable and immutable.group(1) == expected_sha),
-          }:
-              raise SystemExit("Reusable-workflow generator provenance is inconsistent")
+          }
+          if generator != expected_generator:
+              # Owner-relative actions may expose their exact called revision.
+              pinned_action_generator = {
+                  **expected_generator,
+                  "source_ref": expected_sha,
+                  "immutable": True,
+              }
+              if not (
+                  expected_repository == "egohygiene/relay"
+                  and re.fullmatch(r"[0-9a-f]{40}", expected_sha)
+                  and expected_ref == (
+                      f"{expected_repository}/.github/workflows/"
+                      f"repository-intelligence.yml@{expected_sha}"
+                  )
+                  and generator.get("immutable") is True
+                  and generator == pinned_action_generator
+              ):
+                  raise SystemExit("Reusable-workflow generator provenance is inconsistent")
           PYTHON
 
       - name: Upload generated Repository Intelligence site artifact
