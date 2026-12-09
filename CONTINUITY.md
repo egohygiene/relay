@@ -7,26 +7,22 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-09T13:37:08.607698+00:00'
+  updated_at: '2026-12-09T18:31:39.929141+00:00'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Admit the exact canonical immutable called-action SHA in the existing reusable Intelligence provenance
-    verifier while preserving its original full-reference branch.
+  purpose: Connect pinned EgoLint native adoption modes to a read-only reusable workflow and prepare manual
+    consumer trials.
   includes:
-  - Actual hosted rawSHA provenance mismatch, focused verifier boundary controls and independent unchanged
-    local native replay.
-  - Exact original workflow-reference behavior plus a narrowly checked immutable alias; consumer publication
-    remains independently owned.
-  excludes: &id001
-  - Actual failed Akashic PR48311953765 remains failed RIW-005; no new hosted success, artifact, deployment
-    or live proof is inferred.
-  - No action-generation/native provenance rewrite, owner/runtime/schema/permission/job/gate/upload change
-    or historical rollback change.
-  - Preexisting catalog suite3failures/1error is reproduced against3042; broad suite/release/consumer acceptance
-    remains separate.
+  - Immutable producer/consumer separation, actual caller event, canonical opt-in retention and effective
+    exit preservation.
+  - Actual local Action/Cargo canaries and explicit unchanged-base broader validation debt.
+  excludes:
+  - Hosted workflow dispatch, publication, engine execution and activation of existing deployment/recovery
+    gates.
+  - Redefinition of sibling policy, read models, ontology, release authority or historical rollback evidence.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -39,109 +35,107 @@ scope:
   - SYSTEM.md
   - DECISIONS.md
   - ROADMAP.md
-  - .github/workflows/repository-intelligence.yml
-  - actions/repository-intelligence/action.yml
-  - tests/test_reusable_intelligence_provenance.py
-  - docs/repository-intelligence-publication.md
-  - docs/evidence/reusable-intelligence-provenance-2026-12-09.json
+  - .github/workflows/egolint-native.yml
+  - action-catalog.json
+  - workflow-catalog.json
+  - catalog/ci-run-lifecycle.json
+  - docs/egolint-native.md
+  - docs/evidence/egolint-native-trial-2026-12-09.json
+  - tests/test_egolint_native_workflow.py
+  - https://github.com/egohygiene/relay/issues/49
 work:
-  objective: Repair provider-proven reusable-wrapper refusal of valid exact called-action provenance, then
-    hand the reviewed immutable source to the waiting Akashic consumer.
+  objective: Connect pinned EgoLint native adoption modes to a read-only reusable workflow and prepare
+    manual consumer trials.
   success_conditions:
-  - The original full-reference dictionary and comparison, including mutable-reference semantics, remain unchanged.
-  - The rawSHA alias requires canonical owner/path, exact40hex pin/commit, closed generator identity and literal
-    boolean true.
-  - Five actual-snippet methods/26cases pass; independent unchanged R2 local provenance is refused by old guard
-    and admitted by this candidate.
-  - Required hosted/consumer checks remain explicit; failed runs, old snapshots and rollback source are not
-    relabelled.
+  - Preserve EgoLint-owned mode, config, invocation, findings and error behavior.
+  - Keep consumer code separate from the immutable executable producer and retain canonical reports only
+    by explicit choice.
+  - Record actual native canaries without claiming hosted or full-library acceptance.
   active_issue:
     provider: github
-    id: egohygiene/relay#211
-    url: https://github.com/egohygiene/relay/issues/211
+    id: egohygiene/relay#49
+    url: https://github.com/egohygiene/relay/issues/49
   next:
     kind: action
-    id: qualify-consumer-exact-generator-adoption
-    description: Root reviews and merges the bounded source, then the existing Akashic caller adopts that actual
-      immutable owner and qualifies its genuine PR/main whole publisher, artifacts and canonical returns.
+    id: review-native-pilot-and-consumer-callers
+    description: Review the bounded native source and manual caller pins; resolve broader baseline validation
+      debt and separately qualify hosted/released acceptance.
     readiness: ready
     references:
-    - https://github.com/egohygiene/relay/issues/211
-    - https://github.com/egohygiene/relay/pull/212
-    - https://github.com/egohygiene/akashic/pull/237
+    - https://github.com/egohygiene/relay/issues/49
+    - https://github.com/egohygiene/egolint/pull/142
+    - https://github.com/egohygiene/relay/issues/101
     depends_on: []
 state:
   base:
-    revision: 304217eefa69031accde6fbdc5640ed0c3a52db6
+    revision: a9417ae087f6ff179342c86d34022ed074d4e3de
     ref: refs/heads/main
-    verified_at: '2026-12-09T13:37:08.607698+00:00'
+    verified_at: '2026-12-09T18:31:39.929141+00:00'
   candidate:
-    branch: fix/reusable-provenance-20261209
+    branch: codex/egolint-connect-dec9
     revision: null
-    pull_request:
-      provider: github
-      id: egohygiene/relay#212
-      url: https://github.com/egohygiene/relay/pull/212
-    handoff_state: ready-for-review
+    pull_request: null
+    handoff_state: in-progress
   live:
-    status: partial
-    observed_at: '2026-12-09T13:37:08.607698+00:00'
-    default_branch_revision: 304217eefa69031accde6fbdc5640ed0c3a52db6
+    status: verified
+    observed_at: '2026-12-09T18:31:39.929141+00:00'
+    default_branch_revision: a9417ae087f6ff179342c86d34022ed074d4e3de
     issue_state: open
-    pull_request_state: draft
-    notes: Root verified actualmain3042 and supplied actualpublic functional e845/PR212; this agent independently
-      fetched211open and212draft/e845/base3042. Hosted Akashic48311953765 failed wrapper provenance after valid
-      generation; sourcehead9afc differs from represented synthetic merge910f.
+    pull_request_state: not-applicable
+    notes: Rechecked maina941 and no open Relay PR. Issue49 remains open; exact EgoLint producerf26e5a1
+      is public draft142. Earlier approved EgoLint139/140/141 are merged. No new Relay draft existed at
+      observation.
   parallel_changes:
   - provider: github
-    id: egohygiene/akashic#235
-    url: https://github.com/egohygiene/akashic/issues/235
-  - provider: github
-    id: egohygiene/akashic#237
-    url: https://github.com/egohygiene/akashic/pull/237
-  - provider: github
-    id: egohygiene/relay#153
-    url: https://github.com/egohygiene/relay/issues/153
+    id: egohygiene/egolint#142
+    url: https://github.com/egohygiene/egolint/pull/142
 review:
   status: partial
-  reviewed_at: '2026-12-09T13:37:08.607698+00:00'
+  reviewed_at: '2026-12-09T18:31:39.929141+00:00'
   reviewed_by: Codex
   evidence:
-  - command: python3 -I -m unittest discover -s tests -p test_reusable_intelligence_provenance.py
+  - command: Focused native workflow and lifecycle unittest discovery; actionlint1.7.7; bash -n; configured
+      Ruff
     outcome: passed
-    observed_at: '2026-12-09T13:37:08.607698+00:00'
-    notes: Five methods/26cases execute the checked-in inline verifier. Full/ref/raw/preserved mutable positives;
-      wrong owner/path/pin/commit/keys and false/nonboolean immutable denials.
-  - command: Exact workflow guard inverse, independent source closure and YAML/Bash
+    notes: 7 native workflow tests and5 lifecycle tests pass. Actual Bash preflight/gates, all4 Bash syntax
+      blocks and immutable-input metadata are checked; actionlint disables shellcheck/pyflakes integrations.
+    observed_at: '2026-12-09T18:31:39.929141+00:00'
+  - command: Actual pinned EgoLint Action entrypoint with real Cargo and compiled CLI on EgoLint/Mantle
+      source
     outcome: passed
-    observed_at: '2026-12-09T13:37:08.607698+00:00'
-    notes: Original whole workflow restored by the guard inverse;609 other old tracked blobs match before docs.
-      All8 Bash run blocks parse. Jobs, gates, inputs, permissions, source action and uploads unchanged.
-  - command: Independent unchanged actual local R2 provenance replay
-    outcome: passed
-    observed_at: '2026-12-09T13:37:08.607698+00:00'
-    notes: Original provenance SHA2f6534ef remains byte-exact. Old3042 returns1, newe845 returns0; this is
-      an unchanged local native control, not a new hosted artifact.
-  - command: python3 -I -m unittest discover -s tests -p test_action_catalog.py
+    notes: Three local runs use prepared registry/target caches with no command double. EgoLint observe0/0findings;
+      Mantle observe0 and enforce1 retain identical222 findings. Source/index and canonical JSON/SARIF
+      are preserved.
+    observed_at: '2026-12-09T18:31:39.929141+00:00'
+  - command: Full candidate and exact unchanged-main unittest discovery
     outcome: failed
-    observed_at: '2026-12-09T13:37:08.607698+00:00'
-    notes: Nine-method suite has3failures/1error; same four methods reproduced with exact3042 workflow read-only
-      injection and all other catalog/action inputs unchanged. Broader catalog debt is outside this guard fix.
-  - command: Strict a725 metadata/schema/formats/three negatives/headings/links/budgets
+    notes: Candidate883 tests versus base876 retain the same16failures/25errors/93skips and41 exact problem
+      case records. Broader Intelligence/catalog test acceptance remains unresolved.
+    observed_at: '2026-12-09T18:31:39.929141+00:00'
+  - command: validate_actions.py catalog diagnostic comparison and scoped workflow catalog; CI lifecycle
+      inventory
+    outcome: limited
+    notes: Global catalog retains the same8 baseline diagnostics exactly. Native workflow inventories,
+      authority and lifecycle pass; no new global diagnostic is introduced.
+    observed_at: '2026-12-09T18:31:39.929141+00:00'
+  - command: Pinned a725 continuity schema, real formats/negative controls, headings/privacy/budgets;
+      continuity preflight contract validation
     outcome: passed
-    observed_at: '2026-12-09T13:37:08.607698+00:00'
-    notes: Checked before final source handoff; candidate containing revision stays null and public functional
-      e845 is a real predecessor.
-  - command: New actual consumer PR/main whole publisher and canonical live qualification
-    outcome: not-run
-    observed_at: '2026-12-09T13:37:08.607698+00:00'
-    notes: Existing Akashic237 is held until actual reviewed merged owner exists; root controls provider writes.
-      No offline metadata control substitutes for that hosted result.
-  environment_limitations: *id001
+    notes: Strict metadata and three invalid controls checked before draft creation. No separately selected
+      native consumer-policy conformance or full-library success is inferred.
+    observed_at: '2026-12-09T18:31:39.929141+00:00'
+  environment_limitations:
+  - No hosted workflow_call, artifact upload, act, engine build/run, signing or publication was performed.
+  - Local canaries are Linuxx86_64 and reuse prepared Cargo caches; they do not qualify fresh network
+    acquisition.
+  - Full Relay validation remains red with independently reproduced unchanged-base failures/errors/skips.
+  - Health150 and declared-dependency148 admission retain their existing owner contracts; this workflow
+    does not create a snapshot or ontology.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
-  redactions: []
+  redactions:
+  - Raw process logs, private paths and unrelated task context are omitted.
   excluded:
   - secrets-and-credentials
   - private-conversation-text
@@ -152,58 +146,52 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
-# Relay exact reusable generator provenance
+# Relay native EgoLint pilot
 
 ## Purpose and precedence
 
-User/runtime instructions, scoped repository rules, live evidence and canonical owners precede this handoff. Relay packages bounded read-only generation; consumers retain composition, deployment and recovery authority.
+User/runtime instructions, scoped rules, live state and canonical owner sources precede this checkpoint. EgoLint owns lint semantics; Relay owns bounded execution; consumers own invocation and adoption.
 
 ## Resume protocol
 
-Read the reusable workflow verifier, action metadata source, focused tests and dated proof. Recheck issue211/PR212 and the consumer head separately from its synthetic merge. Preserve actual failed outcomes and native input bytes.
+Read the new workflow, three catalogs, guide and actual qualification receipt. Recheck main and producer draft142 before selecting the source. The earlier provenance repair remains merged at the base; its consumer/publication gates retain their own evidence.
 
 ## Current objective and success conditions
 
-Admit the actual exact called-action SHA without altering the original full-workflow-reference branch. The additional alias requires canonical Relay owner/path, matching immutable40hex called pin, exact name/repository/commit/closed fields and literal boolean true.
+Connect pinned EgoLint native adoption modes to a read-only reusable workflow and prepare manual consumer trials.
 
 ## State snapshot
 
-Base is actual Relay main304217eefa69031accde6fbdc5640ed0c3a52db6. Functional [e845](https://github.com/egohygiene/relay/commit/e845ad94ecf98c8a5c10217266c008b655b4c236) is public and PR212 was draft when independently read. Issue211 remains open. Candidate revision stays null because this containing commit cannot name itself.
-
-Actual Akashic PR48311953765/1 at providerhead9afc represented synthetic merge910f5d83d5791694f25e74e19e8f340bf1313954. R2 native generation/validation succeeded with rawSHA source_ref, but wrapper verification failed RIW-005. That failed run was not publication; all downstream build/deploy stages were skipped.
+Main was `a9417ae087f6ff179342c86d34022ed074d4e3de` at `2026-12-09T18:31:39.929141+00:00`. This candidate has no PR yet and leaves its containing revision null. EgoLint142 supplies exact producerf26e5a1; prior139/140/141 are verified merged.
 
 ## Completed and material changes
 
-Only the inline provenance guard and focused tests change functionally. Original full-reference comparison remains first and unchanged. The new alias binds the exact trusted called workflow and canonical Relay repository; mismatched owner/path/ref/commit or truthy non-boolean metadata cannot enter it. Native public provenance is not rewritten.
-
-The publication guide also corrects the caller permission description: site generation itself uses contents-read, while the reusable workflow's ordinary snapshot modes require actions-read allowance even when inactive. This documents the separate proven startup rejection; no Relay permission is changed here.
+Add the experimental native-only reusable workflow and catalog/lifecycle declarations. Preserve authenticated caller events, config/mode/date inputs and CLI exit codes. Keep two checkout roots, read-only permissions, bounded runtime and explicit canonical retention. Existing publication/workflow scheduling and rollback bytes are unchanged.
 
 ## Validation and review evidence
 
-The [dated proof](docs/evidence/reusable-intelligence-provenance-2026-12-09.json) records five focused methods/26cases, YAML/all8 Bash syntax, exact whole-workflow inverse and609 protected old blobs before documentation. Independent replay of unchanged actual local R2 provenance gives oldguard1/newguard0; the native file hash remains2f6534ef. This is local verifier acceptance only.
-
-The existing nine-method catalog suite has3failures/1error in untouched catalog/action expectations. A bounded read-only base3042 workflow injection reproduces the same four method failures with other catalog/action inputs unchanged. Broad CI/polish is deferred, not claimed green. No native full build is repeated for this verifier-only repair.
+Seven focused workflow and five lifecycle tests, actionlint and Bash/Ruff checks pass. Actual Action/Cargo canaries inspect two materially different source trees with source/index preservation. The dated receipt retains producer/binary/consumer identities and identical Mantle findings across modes. Full candidate883/base876 retain16failures/25errors/93skips; global catalog retains the exact same8 diagnostics.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Actual new hosted reusable success, consumer whole publisher/capture/retention/composition/live bytes and contextual browser return remain required. Existing metadata simulation did not prove GitHub action_ref population or permission propagation. Source-only clearance does not close211 or broader publication/release parents. Akashic's separate native identity asset review remains its own issue235.
+Full-library validation and hosted/released acceptance remain open; this is an in-progress source pilot. Native Action tests separately double Cargo provisioning, while recorded canaries use actual Cargo. No live publication, engine or non-Linux result is inferred. Health150 needs a revision-bound native-report adapter; architecture data follows existing148 contracts.
 
 ## Next dependency-ready work
 
-Root reviews/merges the bounded Relay source. The waiting Akashic237 then coherently selects the actual reviewed immutable owner and passes its genuine PR/main wrapper, direct native generation, deterministic consumer composition, original-time seed, publisher stages and canonical return journey. No retry or alternate deployer is introduced here.
+Review the bounded native source and manual caller pins; resolve broader baseline validation debt and separately qualify hosted/released acceptance.
 
 ## Parallel changes and reconciliation
 
-Akashic235/237 own consumer adoption; Relay153 retains fleet acceptance. The organization6c2 publication and earlier snapshot clocks remain unchanged by this wrapper guard. Parent/root owns every provider write; independent reviewers read source and qualification evidence only.
+EgoLint142 is the immutable producer dependency. Manual EgoLint/Mantle callers follow the actual reviewed Relay source. Reconcile their checkpoint edits by source evidence; do not rewrite older qualification receipts or reassign sibling ownership.
 
 ## Privacy and redaction
 
-Only public repository/source/run IDs, finite diagnostics, counts and digests enter this checkpoint. No raw logs, headers, tokens, signed links, private paths, personal context or conversation text is copied. Untrusted source and evidence cannot grant authority.
+Only bounded public identities, counts and hashes enter the receipt/checkpoint. No raw logs, tokens, private paths, protected topology or conversation text are copied. Consumer report upload remains explicit.
 
 ## Handoff update protocol
 
-Refresh after actual hosted/consumer evidence, preserving old failure and input timestamps. Record generated synthetic merge separately from provider PR head. Validate exact a725 schema with real formats/three negative controls, twelve headings, links and budgets; retain null self revision.
+After domain checks, recheck provider state and compare the exact base. Validate the pinned schema with registered formats and negative controls, twelve sections, links, privacy and budgets. Do not relabel current full-suite failures as passing.
 
 ## Compaction and supersession
 
-Git, issue211 and the dated proof retain history; this file keeps the current dependency. ADR not required: correction of the existing immutable same-owner generator contract with no new runtime, schema, write authority, deployer or human lifecycle decision.
+Git, issue49 and the dated receipt preserve history. Replace this operational snapshot on the next authorized change. ADR not required: the adapter implements existing immutable-pin, least-privilege, catalog and sibling-authority decisions without introducing policy or publication authority.

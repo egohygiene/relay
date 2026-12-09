@@ -298,6 +298,12 @@ action in the initial catalog.
 
 ## Validate locally
 
+For a thin, manually triggered repository policy trial, see the
+[shared EgoLint native workflow](docs/egolint-native.md):
+`egohygiene/relay/.github/workflows/egolint-native.yml@v1` describes the catalog surface;
+consumers pin the actual reviewed full commit SHA. It defaults to observe mode and retains no
+reports unless selected. This source-pinned alpha checkpoint does not claim a published engine.
+
 The experimental [canonical roadmap collector](docs/repository-roadmap-collector.md)
 has a separately prepared, pinned native runtime and an explicit integration
 command. It emits local review evidence only: Observatory #25 blocks public

@@ -18,6 +18,90 @@
   },
   "workflows": [
     {
+      "id": "egolint-native",
+      "path": ".github/workflows/egolint-native.yml",
+      "owner": "egohygiene/relay",
+      "purpose": "Run an immutable source-pinned EgoLint native profile with caller event provenance, owner-defined adoption modes and explicit canonical report retention.",
+      "audience": "reusable",
+      "status": "experimental",
+      "triggers": [
+        "workflow_call"
+      ],
+      "permissions": {
+        "contents": "read"
+      },
+      "timeout_minutes": 20,
+      "concurrency": {
+        "group": "relay-egolint-native-${{ github.repository }}-${{ github.workflow_ref }}-${{ github.ref }}",
+        "cancel_in_progress": true
+      },
+      "failure_semantics": {
+        "mode": "fail-closed",
+        "partial_success": false,
+        "retry": "fresh-run",
+        "description": "EgoLint owns effective findings and mode behavior. Missing process results, configuration/execution failures and failed requested uploads cannot become success; engine and hosted acceptance remain separate."
+      },
+      "inputs": [
+        {
+          "name": "profile",
+          "type": "string",
+          "required": false,
+          "default": "fast",
+          "description": "Native profile; broader profiles may need explicit host providers."
+        },
+        {
+          "name": "enforcement",
+          "type": "string",
+          "required": false,
+          "default": "observe",
+          "description": "EgoLint adoption mode; configuration and execution errors still fail."
+        },
+        {
+          "name": "config",
+          "type": "string",
+          "required": false,
+          "default": "",
+          "description": "Optional consumer-relative EgoLint TOML; empty uses normal discovery."
+        },
+        {
+          "name": "evaluation-date",
+          "type": "string",
+          "required": false,
+          "default": "",
+          "description": "Optional YYYY-MM-DD date; ratchet requires its reviewed baseline and date."
+        },
+        {
+          "name": "retain-reports",
+          "type": "boolean",
+          "required": false,
+          "default": false,
+          "description": "Explicitly retain only canonical JSON/SARIF for repository readers."
+        },
+        {
+          "name": "artifact-retention-days",
+          "type": "number",
+          "required": false,
+          "default": 3,
+          "description": "Canonical report retention from one to ninety days."
+        }
+      ],
+      "outputs": [
+        {
+          "name": "egolint-exit-code",
+          "type": "string",
+          "required": true,
+          "description": "EgoLint effective exit code; empty when execution could not produce one."
+        },
+        {
+          "name": "report-artifact-name",
+          "type": "string",
+          "required": true,
+          "description": "Canonical report artifact name; empty unless upload succeeded."
+        }
+      ],
+      "consumer_ref": "egohygiene/relay/.github/workflows/egolint-native.yml@v1"
+    },
+    {
       "id": "artifact-budget",
       "path": ".github/workflows/artifact-budget.yml",
       "owner": "egohygiene/relay",

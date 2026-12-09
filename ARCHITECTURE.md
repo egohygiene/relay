@@ -86,6 +86,7 @@ actions/
 ├── repository-journal-copilot.yml # separately authorized agent adapter
 ├── repository-journal-dogfood.yml # scheduled/manual deterministic canary
 ├── continuity-preflight.yml      # reusable read-only continuity evidence
+├── egolint-native.yml            # pinned native policy trial; EgoLint owns adoption semantics
 ├── continuity-preflight-dogfood.yml # Relay PR caller
 ├── repository-architecture-validation.yml # read-only architecture/ADR and diagram evidence
 ├── repository-architecture-dogfood.yml # manual Relay canary and required-mode denial
