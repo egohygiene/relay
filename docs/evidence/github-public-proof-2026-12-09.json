@@ -1,0 +1,115 @@
+{
+  "status": "source-and-bounded-Git-probe-qualified-hosted-adoption-pending",
+  "observed_at": "2026-12-09T10:50:46.814231+00:00",
+  "issue": "https://github.com/egohygiene/relay/issues/207",
+  "pull_request": "https://github.com/egohygiene/relay/pull/208",
+  "base_revision": "1bcf84f5f9553de60eaa6ac8702bb3ec4cab5715",
+  "public_functional_revision": "2caa05bf93485f5b48a99d1c6f744df96b2f2dc0",
+  "public_functional_tree": "5f232a3dc5cce57b29e9e290757ea18ff71ff7fb",
+  "source_url": "https://github.com/egohygiene/relay/blob/2caa05bf93485f5b48a99d1c6f744df96b2f2dc0/actions/repository-intelligence-github-sources/scripts/capture_github_sources.py",
+  "source_sha256": "82382276b54873af61f4e44c93eb8bb6d3ca1435caf8a9f9283df3ed56620ca0",
+  "method": {
+    "before_and_after": [
+      "anonymous fixed GitHub smart HTTP v2 negotiation",
+      "actual read-only nonzero HEAD ls-refs result",
+      "exact REST private:false/visibility:public/full_name/numericID metadata; optional token stays only on eligible API reads"
+    ],
+    "capabilities_alone_sufficient": false,
+    "HEAD_is_caller_represented_source": false,
+    "raw_refs_objectIDs_bodies_headers_or_tokens_retained": false,
+    "Git_authorization_cookies_credentials_redirects_or_TLS_waivers": false,
+    "release_ref_asset_reads": "unchanged anonymous public-only; exhausted quota retains typed unavailable evidence",
+    "receipt_public_admission": "unchanged unauthenticated-before-and-after: actual anonymous Git reads, separately required REST metadata documented"
+  },
+  "bounds": {
+    "maximum_requests": 128,
+    "API_response_bytes": 2097152,
+    "total_response_bytes": 33554432,
+    "absolute_deadline_seconds": 240,
+    "request_timeout_seconds": 15,
+    "Git_response_bytes": 8192,
+    "Git_combined_proof_bytes": 16384,
+    "final_reserved_requests": 3,
+    "final_reserved_seconds": 45,
+    "final_reserved_response_bytes": 2113536,
+    "shared_counters_for_Git_and_REST": true,
+    "retry_or_rate_limit_sleep": false
+  },
+  "validation": {
+    "command": "python3 -m unittest discover -s tests -p 'test_repository_github_*.py'",
+    "passed": 40,
+    "new_public_proof_cases": 18,
+    "existing_pagination_cases": 14,
+    "existing_closed_diagnostic_cases": 8,
+    "coverage": [
+      "negotiation requires actual nonzero HEAD; no capability-only admission",
+      "missing/extra terminal/control packets, malformed/unsupported/oversized protocol and wrong media/finalURL deny",
+      "Git401/404/redirect429/5xx and metadata401 deny without fallback",
+      "Git noAuth/noCookie and optional metadata token routing",
+      "private/unknown/wrongname/ID and before-after privateflip deny with no output",
+      "source drift refuses; different public HEAD never changes caller/source binding",
+      "same total request/byte/deadline and complete final proof reserve",
+      "synthetic golden exact inventory/plan bytes; only four added Git requests and existing script self-checksum change in receipt",
+      "raw Git token-shaped URL/error text never reaches CLI or output"
+    ]
+  },
+  "source_closure": {
+    "all_existing_20_functions_classes_outside_Client_AST_and_bytes_exact": true,
+    "main_closed_diagnostic_exact": true,
+    "action_metadata_only_token_description_changes_raw_and_parsed_inverse_exact": true,
+    "schema_runtime_normalizer_status_output_release_mapping_source_clocks_and_authority_unchanged": true,
+    "independent_active_members": 178,
+    "independent_other_preexisting_functional_blobs_unchanged": 602
+  },
+  "actual_negotiated_Git_only_probe": {
+    "observed_at": "2026-12-09T10:44:58.728704+00:00",
+    "executed_source_sha256": "82382276b54873af61f4e44c93eb8bb6d3ca1435caf8a9f9283df3ed56620ca0",
+    "binding": "Executed local source bytes equal the reachable public functional revision; original probe clock is preserved.",
+    "status": "actual-negotiation-and-nonzero-HEAD-read-passed",
+    "requests": [
+      {
+        "method": "GET",
+        "authorization": false,
+        "cookie": false,
+        "timeout_seconds": 15
+      },
+      {
+        "method": "POST",
+        "authorization": false,
+        "cookie": false,
+        "timeout_seconds": 15
+      }
+    ],
+    "total_requests": 2,
+    "total_response_bytes": 245,
+    "elapsed_seconds": 0.581,
+    "REST_metadata_requested": false,
+    "API_requests": 0,
+    "raw_refs_objectIDs_or_body_retained": false,
+    "private_or_cross_organization_probes": false,
+    "complete_public_admission_or_hosted_capture_claim": false
+  },
+  "ADR": {
+    "id": "ADR-0012",
+    "status": "proposed",
+    "approval": null,
+    "pinned_policy": "a05b14f8b9e2772124f879f818e09a911e996ad8",
+    "schema_sha256": "725a7cf58cd0b0454d4d481e8ef72815f29ecca80a5b44da5ce48f7ec6e6b8c4",
+    "owner_helper_sha256": "d6102146a6322c35f80d26e9d33e78a066039288c7518cc3ee1443bfcdf2d0d6",
+    "owner_metadata_validation": "passed",
+    "schema_real_formats": "passed",
+    "seven_required_sections": "passed",
+    "canonical_index_numeric_unique_12": "passed",
+    "all_local_related_IDs_resolve_in_preserved_index": "passed",
+    "full_native_repository_ADR_or_legacy_migration_validation": "not-run; metadata/anatomy/index scope only"
+  },
+  "acceptance_boundaries": {
+    "actual_hosted_new_owner": false,
+    "eligible_retained_Identity_pair": false,
+    "actual_Compare_or_fleet_adoption": false,
+    "publication_or_restore": false,
+    "human_decision_acceptance": false,
+    "historical_generic_failures": "Earlier generic hosted failures retain unknown finer subcauses. No failed seed is promoted.",
+    "broader_validation": "No full suite, release, package-baseline cleanup or full native legacy ADR migration validation. Existing unrelated package findings remain."
+  }
+}
