@@ -631,7 +631,7 @@ jobs:
           python-version: "3.12"
       - name: Acquire and retain the exact public fleet handoff
         id: fleet
-        uses: egohygiene/relay/actions/repository-intelligence-fleet-artifact@71d3e4b2ec637751e71255618fbf9026b44e6cd8
+        uses: egohygiene/relay/actions/repository-intelligence-fleet-artifact@7a6cddb327aed41b8e05c7769e31753cf9370608
         with:
           request-json: "${{ inputs.fleet-request-json }}"
           retention-days: "${{ inputs.artifact-retention-days }}"

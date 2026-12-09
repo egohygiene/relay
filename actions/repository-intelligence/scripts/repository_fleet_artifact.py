@@ -34,6 +34,10 @@ MAX_ACQUISITION_SECONDS = 240
 CATALOG_LOCK_PATH = SCRIPTS.parent / "contracts/public-fleet-catalog-admission.v1.lock.json"
 STATES = {"missing", "available", "expired", "inaccessible", "incompatible", "malformed", "wrong_repository"}
 HASH = re.compile(r"[0-9a-f]{64}")
+GLOBAL_FAILURE_PHASES = frozenset({
+    "invocation", "catalog-acquisition", "runtime-acquisition", "plan-admission",
+    "output-initialization", "artifact-acquisition", "assembly", "handoff-output",
+})
 
 
 def module(name, filename):
@@ -207,6 +211,7 @@ def admit(args, repository, choice, slot):
 
 
 def prepare(args):
+    args._global_failure_phase = "invocation"
     require(args.visibility == "public")
     args.observed = transport.instant(args.as_of)
     producer, _unused, _observed = transport.identity(SimpleNamespace(repository=args.repository,
@@ -222,12 +227,14 @@ def prepare(args):
     require(root.is_dir() and not root.is_relative_to(consumer) and not args.output.exists()
             and not args.output.is_relative_to(consumer) and args.output.is_relative_to(root) and args.output != root)
     if args.catalog_root is None:
+        args._global_failure_phase = "catalog-acquisition"
         catalog = module("relay_fleet_catalog_acquisition", "public_catalog_admission.py")
         with tempfile.TemporaryDirectory(prefix="relay-fleet-catalog-", dir=root) as temporary:
             args.catalog_root = catalog.acquire(Path(temporary), lock_path=CATALOG_LOCK_PATH)
             return prepare(args)
     require(not args.output.is_relative_to(transport.safe(args.catalog_root)))
     if args.runtime is None:
+        args._global_failure_phase = "runtime-acquisition"
         acquisition = module("relay_fleet_runtime_acquisition", "prepare_repository_adr_build.py")
         with tempfile.TemporaryDirectory(prefix="relay-fleet-runtime-", dir=root) as temporary:
             python, runtime = acquisition.acquire(Path(temporary), normalization_profile="public-fleet-v1")
@@ -237,7 +244,9 @@ def prepare(args):
     require(not args.output.is_relative_to(transport.safe(args.runtime)))
     if args.captured_inputs is not None:
         require(not args.output.is_relative_to(transport.safe(args.captured_inputs)))
+    args._global_failure_phase = "plan-admission"
     selected, args.public, metadata = plan(args)
+    args._global_failure_phase = "output-initialization"
     args.output.mkdir(mode=0o700)
     args.capture_root = args.output / "captures"
     args.artifact_root = args.output / "repository-inputs"
@@ -247,6 +256,7 @@ def prepare(args):
     # already acquired public evidence still reaches the partial handoff.
     args.deadline = time.monotonic() + MAX_ACQUISITION_SECONDS
     local, availability = [], []
+    args._global_failure_phase = "artifact-acquisition"
     for index, row in enumerate(selected):
         current = {"repository": row["repository"], "represented_commit": row["represented_commit"],
                    "candidate": None, "last_known": None}
@@ -266,6 +276,7 @@ def prepare(args):
             states[key] = state
         local.append(current)
         availability.append({"repository": row["repository"], **states})
+    args._global_failure_phase = "assembly"
     assembler = module("relay_fleet_handoff_assembler", "assemble_public_fleet.py")
     local_plan = args.output / "local-plan.json"
     write(local_plan, transport.encoded({"schema": "egohygiene.relay.public-fleet-plan/v1", "organization": "egohygiene",
@@ -276,6 +287,7 @@ def prepare(args):
         maximum_last_known_age_seconds=args.maximum_last_known_age_seconds, maximum_catalog_age_days=31,
         catalog_profile="public-catalog-v1")
     result = assembler.assemble(native)
+    args._global_failure_phase = "handoff-output"
     write(args.output / "public-fleet.review.json", transport.encoded(result))
     bundle = args.output / "handoff"
     bundle.mkdir()
@@ -328,12 +340,17 @@ def parser():
 
 def main():
     args = parser().parse_args()
+    args._global_failure_phase = "invocation"
     try:
         require(transport.SHA.fullmatch(args.generator_commit))
         return prepare(args)
     except (snapshot.ArtifactError, OSError, ValueError, KeyError, TypeError, ImportError,
             RecursionError, zlib.error, subprocess.SubprocessError):
-        print("Public fleet artifact: catalog, source or artifact admission denied", file=sys.stderr)
+        message = "Public fleet artifact: catalog, source or artifact admission denied"
+        phase = getattr(args, "_global_failure_phase", None)
+        if type(phase) is str and phase in GLOBAL_FAILURE_PHASES:
+            message += f" (phase={phase})"
+        print(message, file=sys.stderr)
         return 3
 
 

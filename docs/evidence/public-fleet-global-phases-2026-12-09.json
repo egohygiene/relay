@@ -1,0 +1,115 @@
+{
+  "record_type": "public-fleet-global-phase-diagnostic-source-review",
+  "observed_at": "2026-12-09T11:31:06.810113+00:00",
+  "issue": "https://github.com/egohygiene/relay/issues/209",
+  "pull_request": "https://github.com/egohygiene/relay/pull/210",
+  "base_revision": "f186bc170b6858a26f8542a0afd246d18aad9414",
+  "public_functional_source": "7a6cddb327aed41b8e05c7769e31753cf9370608",
+  "public_source_url": "https://github.com/egohygiene/relay/commit/7a6cddb327aed41b8e05c7769e31753cf9370608",
+  "scope": "Finite global stderr diagnostics only; no admission repair, new provider request, retry, timeout, source acquirer, normalizer or deployment",
+  "actual_failure": {
+    "run_id": 48289803034,
+    "run_attempt": 1,
+    "carrier_source": "f186bc170b6858a26f8542a0afd246d18aad9414",
+    "selected_action_owner": "71d3e4b2ec637751e71255618fbf9026b44e6cd8",
+    "whole_producer": "failure",
+    "exit_code": 3,
+    "message": "Public fleet artifact: catalog, source or artifact admission denied",
+    "retained_artifacts": 0,
+    "actual_global_phase": "unknown",
+    "underlying_cause": "unknown; neither auth/quota nor a deterministic source defect is established"
+  },
+  "diagnostic": {
+    "channel": "stderr",
+    "allowed_phases": [
+      "invocation",
+      "catalog-acquisition",
+      "runtime-acquisition",
+      "plan-admission",
+      "output-initialization",
+      "artifact-acquisition",
+      "assembly",
+      "handoff-output"
+    ],
+    "phase_admission": "type(value) is str and membership in fixed local literal allowlist; no conversion or exception inspection",
+    "known_suffix": " (phase=<one fixed phase>)",
+    "generic_fallback": "original exact refusal prefix for unknown, missing or nonbuiltin phase",
+    "private_data": "No exception str/repr/class name, provider request/URL/path/token/header/body or captured field is emitted",
+    "existing_success_and_failure": "success0/failure3, same caught exception tuple, runtime child return and existing per-repository isolated states unchanged",
+    "source_delta": "eight private literal phase assignments in prepare, one local allowlist and only closed failure formatting in main"
+  },
+  "caller_selection": {
+    "path": ".github/workflows/repository-intelligence.yml",
+    "job": "fleet",
+    "step": "fleet",
+    "before_action_owner": "71d3e4b2ec637751e71255618fbf9026b44e6cd8",
+    "after_action_owner": "7a6cddb327aed41b8e05c7769e31753cf9370608",
+    "one_scalar_inverse_restores_complete_workflow": true,
+    "carrier_action_identity": "The next merged workflow carrier has its own main source; the action generator remains exact reviewed functional7a6. No self-referential final-doc pin is invented",
+    "triggers_jobs_permissions_manual_inputs_gates_outputs_and_upload": "unchanged"
+  },
+  "focused_validation": {
+    "new_test_methods": 11,
+    "preexisting_fleet_admission_tests": 3,
+    "isolated_python": true,
+    "network_requests_from_tests": 0,
+    "controls": [
+      "all eight finite phases",
+      "every existing caught raw error class",
+      "hostile error str/repr subclass",
+      "unknown/missing/nonbuiltin/hostile string phases",
+      "unchanged silent success0",
+      "invocation before reads",
+      "catalog/runtime/plan/output/loop/assembly/handoff phase boundaries"
+    ],
+    "prepare_inverse": "removing only eight literal private phase assignments restores exact old AST",
+    "other_existing_functions_classes_per_row_state_and_cli": "byte/AST exact except main closed formatting",
+    "action_metadata_resource_ABI_schemas_locks_budgets": "unchanged; only existing fleet helper resource bytes change",
+    "native_positive_golden": {
+      "status": "passed",
+      "observed_at": "2026-12-09T11:27:58.570349+00:00",
+      "scope": "Offline immutable-base/candidate execution using already authenticated actual three-producer captured inputs and original plan clock; no new workflow, current successful carrier, upload or fleet publication proof",
+      "base_revision": "f186bc170b6858a26f8542a0afd246d18aad9414",
+      "base_implementation_sha256": "78e6b6cd85daa6f540def4e14fee2354a151eea43be54dbc32c91a31d0923dec",
+      "candidate_implementation_sha256": "92b1e39f783cd22f0651bdb4489987f41a9f5c2058b9ab8d06c9d747686c9d8c",
+      "caller_identity": "original failed fleet48289803034/1 sourcef186 tuple; local replay is nondeployable and does not reclassify that actual failure",
+      "as_of": "2026-12-09T11:16:04Z",
+      "plan_sha256": "e13f3cdce5a9288713ed44e4a97fa60b165f35d3f6a757ed9d4368691068e303",
+      "canonical_fleet_sha256": "0043fd68d551f046a8e43e74c16ade40297eee6a66176de6ffb9cb4a89796e1c",
+      "selected_public_repositories": [
+        "egohygiene/akashic",
+        "egohygiene/egolint",
+        "egohygiene/empathy",
+        "egohygiene/holon",
+        "egohygiene/hygiene",
+        "egohygiene/identity",
+        "egohygiene/mantle",
+        "egohygiene/realm",
+        "egohygiene/relay"
+      ],
+      "genuine_current_models": 3,
+      "explicit_unavailable_contexts": 6,
+      "status_both": "partial",
+      "return_code_both": 0,
+      "same_relative_files": 7,
+      "changed_files": [
+        "handoff/fleet-artifact.json"
+      ],
+      "manifest_only_change": "existing generator.implementation_sha256 honestly binds each executed helper's actual source bytes",
+      "core_fleet_repository_inputs_local_plan_and_native_review_bytes": "exact",
+      "github_outputs": "same keys/values after normalizing private output root and its necessarily changed manifest digest",
+      "stdout_stderr_both": "empty",
+      "provider_requests": 0,
+      "original_captures_plan_and_source_clocks": "unchanged"
+    },
+    "native_golden_receipt_sha256": "8fec1f2ba0fd571b82d536aa63da3f4429eb25c265cb6adadee56c1f94b4ad72",
+    "source_sha256": "92b1e39f783cd22f0651bdb4489987f41a9f5c2058b9ab8d06c9d747686c9d8c"
+  },
+  "provenance": "The existing fleet manifest generator.implementation_sha256 honestly changes from78e6 to92b1 because helper source bytes changed. Canonical fleet/projection/plan/review/status and selected source/provider clocks are exact; no checksum is forged, frozen or suppressed",
+  "pending": [
+    "controlled actual existing fleet invocation using reviewed action7a6 from the later merged carrier",
+    "actual closed global phase or whole success, ordinary artifact identity and native replay",
+    "host publication/live/export and genuine Compare acceptance remain separately owned"
+  ],
+  "decision_impact": "ADR not required: routine failure observability under existing least-privilege and failure-semantics decisions; no new policy, schema, durable owner, source semantics, approval or deployer. Existing ADR bytes/dispositions remain unchanged"
+}
