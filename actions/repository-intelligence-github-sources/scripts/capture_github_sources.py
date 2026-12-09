@@ -477,10 +477,17 @@ def parser():
 def main():
     try:
         capture(parser().parse_args())
-    except Exception:
+    except Exception as error:
         # Retain no stale successful output; private directories are created
         # only after public admission and complete transport construction.
-        print("GitHub source capture denied; no usable source handoff was produced.", file=sys.stderr)
+        message = "GitHub source capture denied"
+        code = error.args[0] if type(error) is CaptureError and len(error.args) == 1 else None
+        # Never render arbitrary exceptions or code-like provider text.
+        if type(code) is str and code in {
+                "INPUT", "PROVIDER", "BOUND", "PUBLIC_ADMISSION", "IDENTITY", "PATH", "SOURCE",
+                "rate_limited", "access_denied", "provider_unavailable", "collection_failed"}:
+            message += " (" + code + ")"
+        print(message + "; no usable source handoff was produced.", file=sys.stderr)
         return 3
     return 0
 
