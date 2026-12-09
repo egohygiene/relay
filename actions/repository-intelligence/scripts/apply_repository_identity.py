@@ -289,6 +289,27 @@ def derived_files(receipt: dict[str, Any], images: dict[str, bytes]) -> dict[str
     return files
 
 
+def decorate_page(content: str, relative: str, receipt: dict[str, Any]) -> bytes:
+    """Reuse a verified native selection when one canonical page is replaced."""
+    prefix = posixpath.relpath(".", posixpath.dirname(relative) or ".")
+    prefix = "" if prefix == "." else prefix + "/"
+    content = re.sub(r'<link\b[^>]*\brel=["\'](?:icon|apple-touch-icon|manifest)["\'][^>]*>\s*', "", content)
+    require(content.count("</head>") == 1, "Identity destination lacks one HTML head")
+    content = content.replace("</head>", "    " + icon_links(receipt["images"], prefix) + "\n  </head>")
+    if 'aria-label="Global navigation"' in content:
+        link = ('<a class="ri-global-link" href="' + prefix + 'brand/identity-pack.html" '
+                'aria-label="Identity pack" title="Identity pack"><span aria-hidden="true">◈</span></a>')
+        content = content.replace('<nav aria-label="Global navigation">',
+                                  '<nav aria-label="Global navigation">' + link, 1)
+    mark = next((item for target in ("core-mark-svg", "web-favicon-svg", "web-favicon-64", "web-favicon-32")
+                 for item in receipt["images"] if item["target_id"] == target), None)
+    if mark is not None:
+        content = content.replace('<span aria-hidden="true">EH</span><strong>Repository Intelligence</strong>',
+            '<img src="' + prefix + mark["path"]
+            + '" alt="" width="40" height="40"><strong>Repository Intelligence</strong>', 1)
+    return content.encode("utf-8")
+
+
 def apply_pack(repository_root: Path, output_root: Path, manifest_path: str, model_path: str,
                repository: str) -> dict[str, Any]:
     root = repository_root.resolve(strict=True)
@@ -306,24 +327,7 @@ def apply_pack(repository_root: Path, output_root: Path, manifest_path: str, mod
     for page in sorted(output.rglob("*.html")):
         require(not page.is_symlink())
         relative = page.relative_to(output).as_posix()
-        prefix = posixpath.relpath(".", posixpath.dirname(relative) or ".")
-        prefix = "" if prefix == "." else prefix + "/"
-        content = page.read_text(encoding="utf-8")
-        content = re.sub(r'<link\b[^>]*\brel=["\'](?:icon|apple-touch-icon|manifest)["\'][^>]*>\s*', "", content)
-        require(content.count("</head>") == 1, "Identity destination lacks one HTML head")
-        content = content.replace("</head>", "    " + icon_links(receipt["images"], prefix) + "\n  </head>")
-        if 'aria-label="Global navigation"' in content:
-            link = ('<a class="ri-global-link" href="' + prefix + 'brand/identity-pack.html" '
-                    'aria-label="Identity pack" title="Identity pack"><span aria-hidden="true">◈</span></a>')
-            content = content.replace('<nav aria-label="Global navigation">',
-                                      '<nav aria-label="Global navigation">' + link, 1)
-        mark = next((item for target in ("core-mark-svg", "web-favicon-svg", "web-favicon-64", "web-favicon-32")
-                     for item in receipt["images"] if item["target_id"] == target), None)
-        if mark is not None:
-            content = content.replace('<span aria-hidden="true">EH</span><strong>Repository Intelligence</strong>',
-                '<img src="' + prefix + mark["path"]
-                + '" alt="" width="40" height="40"><strong>Repository Intelligence</strong>', 1)
-        pages[relative] = content.encode()
+        pages[relative] = decorate_page(page.read_text(encoding="utf-8"), relative, receipt)
     require(pages, "Identity destination has no rendered pages")
     for name, value in {**files, **pages}.items():
         destination = output / name
