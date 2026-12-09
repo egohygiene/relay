@@ -68,7 +68,13 @@ is sent only to the fixed GitHub API origin.
 `maximum-pages` defaults to 3 and accepts 1–20 per endpoint.
 `maximum-work-records` defaults to 256 and accepts 1–2,000 independently for
 issues and PRs. Check runs and releases are capped at 256 each; each release has
-at most 64 assets. There are also hard limits of 128 requests, 2 MiB per response,
+at most 64 assets. The dedicated PR endpoint requests 50 records per page;
+other endpoints retain 100. PR responses include provider bodies before the
+safe field projection, so requesting 100 can exceed the existing response cap.
+The page limit is unchanged: three pages can receive at most 150 PRs, and a
+remaining next-page link keeps that inventory explicitly truncated. Neither a
+50-record page nor a short page is treated as exhausted while a next page exists.
+There are also hard limits of 128 requests, 2 MiB per response,
 32 MiB total responses and a 240-second request deadline. Each request has a
 15-second timeout; final public admission has a reserved request/time budget.
 No retries or rate-limit sleeps run inside this action. Git object reads have
@@ -136,7 +142,22 @@ Failure of final public admission produces no usable source handoff. A malformed
 or oversized transport fails closed before output. No prior capture directory
 is reused or overwritten.
 
-Static syntax/schema/source review is the implementation evidence for this
-checkpoint. Tests, native collection/builds, actual API/artifact canaries,
-publication, deterministic replay and recovery qualification remain deferred.
-An implementation merge does not establish these acceptance outcomes.
+## Bounded PR pagination qualification
+
+The December 9 repair retains the original failed Empathy capture rather than
+relabeling it. A separate public read at `2026-12-09T06:46:15Z` reproduced
+`BOUND` for the first 100-record PR page through the unchanged native client.
+The corrected work-only capture of Empathy source
+`749719937ad8f9d35c7d88eaf84c61cd799ba9b5` finished at
+`2026-12-09T06:46:21Z`: 31 issues over two pages and 132 PRs over three pages,
+both exhausted without rejected records or truncation. It used eight requests
+and the unchanged response, total-byte, request and page budgets. No raw provider
+body or header was retained.
+
+Fourteen focused local controls cover full and short pages with next links,
+exhaustion, page/record limits, failure and response-bound preservation,
+moving duplicates, actual requested-size validation, unchanged other endpoints,
+and deterministic transport replay across differently named paths. This is
+source and local read-only API evidence. Actual provider artifact handoff,
+consumer native builds, publication, live bytes and recovery remain separate
+acceptance gates; an implementation merge does not establish them.

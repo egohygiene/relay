@@ -152,12 +152,13 @@ class Client:
         require(value.get("full_name") == repository and value.get("id") == repository_id, "IDENTITY")
 
 
-def paginate(client, endpoint, transform, maximum_pages, maximum_records, *, parameters=None, list_key=None, public_only=False):
+def paginate(client, endpoint, transform, maximum_pages, maximum_records, *, parameters=None, list_key=None, public_only=False, per_page=100):
+    require(type(per_page) is int and 1 <= per_page <= 100, "INPUT")
     records, pages, exhausted, truncated, outcome, total, skipped = [], 0, False, False, "complete", None, False
     captured_at = None
     identities = set()
     for page in range(1, maximum_pages + 1):
-        query = {**(parameters or {}), "per_page": 100, "page": page}
+        query = {**(parameters or {}), "per_page": per_page, "page": page}
         try:
             value, has_next = client.get(endpoint + "?" + urlencode(query), public_proof=public_only)
             if list_key:
@@ -167,7 +168,7 @@ def paginate(client, endpoint, transform, maximum_pages, maximum_records, *, par
                 items = value[list_key]
             else:
                 items = value
-            require(isinstance(items, list) and len(items) <= 100, "PROVIDER")
+            require(isinstance(items, list) and len(items) <= per_page, "PROVIDER")
             require(total is None or total >= len(items), "PROVIDER")
             # The received page counts even when every item is ineligible.
             pages += 1
@@ -379,7 +380,7 @@ def capture(args):
         issues = paginate(client, client.prefix + "/issues", lambda item: work_record(item, "issue", args.include_titles),
             args.maximum_pages, args.maximum_work_records, parameters={"state": "all", "sort": "updated", "direction": "desc"})
         pulls = paginate(client, client.prefix + "/pulls", lambda item: work_record(item, "pull_request", args.include_titles),
-            args.maximum_pages, args.maximum_work_records, parameters={"state": "all", "sort": "updated", "direction": "desc"})
+            args.maximum_pages, args.maximum_work_records, parameters={"state": "all", "sort": "updated", "direction": "desc"}, per_page=50)
         # The independent issue and PR inventories can move while read. A shared
         # native number is contradictory; let the collector deny rather than
         # manufacturing a new identity or silently reclassifying it.
