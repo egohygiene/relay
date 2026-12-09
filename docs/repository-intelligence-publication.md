@@ -28,10 +28,35 @@ The reusable workflow:
 - invokes the Repository Intelligence action from the exact called Relay revision;
 - validates generator provenance;
 - uploads only the generated public/intended Intelligence subtree;
-- retains `contents: read` as its permission ceiling;
+- keeps the site-generation job at `contents: read`; ordinary snapshot modes also
+  require the caller to permit `actions: read`, even when that mode is inactive;
 - never invokes GitHub Pages deployment.
 
 A reusable-workflow job cannot modify another job's workspace. Repositories that need to merge Intelligence into an existing site should therefore continue to use the composite action in the caller-owned build job rather than adding a second deployment authority.
+
+## Exact reusable generator provenance — December 9, 2026
+
+[Relay #211](https://github.com/egohygiene/relay/issues/211) records an actual
+owner-relative action whose generated `source_ref` was the exact called Relay
+SHA. Generation and native bundle validation passed, but the wrapper expected
+only the full called workflow reference and rejected that valid identity.
+
+The [reviewed functional source](https://github.com/egohygiene/relay/commit/e845ad94ecf98c8a5c10217266c008b655b4c236)
+keeps the original full-reference comparison unchanged, including its existing
+mutable-reference semantics. An additional exact-SHA form is accepted only for
+`egohygiene/relay/.github/workflows/repository-intelligence.yml@<same-40-hex-SHA>`
+in the trusted job context. It requires the same canonical repository, action
+name, source commit, closed generator fields and literal `immutable: true`.
+Wrong owners, workflow paths, suffixes, mutable refs, commits and truthy
+non-boolean values cannot use that alias. Public native provenance is preserved.
+
+The [dated evidence](evidence/reusable-intelligence-provenance-2026-12-09.json)
+separates five focused verifier methods/26 cases and unchanged real local
+provenance replay from the failed hosted run. The Akashic PR head is distinct
+from GitHub's represented synthetic merge SHA. Source review does not establish
+a new successful reusable run or consumer deployment; those remain the next
+consumer-owned gates. Historical source, rollback and failed-run evidence are
+unchanged.
 
 ## Deterministic build and consumer deployment handoff
 

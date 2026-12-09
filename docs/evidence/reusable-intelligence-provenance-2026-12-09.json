@@ -1,0 +1,75 @@
+{
+  "record_type": "reusable-intelligence-exact-action-provenance",
+  "observed_at": "2026-12-09T13:37:08.607698+00:00",
+  "issue": "https://github.com/egohygiene/relay/issues/211",
+  "pull_request": "https://github.com/egohygiene/relay/pull/212",
+  "base_source": "304217eefa69031accde6fbdc5640ed0c3a52db6",
+  "public_functional_source": "e845ad94ecf98c8a5c10217266c008b655b4c236",
+  "actual_hosted_failure": {
+    "repository": "egohygiene/akashic",
+    "run_id": 48311953765,
+    "run_attempt": 1,
+    "event": "pull_request",
+    "provider_head": "9afc85c627c2c9e039a4a045b46d415d81ba5f6c",
+    "represented_consumer_revision": "910f5d83d5791694f25e74e19e8f340bf1313954",
+    "represented_source_epoch": 1796822673,
+    "generator_source": "f186bc170b6858a26f8542a0afd246d18aad9414",
+    "generator_source_ref": "f186bc170b6858a26f8542a0afd246d18aad9414",
+    "generator_immutable": true,
+    "job_id": 148331168204,
+    "generation_and_native_validation": "passed",
+    "wrapper_provenance": "failed",
+    "message": "Reusable-workflow generator provenance is inconsistent",
+    "evidence_code": "RIW-005",
+    "publication": "not-run"
+  },
+  "repair": {
+    "original_full_workflow_reference_branch": "same dictionary, equality and immutable computation preserved",
+    "additional_alias": "exact called40hexSHA only for canonical egohygiene/relay workflow path at that same pin",
+    "requirements": [
+      "trusted job owner egohygiene/relay",
+      "exact workflow path and immutable pin",
+      "exact generator action name/repository/source commit and closed keys",
+      "immutable is literal boolean true"
+    ],
+    "native_provenance_rewritten": false,
+    "jobs_inputs_outputs_permissions_conditions_actions_runtime_schemas_uploads_and_failure_semantics": "unchanged"
+  },
+  "validation": {
+    "command": "python3 -I -m unittest discover -s tests -p test_reusable_intelligence_provenance.py",
+    "methods": 5,
+    "cases": 26,
+    "outcome": "passed",
+    "YAML_and_all8_Bash_run_blocks": "passed",
+    "functional_source_inverse": "original whole workflow restored;609 other old tracked blobs unchanged before documentation",
+    "actual_local_native_control": {
+      "provenance_sha256": "2f6534ef0d958193ebb85126ab42b3c58d98137210de1f354cadab02165616dc",
+      "generator": "R2 original rawSHA/commit/immutabletrue",
+      "old_guard_returncode": 1,
+      "new_guard_returncode": 0,
+      "all_input_bytes_unchanged": true,
+      "scope": "previous real locally generated provenance, not a new hosted artifact"
+    },
+    "existing_catalog_suite": {
+      "command": "python3 -I -m unittest discover -s tests -p test_action_catalog.py",
+      "methods": 9,
+      "candidate_failures": 3,
+      "candidate_errors": 1,
+      "same_base_result": "reproduced with exact3042 workflow read-only injection and unchanged other catalog/action inputs",
+      "affected_methods": [
+        "test_catalog_matches_discovered_actions",
+        "test_expected_first_release_actions_are_present",
+        "test_reusable_workflow_resolves_its_own_relay_revision",
+        "test_dashboard_action_guards_artifact_path_scope"
+      ],
+      "disposition": "preexisting catalog/action expectations remain visible; not repaired by this bounded workflow guard change"
+    },
+    "full_suite": "not-run; broad CI and polish deferred"
+  },
+  "limits": [
+    "Local verifier and metadata tests do not establish GitHub permission propagation, a successful hosted wrapper, whole consumer publication or canonical live bytes.",
+    "Akashic source must separately adopt the reviewed merged generator and pass its actual PR/main publisher and contextual live return journey.",
+    "Issue211 and broader publication/release parents remain open until their own acceptance evidence is reconciled.",
+    "No source, snapshot, provider clock, native bundle, public policy or human disposition is retimed or rewritten."
+  ]
+}
