@@ -1,0 +1,79 @@
+{
+  "status": "local-source-qualified-hosted-cause-unresolved",
+  "observed_at": "2026-12-09T08:45:39.812141+00:00",
+  "base_revision": "7363ce0a0f9079e19a8b5de8cb3ebb6717d73c17",
+  "functional_revision": "89adfd74c58c7235d3ad1634903fe767492355cd",
+  "scope": "Only existing capture CLI main stderr selection; source collection, admission, bounds, privacy and failure behavior remain unchanged.",
+  "source": {
+    "original_sha256": "65bb46c62f5f72ee57060cf90b0f46b75cfa830af7dd5b21307c40b47289df4d",
+    "candidate_sha256": "5630dc00a57c439940dd0fb49885af93c1c8109421883bfb5a957ca11ce80741",
+    "all_nodes_outside_main_exact": true,
+    "replacing_only_main_restores_complete_original_source_bytes": true
+  },
+  "diagnostic": {
+    "required_error_type": "exact CaptureError",
+    "required_arguments": "exactly one built-in str",
+    "codes": [
+      "INPUT",
+      "PROVIDER",
+      "BOUND",
+      "PUBLIC_ADMISSION",
+      "IDENTITY",
+      "PATH",
+      "SOURCE",
+      "rate_limited",
+      "access_denied",
+      "provider_unavailable",
+      "collection_failed"
+    ],
+    "failure_exit": 3,
+    "unknown_error_or_code": "original generic denial",
+    "raw_exception_str_or_repr_used": false
+  },
+  "validation": {
+    "command": "python3 -m unittest discover -s tests -p 'test_repository_github_source_*.py'",
+    "passed": 22,
+    "diagnostic_cases": 8,
+    "existing_pager_cases": 14,
+    "controls": [
+      "all eleven existing fixed codes and failure exit",
+      "unknown/token-shaped/URL/multiline/NUL/ANSI codes remain generic",
+      "non-string, empty and multiple arguments remain generic",
+      "unknown exceptions and raising __str__ are not rendered",
+      "exception and str subclasses cannot supply a code",
+      "cause and context are not rendered",
+      "success remains exit zero",
+      "real CLI invalid input exposes only INPUT and exit three"
+    ]
+  },
+  "provenance": {
+    "producer_receipt_fields_changed": false,
+    "source_self_checksum_changes": true,
+    "reason": "The existing capture_sha256 binds the full script, so a stderr-only source change necessarily records its new checksum. No new fields or hashes are invented."
+  },
+  "hosted_context": {
+    "consumer": "egohygiene/identity",
+    "source_revision": "eae5198252479ef951e848c0d59b3b373781af6c",
+    "failed_runs": [
+      {
+        "run_id": 48262040314,
+        "run_attempt": 1
+      },
+      {
+        "run_id": 48262775757,
+        "run_attempt": 1
+      }
+    ],
+    "failure_stage": "Capture bounded public Work, Health and Releases sources",
+    "historical_subcause": "unknown; the generic old diagnostic establishes no finer cause",
+    "failed_producer_baseline_eligible": false
+  },
+  "acceptance_boundaries": {
+    "hosted_candidate_run": false,
+    "new_schema_runtime_or_deployer": false,
+    "source_collection_behavior_changed": false,
+    "new_eligible_Identity_baseline": false,
+    "existing_package_validation_findings": "Unrelated eight preexisting findings remain outside this bounded change.",
+    "ADR": "ADR not required: bounded privacy-safe failure reporting within existing public capture and consumer authority boundaries; no new durable architecture or lifecycle state."
+  }
+}

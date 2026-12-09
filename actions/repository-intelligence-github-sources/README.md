@@ -80,6 +80,21 @@ There are also hard limits of 128 requests, 2 MiB per response,
 No retries or rate-limit sleeps run inside this action. Git object reads have
 independent ten-second bounds. A capture file is capped at 1 MiB.
 
+On a fatal capture failure, the CLI still exits with code 3 and produces no
+usable handoff. Its stderr may identify only an exact existing `CaptureError`
+code: `INPUT`, `PROVIDER`, `BOUND`, `PUBLIC_ADMISSION`, `IDENTITY`, `PATH`,
+`SOURCE`, `rate_limited`, `access_denied`, `provider_unavailable`, or
+`collection_failed`. Unknown exception types, unknown codes, malformed arguments
+and code-like provider text retain the generic denial. Exception text, causes,
+provider URLs, responses, headers and tokens are never rendered. A code identifies
+the existing failure category; it does not establish an underlying provider cause.
+
+The [diagnostic source checkpoint](../../docs/evidence/capture-safe-diagnostics-2026-12-09.json)
+records local non-leak and source-preservation controls. This changes the script's
+self-checksum in the existing producer receipt, binding it to the new source;
+receipt fields, capture schemas, collection behavior and admission stay unchanged.
+Actual hosted adoption requires a coherently selected immutable Relay revision.
+
 `maximum-age-seconds` defaults to 86,400 and accepts 1–2,678,400. This configures
 later freshness evaluation; it never changes original observations.
 `include-titles` defaults to false. Opting in retains only bounded safe public
