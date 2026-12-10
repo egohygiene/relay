@@ -1245,6 +1245,18 @@ def declared_repository_root(path: str, repository: str, allowed: set[str] | Non
             and target in (allowed or set()))
 
 
+def declared_dependency_owner_reference(path: str, repository: str, allowed: set[str] | None) -> bool:
+    """Admit the exact pinned declaration URL when its owner is the consumer.
+
+    Hygiene can consume its own earlier immutable policy declaration. This
+    exception does not admit arbitrary historical consumer blobs or trees.
+    """
+    lock_path = Path(__file__).resolve().parents[1] / "contracts/dependency-source.v1.lock.json"
+    pin = json.loads(lock_path.read_bytes())
+    return (repository == pin["owner"] and repository in (allowed or set())
+        and path == f'/{repository}/blob/{pin["revision"]}/catalog/dependency-boundaries.yaml')
+
+
 def validate_github_reference(
     path: str,
     repository: str,
@@ -1300,7 +1312,8 @@ def validate_github_reference(
         if ecosystem_match is None:
             raise BundleValidationError("GitHub reference is outside the consumer contract")
         target_repository = f"{ecosystem_match.group(1)}/{ecosystem_match.group(2)}"
-        if target_repository == repository:
+        if target_repository == repository and not declared_dependency_owner_reference(
+                path, repository, allowed_external_repositories):
             raise BundleValidationError("GitHub reference is outside the consumer contract")
         if not REPOSITORY_PATTERN.fullmatch(target_repository):
             raise BundleValidationError("GitHub reference repository is invalid")

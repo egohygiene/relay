@@ -38,11 +38,16 @@
         "journey",
         "releases",
         null,
-        "dependencies"
+        "dependencies",
+        "native_health"
       ]
     },
     "code": {
       "const": "SOURCE_BUILD_DENIED"
+    },
+    "source_diagnostic": {
+      "type": "string",
+      "pattern": "^NATIVE_HEALTH_[A-Z_]{1,64}$"
     }
   }
 }

@@ -22,10 +22,12 @@ FILES = ("collect_repository_roadmap_source.py", "prepare_repository_sources_bui
          "repository_source_capture_inputs.py", "repository_capture_artifact.py", "collect_repository_journey.py",
          "repository_journey_build_contract.py", "collect_repository_releases.py", "repository_release_build_contract.py",
          "repository_search_normalization.py", "collect_repository_dependency_source.py",
-         "public_catalog_admission.py", "repository_dependency_build_contract.py")
+         "public_catalog_admission.py", "repository_dependency_build_contract.py",
+         "collect_native_health_report.py", "repository_native_health_build.py")
 SOURCE_DOMAINS = {"decisions": ("decisions",), "roadmap": ("roadmap",),
                   "work": ("issues", "pull_requests"), "health": ("checks",),
-                  "journey": ("git", "history"), "releases": ("releases", "deployments"), "dependencies": ()}
+                  "journey": ("git", "history"), "releases": ("releases", "deployments"), "dependencies": (),
+                  "native_health": ("checks",)}
 UNCOLLECTED = {"collection": "uncollected", "freshness": "unknown", "reason": "not_requested", "observed_at": None}
 
 
@@ -36,6 +38,19 @@ def combined_coverage(receipts):
     for kind, receipt in receipts.items():
         for domain in SOURCE_DOMAINS[kind]:
             result[domain] = dict(receipt["coverage"][domain])
+    if "native_health" in receipts and "health" in receipts:
+        # These are independently bounded check inventories. A second producer
+        # cannot erase failed/unavailable input or prove the total inventory.
+        claims = [receipts[kind]["coverage"]["checks"] for kind in ("health", "native_health")]
+        times = [claim["observed_at"] for claim in claims if claim["observed_at"] is not None]
+        if times:
+            result["checks"] = {"collection": "partial",
+                "freshness": "stale" if any(claim["freshness"] == "stale" for claim in claims) else "current",
+                "reason": "incomplete", "observed_at": min(times)}
+        else:
+            failed = any(claim["collection"] == "failed" for claim in claims)
+            result["checks"] = {"collection": "failed" if failed else "unavailable", "freshness": "unknown",
+                "reason": "collection_failed" if failed else "provider_unavailable", "observed_at": None}
     release = receipts.get("releases")
     if release is not None:
         journey = receipts.get("journey")
@@ -122,6 +137,10 @@ def validate(value, repository, source_commit):
             require(receipt["coverage"]["roadmap"] == {"collection": "observed", "freshness": "current",
                 "reason": "complete", "observed_at": value["observed_at"]})
             require(all(claim == uncollected for name, claim in receipt["coverage"].items() if name != "roadmap"))
+        elif domain == "native_health":
+            module("relay_sources_native_receipt", "repository_native_health_build.py").validate(
+                receipt, repository, source_commit, value["observed_at"])
+            coverage.validate_domains(receipt["coverage"], value["observed_at"])
         elif domain == "journey":
             module("relay_sources_journey_receipt", "repository_journey_build_contract.py").validate(
                 receipt, repository, source_commit, value["observed_at"])
