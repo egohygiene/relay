@@ -7,22 +7,19 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-09T18:31:39.929141+00:00'
+  updated_at: '2026-12-10T05:30:00Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Connect pinned EgoLint native adoption modes to a read-only reusable workflow and prepare manual
-    consumer trials.
+  purpose: Prepare the next public fleet source cohort without upgrading local evidence into provider artifacts.
   includes:
-  - Immutable producer/consumer separation, actual caller event, canonical opt-in retention and effective
-    exit preservation.
-  - Actual local Action/Cargo canaries and explicit unchanged-base broader validation debt.
+  - Same-schema artifact-plan fixture retaining the three original producer selections.
+  - Explicit next-cohort null slots and a separate publication-denied local six-source rehearsal.
   excludes:
-  - Hosted workflow dispatch, publication, engine execution and activation of existing deployment/recovery
-    gates.
-  - Redefinition of sibling policy, read models, ontology, release authority or historical rollback evidence.
+  - No new production selection, collector, schema, generator, publisher or live navigation.
+  - No fabricated artifact identity, current intent, human acceptance or parent closure.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -35,102 +32,87 @@ scope:
   - SYSTEM.md
   - DECISIONS.md
   - ROADMAP.md
-  - .github/workflows/egolint-native.yml
-  - action-catalog.json
-  - workflow-catalog.json
-  - catalog/ci-run-lifecycle.json
-  - docs/egolint-native.md
-  - docs/evidence/egolint-native-trial-2026-12-09.json
-  - tests/test_egolint_native_workflow.py
-  - https://github.com/egohygiene/relay/issues/49
+  - docs/public-fleet-artifact-delivery.md
+  - tests/fixtures/public-fleet-next-cohort/source-only-plan.json
+  - tests/fixtures/public-fleet-next-cohort/qualification.json
+  - tests/test_public_fleet_next_cohort.py
 work:
-  objective: Connect pinned EgoLint native adoption modes to a read-only reusable workflow and prepare
-    manual consumer trials.
+  objective: Prepare the next public fleet source cohort without upgrading local evidence into provider artifacts.
   success_conditions:
-  - Preserve EgoLint-owned mode, config, invocation, findings and error behavior.
-  - Keep consumer code separate from the immutable executable producer and retain canonical reports only
-    by explicit choice.
-  - Record actual native canaries without claiming hosted or full-library acceptance.
+  - Retain the original three provider tuples exactly and leave next-three artifact slots null.
+  - Require explicit admitted public context and isolate a missing-context source.
+  - Qualify six actual local projections separately, preserving original clocks and stale source evidence.
   active_issue:
     provider: github
-    id: egohygiene/relay#49
-    url: https://github.com/egohygiene/relay/issues/49
+    id: egohygiene/relay#153
+    url: https://github.com/egohygiene/relay/issues/153
   next:
     kind: action
-    id: review-native-pilot-and-consumer-callers
-    description: Review the bounded native source and manual caller pins; resolve broader baseline validation
-      debt and separately qualify hosted/released acceptance.
+    id: review-next-cohort-source-and-artifact-handoff
+    description: Review the three consumer drafts and the unchanged-schema handoff before selecting actual successful
+      retained source artifacts.
     readiness: ready
     references:
-    - https://github.com/egohygiene/relay/issues/49
-    - https://github.com/egohygiene/egolint/pull/142
-    - https://github.com/egohygiene/relay/issues/101
+    - https://github.com/egohygiene/pace/issues/31
+    - https://github.com/egohygiene/hygiene/pull/132
+    - https://github.com/egohygiene/holon/pull/113
+    - https://github.com/egohygiene/relay/pull/216
     depends_on: []
 state:
   base:
-    revision: a9417ae087f6ff179342c86d34022ed074d4e3de
+    revision: 05bf31cc932213143fbaa8ba000c78832e8c479d
     ref: refs/heads/main
-    verified_at: '2026-12-09T18:31:39.929141+00:00'
+    verified_at: '2026-12-10T05:30:00Z'
   candidate:
-    branch: codex/egolint-connect-dec9
+    branch: feat/153-next-cohort-source-20261210
     revision: null
     pull_request: null
-    handoff_state: in-progress
+    handoff_state: ready-for-review
   live:
     status: verified
-    observed_at: '2026-12-09T18:31:39.929141+00:00'
-    default_branch_revision: a9417ae087f6ff179342c86d34022ed074d4e3de
+    observed_at: '2026-12-10T05:30:00Z'
+    default_branch_revision: 05bf31cc932213143fbaa8ba000c78832e8c479d
     issue_state: open
     pull_request_state: not-applicable
-    notes: Rechecked maina941 and no open Relay PR. Issue49 remains open; exact EgoLint producerf26e5a1
-      is public draft142. Earlier approved EgoLint139/140/141 are merged. No new Relay draft existed at
-      observation.
+    notes: Main and issue153 were rechecked; consumer drafts Hygiene132, Holon113 and Relay216 exist separately.
+      This fixture candidate has no PR at checkpoint time and claims no new hosted artifact or publication.
   parallel_changes:
   - provider: github
-    id: egohygiene/egolint#142
-    url: https://github.com/egohygiene/egolint/pull/142
+    id: egohygiene/relay#215
+    url: https://github.com/egohygiene/relay/pull/215
+  - provider: github
+    id: egohygiene/relay#216
+    url: https://github.com/egohygiene/relay/pull/216
+  - provider: github
+    id: egohygiene/pace#31
+    url: https://github.com/egohygiene/pace/issues/31
 review:
   status: partial
-  reviewed_at: '2026-12-09T18:31:39.929141+00:00'
+  reviewed_at: '2026-12-10T05:30:00Z'
   reviewed_by: Codex
   evidence:
-  - command: Focused native workflow and lifecycle unittest discovery; actionlint1.7.7; bash -n; configured
-      Ruff
+  - command: Six focused next-cohort plan/native regression methods with retained real sources and pinned runtime
     outcome: passed
-    notes: 7 native workflow tests and5 lifecycle tests pass. Actual Bash preflight/gates, all4 Bash syntax
-      blocks and immutable-input metadata are checked; actionlint disables shellcheck/pyflakes integrations.
-    observed_at: '2026-12-09T18:31:39.929141+00:00'
-  - command: Actual pinned EgoLint Action entrypoint with real Cargo and compiled CLI on EgoLint/Mantle
-      source
+    observed_at: '2026-12-10T05:23:58Z'
+    notes: No skips. Actual provider-plan replay keeps3observed/next3unavailable. Separate local six-model rehearsal
+      succeeds only with explicit admitted Aether context; new3retain stale evidence.
+  - command: Actual producer tuple, unchanged schema and public-context comparison
     outcome: passed
-    notes: Three local runs use prepared registry/target caches with no command double. EgoLint observe0/0findings;
-      Mantle observe0 and enforce1 retain identical222 findings. Source/index and canonical JSON/SARIF
-      are preserved.
-    observed_at: '2026-12-09T18:31:39.929141+00:00'
-  - command: Full candidate and exact unchanged-main unittest discovery
-    outcome: failed
-    notes: Candidate883 tests versus base876 retain the same16failures/25errors/93skips and41 exact problem
-      case records. Broader Intelligence/catalog test acceptance remains unresolved.
-    observed_at: '2026-12-09T18:31:39.929141+00:00'
-  - command: validate_actions.py catalog diagnostic comparison and scoped workflow catalog; CI lifecycle
-      inventory
-    outcome: limited
-    notes: Global catalog retains the same8 baseline diagnostics exactly. Native workflow inventories,
-      authority and lifecycle pass; no new global diagnostic is introduced.
-    observed_at: '2026-12-09T18:31:39.929141+00:00'
-  - command: Pinned a725 continuity schema, real formats/negative controls, headings/privacy/budgets;
-      continuity preflight contract validation
+    observed_at: '2026-12-10T05:30:00Z'
+    notes: Original3 artifact tuples unchanged; no private/unknown context admitted. Local projections and native
+      receipts cannot substitute for provider artifact selections.
+  - command: Strict a725 continuity formats/three negative controls/twelve headings/budgets and diff whitespace
     outcome: passed
-    notes: Strict metadata and three invalid controls checked before draft creation. No separately selected
-      native consumer-policy conformance or full-library success is inferred.
-    observed_at: '2026-12-09T18:31:39.929141+00:00'
+    observed_at: '2026-12-10T05:30:00Z'
+    notes: Pre-PR checkpoint validation.
+  - command: New hosted source artifacts, organization intake/publication and broad Relay suite
+    outcome: not-run
+    observed_at: '2026-12-10T05:30:00Z'
+    notes: These require separately reviewed consumer/source selections; no local replay upgrades their acceptance.
   environment_limitations:
-  - No hosted workflow_call, artifact upload, act, engine build/run, signing or publication was performed.
-  - Local canaries are Linuxx86_64 and reuse prepared Cargo caches; they do not qualify fresh network
-    acquisition.
-  - Full Relay validation remains red with independently reproduced unchanged-base failures/errors/skips.
-  - Health150 and declared-dependency148 admission retain their existing owner contracts; this workflow
-    does not create a snapshot or ontology.
+  - Local six-source normalization is publication-denied and distinct from the artifact-backed production model.
+  - Hygiene/Holon/Relay source evidence retains its actual collection time and stale intent/dependency states.
+  - Existing broader suite/catalog debt and live publication acceptance remain separate.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -146,52 +128,52 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
-# Relay native EgoLint pilot
+# Repository continuity
 
 ## Purpose and precedence
 
-User/runtime instructions, scoped rules, live state and canonical owner sources precede this checkpoint. EgoLint owns lint semantics; Relay owns bounded execution; consumers own invocation and adoption.
+Prepare an inspectable next-cohort artifact handoff under existing owner contracts. User/runtime instructions, scoped rules, live state and canonical source precede this checkpoint.
 
 ## Resume protocol
 
-Read the new workflow, three catalogs, guide and actual qualification receipt. Recheck main and producer draft142 before selecting the source. The earlier provenance repair remains merged at the base; its consumer/publication gates retain their own evidence.
+Read the fleet artifact guide, fixture and qualification metadata. Recheck consumer drafts and actual retained provider artifacts before updating production selections.
 
 ## Current objective and success conditions
 
-Connect pinned EgoLint native adoption modes to a read-only reusable workflow and prepare manual consumer trials.
+Prepare the next public fleet source cohort without upgrading local evidence into provider artifacts.
 
 ## State snapshot
 
-Main was `a9417ae087f6ff179342c86d34022ed074d4e3de` at `2026-12-09T18:31:39.929141+00:00`. This candidate has no PR yet and leaves its containing revision null. EgoLint142 supplies exact producerf26e5a1; prior139/140/141 are verified merged.
+Main05bf and open153 were verified at05:30Z. Drafts Hygiene132, Holon113 and Relay216 prepare source/seed producers. This separate fixture has no PR at checkpoint time; its containing revision remains null.
 
 ## Completed and material changes
 
-Add the experimental native-only reusable workflow and catalog/lifecycle declarations. Preserve authenticated caller events, config/mode/date inputs and CLI exit codes. Keep two checkout roots, read-only permissions, bounded runtime and explicit canonical retention. Existing publication/workflow scheduling and rollback bytes are unchanged.
+The ten-row existing-schema fixture preserves the original3 real producer tuples, next3 null artifact slots and4explicit public contexts. A separate actual local six-projection rehearsal proves compatibility while retaining all original clocks. No product executable, source pipeline or production/UI selection changes.
 
 ## Validation and review evidence
 
-Seven focused workflow and five lifecycle tests, actionlint and Bash/Ruff checks pass. Actual Action/Cargo canaries inspect two materially different source trees with source/index preservation. The dated receipt retains producer/binary/consumer identities and identical Mantle findings across modes. Full candidate883/base876 retain16failures/25errors/93skips; global catalog retains the exact same8 diagnostics.
+All6 focused methods pass without skips against real retained projections and the pinned runtime. The production-shaped fixture stays3observed/next3unavailable. Local six-source normalization requires the explicit public Aether context and preserves stale new3 states. Strict continuity checks pass.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Full-library validation and hosted/released acceptance remain open; this is an in-progress source pilot. Native Action tests separately double Cargo provisioning, while recorded canaries use actual Cargo. No live publication, engine or non-Linux result is inferred. Health150 needs a revision-bound native-report adapter; architecture data follows existing148 contracts.
+Actual new provider artifact production and later consumer publication are not run. Holon/Relay Roadmap remains uncollected pending source/projection repair; Hygiene Dependencies stays uncollected in its bounded native profile. Source/identity/Pages blockers stay in consumer drafts.
 
 ## Next dependency-ready work
 
-Review the bounded native source and manual caller pins; resolve broader baseline validation debt and separately qualify hosted/released acceptance.
+Review the three source producer drafts and their source holds. After integration, capture exact successful same-source retained artifacts through the existing workflow, validate metadata/bytes and separately advance organization intake.
 
 ## Parallel changes and reconciliation
 
-EgoLint142 is the immutable producer dependency. Manual EgoLint/Mantle callers follow the actual reviewed Relay source. Reconcile their checkpoint edits by source evidence; do not rewrite older qualification receipts or reassign sibling ownership.
+Relay215 qualifies existing Roadmap interfaces; Relay216 prepares its own native consumer. Native Health/composition work is independent. Reconcile their operational checkpoints before later merges without concatenating histories.
 
 ## Privacy and redaction
 
-Only bounded public identities, counts and hashes enter the receipt/checkpoint. No raw logs, tokens, private paths, protected topology or conversation text are copied. Consumer report upload remains explicit.
+Only admitted public identities, canonical source SHAs and retained evidence hashes enter the fixture. Raw provider captures, credentials, signed URLs and local workspace paths remain outside source.
 
 ## Handoff update protocol
 
-After domain checks, recheck provider state and compare the exact base. Validate the pinned schema with registered formats and negative controls, twelve sections, links, privacy and budgets. Do not relabel current full-suite failures as passing.
+Refresh actual source and provider observations immediately before PR changes or artifact selection. Validate the same exact schema, real formats, negative controls, twelve sections and fixed budgets.
 
 ## Compaction and supersession
 
-Git, issue49 and the dated receipt preserve history. Replace this operational snapshot on the next authorized change. ADR not required: the adapter implements existing immutable-pin, least-privilege, catalog and sibling-authority decisions without introducing policy or publication authority.
+Git, issue153 and the public qualification metadata retain history. Replace this operational checkpoint for the next selected candidate; fixture qualification does not close fleet/product acceptance.
