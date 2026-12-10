@@ -1253,8 +1253,10 @@ def declared_dependency_owner_reference(path: str, repository: str, allowed: set
     """
     lock_path = Path(__file__).resolve().parents[1] / "contracts/dependency-source.v1.lock.json"
     pin = json.loads(lock_path.read_bytes())
+    declarations = {"catalog/dependency-boundaries.yaml", "catalog/repositories.yaml", "catalog/repository-context.json"}
     return (repository == pin["owner"] and repository in (allowed or set())
-        and path == f'/{repository}/blob/{pin["revision"]}/catalog/dependency-boundaries.yaml')
+        and any(name in pin["files"] and path == f'/{repository}/blob/{pin["revision"]}/{name}'
+                for name in declarations))
 
 
 def validate_github_reference(

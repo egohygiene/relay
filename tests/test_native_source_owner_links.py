@@ -17,9 +17,11 @@ class NativeOwnerLinkTests(unittest.TestCase):
         owner = pin["owner"]
         source = "1" * 40
         path = f'/{owner}/blob/{pin["revision"]}/catalog/dependency-boundaries.yaml'
-        validator.validate_github_reference(path, owner, source, {owner})
+        for name in ("dependency-boundaries.yaml", "repositories.yaml", "repository-context.json"):
+            validator.validate_github_reference(path.replace("dependency-boundaries.yaml", name), owner, source, {owner})
         for denied in (path.replace(pin["revision"], "2" * 40),
-                       path.replace("dependency-boundaries.yaml", "repositories.yaml"),
+                       path.replace("dependency-boundaries.yaml", "contracts.yaml"),
+                       path.replace("catalog/dependency-boundaries.yaml", "schemas/repository-catalog.v1.schema.json"),
                        path.replace("/blob/", "/tree/")):
             with self.subTest(path=denied), self.assertRaises(validator.BundleValidationError):
                 validator.validate_github_reference(denied, owner, source, {owner})
