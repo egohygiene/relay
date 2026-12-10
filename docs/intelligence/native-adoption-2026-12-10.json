@@ -1,0 +1,100 @@
+{
+  "capture_receipt_sha256": "5c9c5d003b16cf6428bb4ccf15b89ba0091ee41019fee2d1b76c8f6ad6de025c",
+  "configuration": {
+    "candidate_revision": null,
+    "delivery": "ordinary-artifacts-only",
+    "event": "workflow_dispatch-only-public-canonical-main",
+    "first_seed": "expected-baseline=none; Compare stays unavailable",
+    "pages_write": false,
+    "workflow": ".github/workflows/intelligence-cohort.yml",
+    "workflow_sha256": "f7c287d9faca99e8dfe66225ab9189c441cd9bfdea97845ae08864cd815179f8"
+  },
+  "coverage": {
+    "checks": {
+      "collection": "partial",
+      "freshness": "current",
+      "observed_at": "2026-12-10T05:07:07Z",
+      "reason": "filtered"
+    },
+    "decisions": {
+      "collection": "uncollected",
+      "freshness": "unknown",
+      "observed_at": null,
+      "reason": "not_requested"
+    },
+    "deployments": {
+      "collection": "uncollected",
+      "freshness": "unknown",
+      "observed_at": null,
+      "reason": "not_requested"
+    },
+    "git": {
+      "collection": "partial",
+      "freshness": "current",
+      "observed_at": "2026-12-10T05:07:08Z",
+      "reason": "truncated"
+    },
+    "history": {
+      "collection": "partial",
+      "freshness": "current",
+      "observed_at": "2026-12-10T05:07:08Z",
+      "reason": "incomplete"
+    },
+    "issues": {
+      "collection": "observed",
+      "freshness": "current",
+      "observed_at": "2026-12-10T05:07:05Z",
+      "reason": "complete"
+    },
+    "pull_requests": {
+      "collection": "observed",
+      "freshness": "current",
+      "observed_at": "2026-12-10T05:07:07Z",
+      "reason": "complete"
+    },
+    "releases": {
+      "collection": "observed",
+      "freshness": "current",
+      "observed_at": "2026-12-10T05:07:08Z",
+      "reason": "complete"
+    },
+    "roadmap": {
+      "collection": "uncollected",
+      "freshness": "unknown",
+      "observed_at": null,
+      "reason": "not_requested"
+    }
+  },
+  "native_bundle": {
+    "browser_and_live": "not-run",
+    "bundle_digest": "sha256:2c59e61fd195bbbd740d4a72067aaa4d24be8b11f377dd131a349059fb149c7d",
+    "executed_steps": 8,
+    "html_documents": 18,
+    "identity_pack": "unavailable-no-same-subject-approved-manifest-model",
+    "local_files": 33,
+    "mandatory_routes": 18,
+    "manifest_sha256": "9d68f5d23d49335f05149e036444fd184b3bde2e27145886eb8cf28474d85ca9",
+    "static_contextual_organization_returns": 18,
+    "validation": "passed-existing-composite-Bash-and-final-native-validator"
+  },
+  "native_receipt_sha256": "f18fdb3638e7afe3ff7db934eb1ec90a615a508de70be07d6583f397458e5e02",
+  "observed_at": "2026-12-10T05:07:15Z",
+  "provider": {
+    "has_pages": false,
+    "pages": {
+      "available": false,
+      "reason": "http404"
+    }
+  },
+  "public_admission": "unauthenticated-before-and-after",
+  "relay_source": "05bf31cc932213143fbaa8ba000c78832e8c479d",
+  "remaining": [
+    "Actual provider capture/site/seed artifacts and source-matched run receipts",
+    "Reviewed delivery intent and existing Pages configuration/publication/recovery gates",
+    "Genuine approved same-subject identity pack",
+    "Source repair and full capability/fleet acceptance where applicable"
+  ],
+  "repository": "egohygiene/relay",
+  "represented_base": "05bf31cc932213143fbaa8ba000c78832e8c479d",
+  "scope": "Local actual public-source/native qualification and source configuration only; no provider artifact IDs, Pages deployment, approved pack or completed fleet adoption."
+}
