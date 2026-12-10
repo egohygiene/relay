@@ -1,0 +1,123 @@
+{
+  "failed_profiles_retained": {
+    "hygiene_a340_exact_reference_diagnostic_sha256": "4d4cd17ab97c7bb181b7201519e892cd0f3e876726ef852cd20dd1ee45522f6e",
+    "hygiene_a340_result_sha256": "e1cdd18c591b67496f51ea3cf015e0462833b1128a921bf4c7dd2a761a455929",
+    "native_changed_report": "NATIVE_HEALTH_BINDING; prior projection/snapshot/receipt removed; only sanitized failure evidence remains",
+    "reused_identity_checkout": "Dirty original source report retained separately; successful report captured from fresh exact-source checkout."
+  },
+  "focused_validation": {
+    "composition_and_coverage_methods": 7,
+    "exact_owner_link_methods": 1,
+    "native_adapter_and_source_plan_methods": 19,
+    "peer_review": "Read-only independent source/receipt/public-boundary review and capture-plan replay probes passed; no human approval inferred.",
+    "total_across_stack": 27
+  },
+  "hygiene_self_owner": {
+    "action_result_sha256": "524020afb41f6919ea97e4d2b14aec980042e35a7efad2d409198df6e160cc7e",
+    "build_manifest_sha256": "13a9d1844a73a0c6bdc171af75696f7662118109469c8f6116a945dd5cb5e3ce",
+    "bundle_digest": "sha256:fa32422fbd51cd6979eff8eb9204171c6038a12f739f9f6a1f9e626af262f4a5",
+    "capture_files_sha256": {
+      "check-runs.json": "028986cc21a70f0f6e2a9d70bbbc38d1df643f9130173885000269f8023efa11",
+      "release-provider.json": "65bfc0c70c8127a2f37ffd2060edcee95b162d2cca36f5ac590f45abb2fb0cd2",
+      "source-plan.json": "0e35547314dd86394bce8c6ee809684937a8db73d23ea9b766e8a8592b1bed67",
+      "work-provider.json": "ba29e00ba197c154ad58e8b551a0665daaa9fa51d643c96ec9ee8c7bf5945f6a"
+    },
+    "checks": {
+      "eight_actual_action_stages": "passed",
+      "full_native_bundle_validator": "passed",
+      "html_documents": 18,
+      "mandatory_routes": 18,
+      "original_private_capture_bytes_and_clock": "preserved",
+      "public_files": 33,
+      "static_contextual_organization_returns": 18,
+      "tracked_source_and_index": "clean_at_exact_ff4"
+    },
+    "generator": "27a707183852a13a1aed1493088e8f9d74795974",
+    "history": "Prior original05bf Dependencies=true rejection, qualified05bf Dependencies=false profile, and later a340 owner-link rejection remain separate immutable evidence. This F2 result does not relabel them.",
+    "observed_at": "2026-12-10T05:07:09Z",
+    "profile": {
+      "captured_sources": [
+        "work",
+        "health",
+        "releases"
+      ],
+      "collect_adrs": false,
+      "collect_dependencies": true,
+      "collect_journey": true,
+      "collect_roadmap": true,
+      "journey_maximum_commits": 32,
+      "search_attribution": true
+    },
+    "projection_sha256": "15d07525f61db7154ca197404da4af6f350fd7aa9a21ea4efe0e4538b78bdceb",
+    "repository": "egohygiene/hygiene",
+    "snapshot_sha256": "ff5d07643048d22c32861cc58bae496df8ecbf62ec8002edb2ce0906e1a4cfcb",
+    "source_commit": "ff4abbb19da40e73aeb0a83a9b0b904ef6faabed",
+    "source_receipt_sha256": "e25f211da3e89d0bc2ada27ab486390934148735603529baabac7cd85bff16df",
+    "status": "passed"
+  },
+  "identity": {
+    "checks": {
+      "actual_eight_stage_positive_action": "passed_twice",
+      "changed_report_digest_native_denial_and_candidate_cleanup": "passed",
+      "closed_native_unknown_key_negative_schema_and_receipt": "rejected",
+      "complete_public_bundle_bytes_equal_across_different_checkout_names": "passed",
+      "json_provenance_schema_with_format_checker": "passed",
+      "native_source_receipt_verifier": "passed",
+      "no_snapshot_action_compatibility": "passed",
+      "raw_report_and_private_transport_paths_absent_from_public_bundle": "passed",
+      "strict_native_bundle_validator": "passed_twice"
+    },
+    "checks_coverage": {
+      "collection": "partial",
+      "freshness": "current",
+      "observed_at": "2026-12-10T05:25:00Z",
+      "reason": "filtered"
+    },
+    "determinism_receipt_sha256": "a4dd5ef6cfe7f8ac306d0162eb2fbbbf2625bdf22732fb5601dfd08239035b32",
+    "failure_cleanup_receipt_sha256": "c073efa16f8c8a0eb33046c667479412d519d251779771bcd610d34a355d19ec",
+    "generator": "a340f4cd5f99ef896cdae261730561b6e23f04ce",
+    "manifest_sha256": "d2bb779a06eb3af35256fb94fe2c2e6ac2ef01aaeb9b02346c20fe72139415ea",
+    "observed_at": "2026-12-10T05:25:12Z",
+    "projection_entity_counts": {
+      "architecture_decision": 37,
+      "check": 2,
+      "repository": 1,
+      "roadmap_step": 40
+    },
+    "projection_sha256": "ce0ad3bfe3a071570fc97998db44f18f8f9bffc09068f21c4dc7826fb7c0bd70",
+    "public_file_count": 33,
+    "receipt_sha256": "9c460c078d829f2eb0f6046e076513a8f8e850ec0516b9699c3ca33a9c928d85",
+    "repository": "egohygiene/identity",
+    "route_count": 18,
+    "snapshot_sha256": "2acbd6a5cda4633d84ec915747137112f99ea5e5a44e3faeb99d6b2824f99c7d",
+    "source_commit": "538fe98bc0136812db25a04bcb8b8296dd2bf75b",
+    "status": "passed"
+  },
+  "identity_complete_bundle_digest": "sha256:14d1d1f9ce0a0a733e496d9ee805a4901e83b37e30053b7113c66a267109da52",
+  "identity_missing_health": "37 ADRs and40 roadmap steps retained; checks unavailable, other6domains uncollected",
+  "identity_no_snapshot_manifest_sha256": "sha256:b0359360b52cb55f41c7754b0b04d19746c2d6fcfaf08e99fc83c33e7b1cf746",
+  "issues": [
+    150,
+    151
+  ],
+  "limits": [
+    "Actual checked-in Bash ran locally; no GitHub workflow scheduling, upload, deployment or publication is claimed.",
+    "Identity a340 and Hygiene27a are separate qualified functional sources; the owner-link correction does not relabel the earlier Hygiene failure.",
+    "Consumer-owned complete-site composition, hosted artifacts, release and broader product acceptance remain separate."
+  ],
+  "native_identity": {
+    "actual_native_exit": 0,
+    "binary_sha256": "665032db2f6bb5fdbda819f507a85a2e4cc76a5d86ad2620559d282ed0bd6485",
+    "execution": "actual native f26 executable; no command doubles",
+    "findings": 54,
+    "generated_at_unix": 1796880300,
+    "native_status": "findings",
+    "policy_sha256": "0bb64b4bf9ebf00b74e8e2a7018d753cc8ee264e72ee8915a23feae016aface9",
+    "report_sha256": "e6ea10eb31d5e89d1467e7280adb8cd89b666647f83e35fd1a32ea08e82e16eb",
+    "repository": "egohygiene/identity",
+    "source_and_index_preserved": true,
+    "source_commit": "538fe98bc0136812db25a04bcb8b8296dd2bf75b",
+    "source_tree": "7fd0490fe60e5b72b593cdef7d3c6bf8992d9fed"
+  },
+  "schema": "egohygiene.relay.native-composition-qualification/v1"
+}
