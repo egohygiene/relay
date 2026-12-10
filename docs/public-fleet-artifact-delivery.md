@@ -229,3 +229,65 @@ failed-refresh/rollback evidence remain separately qualified by their owning
 website and organization records. Full Compare, additional real collectors,
 release and explicitly authorized cross-organization/private profiles keep
 their own remaining acceptance; none follows from the ordinary upload alone.
+
+## Next three source-only candidates — 2026-12-10
+
+The earlier provider handoffs above retain their original subjects and clocks.
+The separately qualified December 9 fleet has three actual repository models:
+Akashic, Empathy and Identity. Its canonical fleet digest is `0043fd68...`;
+directory entries and public context rows are not collected models.
+
+The [source-only plan fixture](../tests/fixtures/public-fleet-next-cohort/source-only-plan.json)
+uses the unchanged artifact-plan schema and preserves those three exact retained
+producer tuples. Holon `7de109e`, Hygiene `ff4abbb` and Relay `05bf31c` are the
+next reviewed source cohort. Each still has `candidate: null` and
+`last_known: null`: native source/rendering evidence does not supply a successful
+provider run, upload identity, archive digest or live publication.
+
+The existing native assembler first reproduces exactly the three observed
+models; all next-cohort rows remain unavailable with no invented coverage or
+snapshot. Four other explicit public context rows remain unavailable too.
+Aether `7abe9b5` is the one additional admitted context required by Holon's
+public dependency references. Removing it correctly denies only Holon with
+`PUBLIC_BOUNDARY`; the guard is unchanged. No whole-catalog selection, alternate
+registry or automatic repository discovery is added.
+
+A separate **publication-denied local rehearsal** admits all six actual public
+source projections through the same pinned native owner. The original three
+remain current at the explicit `2026-12-10T05:23:58Z` evaluation. Holon, Hygiene
+and Relay retain stale intent/dependency evidence despite their fresh `05:07`
+collection clocks. Holon/Relay Roadmap remains uncollected; their canonical
+source findings were not repaired here. Hygiene's six roadmap steps remain
+collected. The resulting local six-model digest is `94467970...`; it is not a
+provider artifact or a replacement for the published three-model selection.
+
+The [qualification metadata](../tests/fixtures/public-fleet-next-cohort/qualification.json)
+binds exact sources, original captured input hashes, normalization receipts,
+context selection, full digests and profile limitations. Hygiene uses its
+separate complete-03 action profile with Dependencies disabled; its earlier
+local qualification is not relabeled as the same pair. Captures, full snapshots
+and transport data remain private operational inputs rather than committed
+generated state.
+
+Six regression methods execute schema/provider-selection denials and the real
+three/six-model owner path, including the missing-context control:
+
+```sh
+RELAY_PUBLIC_FLEET_RUNTIME=/trusted/fleet-runtime \
+RELAY_PUBLIC_CATALOG_REPOSITORY=/trusted/hygiene-git \
+RELAY_FLEET_COHORT_INPUTS=/retained/qualified-public-projections \
+python3 -B -I -m unittest discover --start-directory tests \
+  --pattern test_public_fleet_next_cohort.py --verbose
+```
+
+Input files must match the recorded hashes; missing runtime/captures cause
+explicit skips, not acceptance. No native local checksum can stand in for the
+closed provider selection object. After the consumer PRs and exact owner pins
+are reviewed, the next gate is an actual successful native producer and ordinary
+three-file snapshot upload per new repository. Only then select real run,
+attempt, source, artifact ID and ZIP digest through the existing action. At use,
+recheck artifact expiry and original source ages; this dated fixture does not
+keep evidence current or install a refresh schedule. Host export/review/Pages,
+navigation evidence, recovery, broader #153 acceptance and fleet rollout remain
+separate. No workflow, schema, executable producer or publication state changes
+in this checkpoint.
