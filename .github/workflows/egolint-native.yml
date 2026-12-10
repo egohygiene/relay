@@ -1,0 +1,172 @@
+---
+# Copyright 2026 Ego Hygiene
+# SPDX-License-Identifier: MIT
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+
+name: Reusable EgoLint native checks
+
+on:
+  workflow_call:
+    inputs:
+      profile:
+        description: Native profile; broader profiles may need explicit host providers.
+        type: string
+        required: false
+        default: fast
+      enforcement:
+        description: EgoLint adoption mode; configuration and execution errors still fail.
+        type: string
+        required: false
+        default: observe
+      config:
+        description: Optional consumer-relative EgoLint TOML; empty uses normal discovery.
+        type: string
+        required: false
+        default: ""
+      evaluation-date:
+        description: Optional YYYY-MM-DD date; ratchet requires its reviewed baseline and date.
+        type: string
+        required: false
+        default: ""
+      retain-reports:
+        description: Explicitly retain only canonical JSON/SARIF for repository readers.
+        type: boolean
+        required: false
+        default: false
+      artifact-retention-days:
+        description: Canonical report retention from one to ninety days.
+        type: number
+        required: false
+        default: 3
+    outputs:
+      egolint-exit-code:
+        description: EgoLint effective exit code; empty when execution could not produce one.
+        value: "${{ jobs.check.outputs.egolint-exit-code }}"
+      report-artifact-name:
+        description: Canonical report artifact name; empty unless upload succeeded.
+        value: "${{ jobs.check.outputs.report-artifact-name }}"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "relay-egolint-native-${{ github.repository }}-${{ github.workflow_ref }}-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  check:
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      egolint-exit-code: "${{ steps.check.outputs.exit-code }}"
+      report-artifact-name: "${{ steps.reports.outputs.artifact-id && steps.preflight.outputs.artifact-name || '' }}"
+    env:
+      # Source-pinned alpha pilot. This is not a signed published distribution.
+      EGOLINT_SOURCE_REVISION: f26e5a17e0114792d342db2817b004b4d61d15e9
+    steps:
+      - name: Validate native trial inputs and caller event
+        id: preflight
+        shell: bash
+        env:
+          PROFILE: "${{ inputs.profile }}"
+          ENFORCEMENT: "${{ inputs.enforcement }}"
+          RETENTION_DAYS: "${{ inputs.artifact-retention-days }}"
+        run: |
+          set -euo pipefail
+          case "${GITHUB_EVENT_NAME}" in
+            workflow_dispatch|pull_request|push|schedule|release) ;;
+            *) printf 'Unsupported caller event.\n' >&2; exit 2 ;;
+          esac
+          case "${PROFILE}" in fast|holistic|security|dependency-debt) ;; *) exit 2 ;; esac
+          case "${ENFORCEMENT}" in manual|observe|ratchet|enforce) ;; *) exit 2 ;; esac
+          [[ ${RETENTION_DAYS} =~ ^([1-9]|[1-8][0-9]|90)$ ]] || exit 2
+          [[ ${GITHUB_RUN_ID} =~ ^[1-9][0-9]*$ && ${GITHUB_RUN_ATTEMPT} =~ ^[1-9][0-9]*$ ]] || exit 2
+          printf 'artifact-name=egolint-native-%s-%s\n' "${GITHUB_RUN_ID}" "${GITHUB_RUN_ATTEMPT}" >> "${GITHUB_OUTPUT}"
+
+      - name: Check out the exact consumer revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: "${{ github.sha }}"
+          path: consumer
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Check out the immutable EgoLint producer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: egohygiene/egolint
+          ref: "${{ env.EGOLINT_SOURCE_REVISION }}"
+          path: _egolint
+          persist-credentials: false
+
+      - name: Prepare the pinned Rust analyzer for broader native profiles
+        if: inputs.profile == 'holistic' || inputs.profile == 'dependency-debt'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 _egolint/scripts/install_cargo_machete.py --prefix "${RUNNER_TEMP}/egolint-host-tools"
+          printf '%s\n' "${RUNNER_TEMP}/egolint-host-tools" >> "${GITHUB_PATH}"
+
+      - name: Run the pinned native Action
+        id: check
+        continue-on-error: true
+        uses: ./_egolint
+        with:
+          command: validate
+          workspace: consumer
+          profile: "${{ inputs.profile }}"
+          config: "${{ inputs.config }}"
+          enforcement: "${{ inputs.enforcement }}"
+          evaluation-date: "${{ inputs.evaluation-date }}"
+          changed-only: "false"
+
+      - name: Retain selected canonical reports
+        id: reports
+        if: >-
+          ${{ always() && inputs.retain-reports &&
+          (steps.check.outputs.exit-code == '0' || steps.check.outputs.exit-code == '1' ||
+          steps.check.outputs.exit-code == '3') }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: "${{ steps.preflight.outputs.artifact-name }}"
+          path: |
+            consumer/.reports/egolint/run.json
+            consumer/.reports/egolint/egolint.sarif
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: "${{ inputs.artifact-retention-days }}"
+
+      - name: Summarize native execution separately from findings
+        if: "${{ always() && steps.preflight.outcome == 'success' }}"
+        shell: bash
+        env:
+          ENFORCEMENT: "${{ inputs.enforcement }}"
+          EXIT_CODE: "${{ steps.check.outputs.exit-code }}"
+        run: |
+          set -euo pipefail
+          case "${EXIT_CODE}" in 0|1|2|3) ;; *) EXIT_CODE=unavailable ;; esac
+          printf '### EgoLint native trial\n\nProducer: `%s`\n\nMode: `%s`; effective exit: `%s`.\n\nNative policy checks only. Findings remain in canonical reports; no fix or full-engine run was requested.\n' \
+            "${EGOLINT_SOURCE_REVISION}" "${ENFORCEMENT}" "${EXIT_CODE}" >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Reassert the actual EgoLint result after optional retention
+        if: "${{ always() }}"
+        shell: bash
+        env:
+          CHECK_OUTCOME: "${{ steps.check.outcome }}"
+          EXIT_CODE: "${{ steps.check.outputs.exit-code }}"
+          RETAIN_REPORTS: "${{ inputs.retain-reports }}"
+          UPLOAD_OUTCOME: "${{ steps.reports.outcome }}"
+        run: |
+          set -euo pipefail
+          case "${EXIT_CODE}" in
+            0) [[ ${CHECK_OUTCOME} == success ]] || exit 3 ;;
+            1|2|3) ;;
+            *) printf 'Native execution did not produce a supported exit code.\n' >&2; exit 3 ;;
+          esac
+          if [[ ${RETAIN_REPORTS} == true && ${EXIT_CODE} != 2 && ${UPLOAD_OUTCOME} != success ]]; then
+            printf 'Requested canonical report retention did not succeed.\n' >&2
+            exit 3
+          fi
+          exit "${EXIT_CODE}"

@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-09T18:24:15.661328+00:00",
+  "producer_source": "f26e5a17e0114792d342db2817b004b4d61d15e9",
+  "host": "Linux x86_64",
+  "execution": "Actual checked-in Action Bash entrypoint, real Cargo build --locked --release and actual native CLI; no command doubles. Prepared crate registry and target caches were reused; this does not qualify fresh network acquisition.",
+  "binary_sha256": "86896a3154cf7b7396e1c4afdf71fdf8395c5cfcdfb0dccb12822c7f962abfdc",
+  "consumers": [
+    {
+      "consumer": "egohygiene/egolint",
+      "source_revision": "f515ebb2d7e4bf6dd3a191e020ff1f3e64ed249b",
+      "mode": "observe",
+      "invocation": "workflow_dispatch",
+      "exit_code": 0,
+      "run_status": "clean",
+      "finding_count": 0,
+      "tracked_files": 1035,
+      "tracked_source_and_index_unchanged": true,
+      "canonical_json_and_sarif": true,
+      "finding_identity_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "consumer": "egohygiene/mantle",
+      "source_revision": "4888ff58c563e295718cde5f002afb9aa999e3fa",
+      "mode": "observe",
+      "invocation": "workflow_dispatch",
+      "exit_code": 0,
+      "run_status": "findings",
+      "finding_count": 222,
+      "tracked_files": 482,
+      "tracked_source_and_index_unchanged": true,
+      "canonical_json_and_sarif": true,
+      "finding_identity_sha256": "303c850e29fe4e79a3e67fdc9936eae161a9dbd6d6000def5c28f9fc47f261b2"
+    },
+    {
+      "consumer": "egohygiene/mantle",
+      "source_revision": "4888ff58c563e295718cde5f002afb9aa999e3fa",
+      "mode": "enforce",
+      "invocation": "workflow_dispatch",
+      "exit_code": 1,
+      "run_status": "findings",
+      "finding_count": 222,
+      "tracked_files": 482,
+      "tracked_source_and_index_unchanged": true,
+      "canonical_json_and_sarif": true,
+      "finding_identity_sha256": "303c850e29fe4e79a3e67fdc9936eae161a9dbd6d6000def5c28f9fc47f261b2"
+    }
+  ],
+  "limitations": [
+    "No hosted GitHub job, workflow_call scheduling, artifact upload or act execution.",
+    "No full-engine image build/run, native Mac/Windows qualification or signed publication.",
+    "Mantle findings remain visible and unchanged; observe success is not repository cleanliness or rollout acceptance."
+  ],
+  "workflow_scope": "Local Action execution and native workflow Bash/metadata controls; hosted reusable scheduling, uploads and publication remain unexecuted.",
+  "focused_validation": {
+    "native_workflow_tests": 7,
+    "ci_lifecycle_tests": 5,
+    "actionlint_version": "1.7.7",
+    "actionlint_integrations_disabled": [
+      "shellcheck",
+      "pyflakes"
+    ],
+    "producer_action_tests": 10,
+    "producer_tests_cargo_provisioning": "doubled; independent canaries above use actual Cargo"
+  },
+  "broader_validation": {
+    "base": "a9417ae087f6ff179342c86d34022ed074d4e3de",
+    "candidate_tests": 883,
+    "base_tests": 876,
+    "failures": 16,
+    "errors": 25,
+    "skipped": 93,
+    "same_failed_cases": true,
+    "failed_case_count": 41,
+    "catalog_diagnostics": 8,
+    "catalog_diagnostics_unchanged_from_base": true
+  }
+}

@@ -304,6 +304,15 @@
   ],
   "workflows": [
     {
+      "id": "egolint-native",
+      "path": ".github/workflows/egolint-native.yml",
+      "name": "EgoLint Native Checks",
+      "summary": "Run an immutable EgoLint native source trial with owner-defined adoption modes and explicit canonical report retention.",
+      "status": "experimental",
+      "permissions": {"contents": "read"},
+      "consumer_ref": "egohygiene/relay/.github/workflows/egolint-native.yml@v1"
+    },
+    {
       "id": "artifact-budget",
       "path": ".github/workflows/artifact-budget.yml",
       "name": "Artifact Size Budget",
