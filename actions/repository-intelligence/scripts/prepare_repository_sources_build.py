@@ -265,6 +265,12 @@ def collect(args, target):
             projections.append(result["projection"])
             receipts["dependencies"] = result["receipt"]
         captured_sources(args, base, projections, receipts, temporary)
+        if args.native_health_selection is not None:
+            args.active_source = "native_health"
+            native_health = module("relay_sources_native_health", "repository_native_health_build.py")
+            result = native_health.collect(args, base)
+            projections.append(result["projection"])
+            receipts["native_health"] = result["receipt"]
         normalizer_runtime = args.runtime or args.work_runtime or args.health_runtime or args.release_runtime
         contract = module("relay_sources_contract", "repository_sources_build_contract.py")
         normalization_profile = None
@@ -358,6 +364,9 @@ def parser():
     value.add_argument("--health-check-runs-state", choices=("not-requested", "observed", "unavailable", "failed"), default="not-requested")
     value.add_argument("--health-check-runs-observed-at")
     value.add_argument("--health-maximum-age-seconds", type=int, default=86400)
+    value.add_argument("--native-health-report", type=Path)
+    value.add_argument("--native-health-selection", type=Path,
+        help="Explicit source/policy/executable selection for a native EgoLint report; never a legacy normalized report.")
     value.add_argument("--policy-owner", action="store_true")
     value.add_argument("--known-external-decisions", default="[]")
     value.add_argument("--maximum-intent-age-days", type=int, default=30)
@@ -398,6 +407,10 @@ def replay_arguments(args, runtime):
             continue
         if getattr(args, name) is not None:
             values.extend(["--" + name.replace("_", "-"), str(getattr(args, name))])
+    if "native_health" not in plan:
+        for name in ("native_health_report", "native_health_selection"):
+            if getattr(args, name) is not None:
+                values.extend(["--" + name.replace("_", "-"), str(getattr(args, name))])
     for name in ("health_expect_report", "health_report"):
         if "health" in plan:
             continue
@@ -410,20 +423,23 @@ def replay_arguments(args, runtime):
     return values
 
 
-def write_failure(target, stage, source):
+def write_failure(target, stage, source, source_diagnostic=None):
     # Fixed fields keep parser/native source excerpts and filesystem paths out
     # of failure evidence. This private work namespace is never public output.
     if stage not in {"input", "acquisition", "collection-validation-normalization"}:
         stage = "input"
-    if source not in {"decisions", "roadmap", "work", "health", "journey", "releases", "dependencies"}:
+    if source not in {"decisions", "roadmap", "work", "health", "native_health", "journey", "releases", "dependencies"}:
         source = None
     if any(path.is_symlink() for path in (target, *target.parents)) or not target.is_dir():
         return
     for name in ("projection.json", "snapshot.json", "receipt.json"):
         (target / name).unlink(missing_ok=True)
-    content = (json.dumps({"schema": "egohygiene.relay.source-build-failure/v1", "status": "denied",
-        "publication": "denied", "stage": stage, "source": source, "code": "SOURCE_BUILD_DENIED"},
-        indent=2, sort_keys=True) + "\n").encode()
+    failure = {"schema": "egohygiene.relay.source-build-failure/v1", "status": "denied",
+        "publication": "denied", "stage": stage, "source": source, "code": "SOURCE_BUILD_DENIED"}
+    if source == "native_health" and isinstance(source_diagnostic, str) and re.fullmatch(
+            r"NATIVE_HEALTH_[A-Z_]{1,64}", source_diagnostic):
+        failure["source_diagnostic"] = source_diagnostic
+    content = (json.dumps(failure, indent=2, sort_keys=True) + "\n").encode()
     descriptor, temporary = tempfile.mkstemp(dir=target)
     try:
         with os.fdopen(descriptor, "wb") as handle:
@@ -437,7 +453,8 @@ def main():
     args = parser().parse_args()
     args.repository_root = args.repository_root.absolute()
     for name in ("runtime", "work_runtime", "health_runtime", "work_capture", "health_check_runs", "capture_root", "capture_intake_receipt",
-            "release_runtime", "release_capture", "generator_repository_root", "search_runtime", "dependency_catalog"):
+            "release_runtime", "release_capture", "generator_repository_root", "search_runtime", "dependency_catalog",
+            "native_health_report", "native_health_selection"):
         if getattr(args, name) is not None:
             setattr(args, name, getattr(args, name).absolute())
     args.release_deployment_receipt = [path.absolute() for path in args.release_deployment_receipt]
@@ -455,7 +472,8 @@ def main():
         if args.dependency_catalog is not None and not args.collect_dependencies:
             raise ValueError("dependency-catalog-selection")
         if not any((args.collect_roadmap, args.collect_adrs, args.collect_work, args.collect_health, args.collect_journey,
-                args.collect_releases, args.collect_dependencies, args.capture_plan is not None)):
+                args.collect_releases, args.collect_dependencies, args.capture_plan is not None,
+                args.native_health_selection is not None)):
             raise ValueError("empty-source-plan")
         if args.observatory_snapshot or args.observatory_comparison:
             raise ValueError("conflicting-inputs")
@@ -497,6 +515,10 @@ def main():
                 args.source_commit, args.observed_at, args.input_plan_sha256)
         if bool(args.work_capture) != args.collect_work or (args.work_runtime is not None and not args.collect_work):
             raise ValueError("work-selection")
+        if args.native_health_report is not None and args.native_health_selection is None:
+            raise ValueError("native-health-selection")
+        if args.native_health_selection is not None:
+            module("relay_sources_native_selection", "repository_native_health_build.py").selection(args)
         if args.collect_releases:
             if not re.fullmatch(r"[0-9a-f]{40}", args.generator_commit):
                 raise ValueError("generator-boundary")
@@ -516,7 +538,7 @@ def main():
             args.known_external_decisions, "true" if args.collect_adrs else "false")
         needs_shared_runtime = (args.collect_adrs or args.collect_roadmap or args.collect_journey or args.collect_dependencies
             or args.collect_work and args.work_runtime is None or args.collect_health and args.health_runtime is None
-            or args.collect_releases and args.release_runtime is None)
+            or args.collect_releases and args.release_runtime is None or args.native_health_selection is not None)
         if args.runtime is None and needs_shared_runtime:
             stage = "acquisition"
             acquisition = module("relay_sources_acquisition", "prepare_repository_adr_build.py")
@@ -554,7 +576,7 @@ def main():
         print(f"Source build: {stage}: denied", file=sys.stderr)
         if target is not None:
             try:
-                write_failure(target, stage, getattr(args, "active_source", None))
+                write_failure(target, stage, getattr(args, "active_source", None), getattr(args, "source_diagnostic", None))
             except Exception:
                 pass
         return 2

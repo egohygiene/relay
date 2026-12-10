@@ -47,11 +47,18 @@ def apply(args):
         and path.is_file() and path.stat().st_size <= 65536)
     content = path.read_bytes()
     plan = json.loads(content, object_pairs_hook=pairs, parse_constant=lambda _value: require(False))
-    require(isinstance(plan, dict) and set(plan) <= {"schema", "work", "health", "releases"}
-        and plan.get("schema") == SCHEMA and bool(set(plan) & {"work", "health", "releases"}))
+    require(isinstance(plan, dict) and set(plan) <= {"schema", "work", "health", "native_health", "releases"}
+        and plan.get("schema") == SCHEMA and bool(set(plan) & {"work", "health", "native_health", "releases"}))
     root = getattr(args, "capture_root", None) or args.repository_root
     root = root.absolute()
     require(root.is_dir() and not any(part.is_symlink() for part in (root, *root.parents)))
+    if "native_health" in plan:
+        native = plan["native_health"]
+        require(isinstance(native, dict) and set(native) == {"selection", "report"}
+            and getattr(args, "native_health_selection", None) is None
+            and getattr(args, "native_health_report", None) is None)
+        args.native_health_selection = root / relative(native["selection"])
+        args.native_health_report = root / relative(native["report"]) if native["report"] is not None else None
     if "work" in plan:
         work = plan["work"]
         require(isinstance(work, dict) and set(work) == {"provider_evidence", "maximum_age_seconds"}
