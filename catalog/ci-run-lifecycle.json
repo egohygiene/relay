@@ -43,6 +43,7 @@
     "missing_failure_evidence": "unavailable-not-success"
   },
   "workflows": [
+    {"id": "intelligence-cohort", "path": ".github/workflows/intelligence-cohort.yml", "class": "evidence-preserving-check"},
     {"id": "egolint-native", "path": ".github/workflows/egolint-native.yml", "class": "supersedable-check"},
     {"id": "repository-architecture-dogfood", "path": ".github/workflows/repository-architecture-dogfood.yml", "class": "supersedable-check"},
     {"id": "repository-architecture-validation", "path": ".github/workflows/repository-architecture-validation.yml", "class": "supersedable-check"},

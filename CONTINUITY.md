@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-10T05:30:00Z'
+  updated_at: '2026-12-12T23:05:49Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -60,35 +60,31 @@ work:
     depends_on: []
 state:
   base:
-    revision: 05bf31cc932213143fbaa8ba000c78832e8c479d
+    revision: 890de741143087105e7b27a6497a4c3e1a40d688
     ref: refs/heads/main
-    verified_at: '2026-12-10T05:30:00Z'
+    verified_at: '2026-12-12T23:05:49Z'
   candidate:
     branch: feat/153-next-cohort-source-20261210
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/relay#217
+      url: https://github.com/egohygiene/relay/pull/217
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-10T05:30:00Z'
-    default_branch_revision: 05bf31cc932213143fbaa8ba000c78832e8c479d
+    observed_at: '2026-12-12T23:05:49Z'
+    default_branch_revision: 890de741143087105e7b27a6497a4c3e1a40d688
     issue_state: open
-    pull_request_state: not-applicable
-    notes: Main and issue153 were rechecked; consumer drafts Hygiene132, Holon113 and Relay216 exist separately.
-      This fixture candidate has no PR at checkpoint time and claims no new hosted artifact or publication.
-  parallel_changes:
-  - provider: github
-    id: egohygiene/relay#215
-    url: https://github.com/egohygiene/relay/pull/215
-  - provider: github
-    id: egohygiene/relay#216
-    url: https://github.com/egohygiene/relay/pull/216
-  - provider: github
-    id: egohygiene/pace#31
-    url: https://github.com/egohygiene/pace/issues/31
+    pull_request_state: open
+    notes: 'Current main 890de741143087105e7b27a6497a4c3e1a40d688 and issue state were refreshed. Merged foundations:
+      Relay215,Relay218,Relay219,Relay216. This candidate reconciles only the operational checkpoint; original
+      qualified source e81d97bf69ef3ba3dbd45a486b870194aa2daed0 and its owner/runtime bytes are retained. No
+      new hosted artifact, deployment, release or human disposition is inferred.'
+  parallel_changes: []
 review:
   status: partial
-  reviewed_at: '2026-12-10T05:30:00Z'
+  reviewed_at: '2026-12-12T23:05:49Z'
   reviewed_by: Codex
   evidence:
   - command: Six focused next-cohort plan/native regression methods with retained real sources and pinned runtime
@@ -109,6 +105,13 @@ review:
     outcome: not-run
     observed_at: '2026-12-10T05:30:00Z'
     notes: These require separately reviewed consumer/source selections; no local replay upgrades their acceptance.
+  - command: Exact-main integration, unchanged production-tree comparison, pinned strict continuity schema and
+      whitespace check
+    outcome: passed
+    observed_at: '2026-12-12T23:05:49Z'
+    notes: Only CONTINUITY conflicted. Incoming production source bytes match already-qualified main exactly;
+      candidate-owned workflow/catalog bytes are retained. Upstream nonconflicting tests/docs are retained.
+      Existing domain evidence is historical, not rerun or retimed.
   environment_limitations:
   - Local six-source normalization is publication-denied and distinct from the artifact-backed production model.
   - Hygiene/Holon/Relay source evidence retains its actual collection time and stale intent/dependency states.
@@ -144,7 +147,7 @@ Prepare the next public fleet source cohort without upgrading local evidence int
 
 ## State snapshot
 
-Main05bf and open153 were verified at05:30Z. Drafts Hygiene132, Holon113 and Relay216 prepare source/seed producers. This separate fixture has no PR at checkpoint time; its containing revision remains null.
+Current main `890de741143087105e7b27a6497a4c3e1a40d688` was refreshed at `2026-12-12T23:05:49Z`. User-authorized integration follows Relay215,Relay218,Relay219,Relay216. This candidate retains qualified source `e81d97bf69ef3ba3dbd45a486b870194aa2daed0`; its containing revision is null and PR#217 is open at this observation. Build, artifact, publication and human-review boundaries remain independent.
 
 ## Completed and material changes
 
@@ -164,7 +167,7 @@ Review the three source producer drafts and their source holds. After integratio
 
 ## Parallel changes and reconciliation
 
-Relay215 qualifies existing Roadmap interfaces; Relay216 prepares its own native consumer. Native Health/composition work is independent. Reconcile their operational checkpoints before later merges without concatenating histories.
+Merged foundations: Relay215,Relay218,Relay219,Relay216. Known remaining integration peers: . The checkpoint was reconciled by the candidate objective and current immutable main; earlier qualification receipts remain unchanged. Preserve unrelated code and separately authored semantic intent.
 
 ## Privacy and redaction
 

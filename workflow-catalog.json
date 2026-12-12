@@ -18,6 +18,46 @@
   },
   "workflows": [
     {
+      "id": "intelligence-cohort",
+      "path": ".github/workflows/intelligence-cohort.yml",
+      "owner": "egohygiene/relay",
+      "purpose": "Manually capture and normalize Relay public sources, build the existing native dashboard and retain first-seed snapshot evidence without publication.",
+      "audience": "internal",
+      "status": "experimental",
+      "triggers": [
+        "workflow_dispatch"
+      ],
+      "permissions": {
+        "contents": "read",
+        "actions": "read",
+        "issues": "read",
+        "pull-requests": "read",
+        "checks": "read"
+      },
+      "timeout_minutes": 30,
+      "concurrency": {
+        "group": "native-intelligence-evidence-${{ github.repository }}-${{ github.ref }}",
+        "cancel_in_progress": false
+      },
+      "failure_semantics": {
+        "mode": "fail-closed",
+        "partial_success": false,
+        "retry": "fresh-run",
+        "description": "Capture, intake, native admission, snapshot retention or dashboard upload failure fails this ordinary-artifact run. Preserve the bounded producer receipt when available; no Pages deployment or approval follows. Invalid opted-in Roadmap fails closed."
+      },
+      "inputs": [
+        {
+          "name": "collect-roadmap",
+          "type": "boolean",
+          "required": true,
+          "default": false,
+          "description": "Explicit canonical Roadmap opt-in; invalid source fails closed rather than becoming empty."
+        }
+      ],
+      "outputs": [],
+      "consumer_ref": null
+    },
+    {
       "id": "egolint-native",
       "path": ".github/workflows/egolint-native.yml",
       "owner": "egohygiene/relay",

@@ -220,3 +220,49 @@ deployment and canonical source repair remain separately owned.
 ADR not required for this checkpoint: it implements the existing ADR-0007/010
 ownership boundary, adds only a local review seam, and explicitly defers the
 upstream compatibility decision instead of creating a competing read model.
+
+## Current alpha.2 native acceptance — 2026-12-10
+
+The historical review profile above and its publication-denied lock are
+unchanged. The existing
+[source-plan adapter](repository-source-composition.md) already selects the
+ADR alpha.2 runtime with Hygiene `639a003`, EgoLint `d917ea5` and Observatory
+`f411b83`. Use that supported path for native Roadmap builds; do not extract a
+candidate from a review envelope or repin the old profile implicitly.
+
+[The native acceptance record](evidence/roadmap-source-native-2026-12-10.json)
+qualifies actual `.github` source `21a5c3a` at the explicit
+`2026-12-10T05:03:47Z` observation boundary. Its exact captured ROADMAP has five
+stable steps, original states, outcomes, criteria and immutable source links.
+The September 25 intent remains stale while Roadmap collection is current and
+complete. All eight other domains remain uncollected. Issue references never
+become fabricated issue records or a complete provider inventory.
+
+Six focused source tests execute the actual owner validators and normalizer
+without skips, including cross-checkout/dirty-file replay, public/source/runtime
+denials, receipt binding and stale-candidate removal after failure. To reproduce,
+use the existing pinned Python requirements and prepared ADR runtime:
+
+```sh
+RELAY_ADR_RUNTIME=/trusted/adr-runtime \
+RELAY_ROADMAP_SOURCE_REPOSITORY=/public-git-containing-21a5c3a \
+python3 -B -I -m unittest discover --start-directory tests \
+  --pattern test_repository_roadmap_source.py --verbose
+```
+
+The repository input must actually contain the fixture's full immutable Git
+revision; the test verifies its ROADMAP bytes against the retained SHA256 and
+Git blob identity. Missing runtime/source selections are explicit skips, not
+native acceptance. No new acquisition path is introduced.
+
+The separate strategy join source `.github@5a3ffa4` also collects its exact five
+steps with stale September intent at `2026-12-10T05:09:53Z`. Its snapshot/receipt
+digests are retained in the record for the organization initiative adapter;
+this does not promote strategic or human approval states.
+
+Real Holon `7de109e` and Relay `05bf31c` source findings remain denied by their
+owning validator. Their undeclared dependency references and ready/incomplete
+dependency respectively require reviewed canonical-source reconciliation. This
+acceptance pass does not rewrite them, weaken the gates or make every consumer
+roadmap publishable. Hosted workflow/artifact and consumer-owned live acceptance
+under #113 and the adoption campaigns remain separate.

@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://egohygiene.github.io/relay/contracts/native-health-selection.v1.schema.json",
+  "title": "Explicit source-bound native report selection",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "repository",
+    "source_commit",
+    "source_tree",
+    "producer_revision",
+    "capture_state",
+    "maximum_age_seconds",
+    "expected_report_sha256",
+    "expected_policy_sha256",
+    "expected_executable_sha256"
+  ],
+  "properties": {
+    "schema": {
+      "const": "egohygiene.relay.native-health-selection/v1"
+    },
+    "repository": {
+      "type": "string",
+      "pattern": "^egohygiene/(?:\\.github|[a-z0-9][a-z0-9.-]*)$"
+    },
+    "source_commit": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "source_tree": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "producer_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "capture_state": {
+      "enum": [
+        "observed",
+        "missing",
+        "unavailable",
+        "failed",
+        "cancelled",
+        "skipped"
+      ]
+    },
+    "maximum_age_seconds": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2678400
+    },
+    "expected_report_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expected_policy_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "expected_executable_sha256": {
+      "anyOf": [
+        {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "capture_state": {
+            "const": "observed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "expected_report_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "expected_policy_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "expected_executable_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "expected_report_sha256": {
+            "type": "null"
+          },
+          "expected_policy_sha256": {
+            "type": "null"
+          },
+          "expected_executable_sha256": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}
