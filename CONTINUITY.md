@@ -7,20 +7,20 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-10T05:17:00Z'
+  updated_at: '2026-12-12T22:56:05Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Qualify the existing canonical roadmap collector and native build interfaces with real immutable
-    sources.
+  purpose: Admit source-bound canonical native EgoLint reports into the existing independent Health facets.
   includes:
-  - Real alpha.2 source projection, independent source-intent freshness and per-domain coverage.
-  - Native local action stages, public interface denial parity and cross-checkout deterministic bundles.
+  - Exact native producer/report contract, independent caller source/policy/executable selection and public
+    admission.
+  - Bounded retained receipt, existing execution/findings facets and actual Linux canaries.
   excludes:
-  - Hosted scheduling, artifact delivery, publication and full parent acceptance.
-  - New collector pipelines, semantic policy, human source approval or contract repins.
+  - No legacy normalized-report replacement, source-builder implementation or universal Health score.
+  - No hosted artifact attestation, consumer publication, new registry, human approval or parent closure.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -33,28 +33,27 @@ scope:
   - SYSTEM.md
   - DECISIONS.md
   - ROADMAP.md
-  - docs/repository-roadmap-collector.md
-  - docs/repository-source-composition.md
-  - docs/evidence/roadmap-source-native-2026-12-10.json
-  - docs/evidence/roadmap-build-native-2026-12-10.json
-  - tests/test_repository_roadmap_source.py
-  - tests/test_repository_roadmap_workflow.py
+  - actions/repository-intelligence/contracts/native-health-report.v1.lock.json
+  - actions/repository-intelligence/scripts/collect_native_health_report.py
+  - actions/repository-intelligence/schemas/native-health-admission.v1.schema.json
+  - docs/native-health-report-adapter.md
+  - docs/evidence/native-health-adapter-2026-12-10.json
+  - tests/test_native_health_report.py
 work:
-  objective: Qualify the existing canonical roadmap collector and native build interfaces with real immutable
-    sources.
+  objective: Admit source-bound canonical native EgoLint reports into the existing independent Health facets.
   success_conditions:
-  - Collect actual canonical source with exact locked validators and stable IDs.
-  - Keep stale source intent separate from current collection and unselected domains uncollected.
-  - Prove the unchanged local/composite/reusable interface and complete portable native bundles.
+  - Reject dirty, mixed, unbound or independently mismatched native reports without disclosing raw content.
+  - Preserve native execution, findings, adoption and original clocks separately under partial inventory coverage.
+  - Revalidate closed retained results without executing producers or importing third-party dependencies.
   active_issue:
     provider: github
-    id: egohygiene/relay#112
-    url: https://github.com/egohygiene/relay/issues/112
+    id: egohygiene/relay#150
+    url: https://github.com/egohygiene/relay/issues/150
   next:
     kind: issue
     id: egohygiene/relay#151
-    description: Review the qualified foundation and integrate the separately selected source-bound native Health
-      adapter through the existing composer.
+    description: Review this adapter and the separately qualified existing-source composer extension, then select
+      actual consumer artifact adoption.
     readiness: ready
     references:
     - https://github.com/egohygiene/relay/issues/151
@@ -62,57 +61,76 @@ work:
     depends_on: []
 state:
   base:
-    revision: 05bf31cc932213143fbaa8ba000c78832e8c479d
+    revision: 63359d63b408c89f96fe3db856570daedbb17809
     ref: refs/heads/main
-    verified_at: '2026-12-10T05:17:00Z'
+    verified_at: '2026-12-12T22:56:05Z'
   candidate:
-    branch: feat/112-113-roadmap-acceptance-20261210
+    branch: feat/150-health-report-adapter-20261210
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/relay#218
+      url: https://github.com/egohygiene/relay/pull/218
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-10T05:17:00Z'
-    default_branch_revision: 05bf31cc932213143fbaa8ba000c78832e8c479d
+    observed_at: '2026-12-12T22:56:05Z'
+    default_branch_revision: 63359d63b408c89f96fe3db856570daedbb17809
     issue_state: open
-    pull_request_state: not-applicable
-    notes: Provider main and open issues112/113 were rechecked; no open Relay PR was observed before this draft.
-      Both checkpoints retain later hosted/consumer acceptance. Earlier native lint chain is merged.
+    pull_request_state: open
+    notes: 'Explicit user authorization covers integration. Current main 63359d63b408c89f96fe3db856570daedbb17809
+      and issue state were refreshed. Merged foundations: Relay215. This candidate reconciles only the operational
+      checkpoint; original qualified source 9750e329c93e03670294310be81dd55c1161ce9f and its owner/runtime bytes
+      are retained. No new hosted artifact, deployment, release or human disposition is inferred.'
   parallel_changes:
   - provider: github
-    id: egohygiene/relay#150
-    url: https://github.com/egohygiene/relay/issues/150
+    id: egohygiene/relay#216
+    url: https://github.com/egohygiene/relay/pull/216
   - provider: github
-    id: egohygiene/relay#151
-    url: https://github.com/egohygiene/relay/issues/151
+    id: egohygiene/relay#217
+    url: https://github.com/egohygiene/relay/pull/217
+  - provider: github
+    id: egohygiene/relay#219
+    url: https://github.com/egohygiene/relay/pull/219
 review:
   status: partial
-  reviewed_at: '2026-12-10T05:17:00Z'
+  reviewed_at: '2026-12-12T22:56:05Z'
   reviewed_by: Codex
   evidence:
-  - command: Pinned runtime native roadmap source and workflow unittest modules
+  - command: Fourteen focused native report controls and25 existing Health renderer tests
     outcome: passed
-    observed_at: '2026-12-10T05:17:00Z'
-    notes: Eight focused methods pass without skips; actual immutable .github source, mixed/private/runtime
-      denial, stale intent and failure cleanup are covered.
-  - command: Actual eight checked-in action Bash stages in two different checkout paths plus no-snapshot build
+    observed_at: '2026-12-10T05:47:08Z'
+    notes: Public poison/path/hash exclusion, source/tree/policy/executable mismatches, stale/future/skipped/failure
+      states, captured-byte replay, schema/stdlib tampering and unchanged Health semantics.
+  - command: Actual f26 native executable on exact current EgoLint/Mantle sources; common alpha.2 normalization
+      and Health rendering
     outcome: passed
-    observed_at: '2026-12-10T05:17:00Z'
-    notes: All33 output files and native source receipt bytes match; original source/index preserved. Missing-input
-      build retains unavailable roadmap without a native receipt.
-  - command: Strict a725 continuity schema with real formats, three negative controls, twelve sections and budgets
+    observed_at: '2026-12-10T05:27:06Z'
+    notes: EgoLintc1c observe0/clean0; Mantle9b2 observe0/enforce1 retain222findings and samepolicy. Original
+      source/tree/clean/index and generation clocks preserved; score remains null. Matching findings fragment
+      is not full-page byte identity.
+  - command: Strict a725 continuity formats/three negative controls/twelve headings/budgets and diff whitespace
     outcome: passed
-    observed_at: '2026-12-10T05:17:00Z'
-    notes: Validated immediately before draft creation.
-  - command: Hosted reusable scheduling, provider artifact delivery, deployment and full Relay suite
+    observed_at: '2026-12-10T05:47:08Z'
+    notes: Pre-PR checkpoint validation.
+  - command: Hosted producer collection/upload, full fault matrix, matching Empathy regression, broad CI and
+      live publication
     outcome: not-run
-    observed_at: '2026-12-10T05:17:00Z'
-    notes: These distinct gates are outside this bounded unchanged-executable acceptance slice; historical broader
-      failures are not relabelled passing.
+    observed_at: '2026-12-10T05:47:08Z'
+    notes: These remain separate owner/consumer acceptance; local source/canary evidence is not provider attestation.
+  - command: Exact-main integration, unchanged production-tree comparison, pinned strict continuity schema and
+      whitespace check
+    outcome: passed
+    observed_at: '2026-12-12T22:56:05Z'
+    notes: Only CONTINUITY conflicted. All action/workflow/collector/contract/owner/runtime source bytes match
+      the qualified candidate; upstream nonconflicting tests/docs are retained. Existing domain evidence is
+      historical, not rerun or retimed.
   environment_limitations:
-  - Actual local Linux action Bash is not hosted Actions scheduling.
-  - Source intent remains stale; provider domains remain uncollected.
-  - No source roadmap approval, publication, release or full product acceptance is inferred.
+  - Linux native debugbinary665032db differs from historical release86896a31; no binary identity or other-platform
+    claim.
+  - Two checksum-locked missing crates were fetched before the successful locked offline build using existing
+    caches.
+  - Legacy Health lock and OSV/MegaLinter/Scorecard admission remain byte-identical.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -132,48 +150,48 @@ privacy:
 
 ## Purpose and precedence
 
-User/runtime instructions, scoped rules, live state and canonical owners precede this dated checkpoint. Relay qualifies orchestration; sibling owners retain semantics.
+Use canonical EgoLint native reports through the existing Health model. User/runtime instructions, scoped rules, live state and exact owner contracts precede this checkpoint.
 
 ## Resume protocol
 
-Read the current collector/composition guides, two dated receipts and focused tests. Refresh provider main and PR state before integration.
+Read the adapter, explicit profile lock, closed schema and dated canary receipt. Recheck current provider state and independently authenticate caller selections before actual artifact adoption.
 
 ## Current objective and success conditions
 
-Qualify the existing canonical roadmap collector and native build interfaces with real immutable sources.
+Admit source-bound canonical native EgoLint reports into the existing independent Health facets.
 
 ## State snapshot
 
-Main05bf and open112/113 were verified at05:17Z. This candidate is review-ready with no PR at checkpoint time; its containing revision is null. It changes tests, fixtures and qualification documentation only.
+Current main `63359d63b408c89f96fe3db856570daedbb17809` was refreshed at `2026-12-12T22:56:05Z`. User-authorized integration follows Relay215. This candidate retains qualified source `9750e329c93e03670294310be81dd55c1161ce9f`; its containing revision is null and PR#218 is open at this observation. Build, artifact, publication and human-review boundaries remain independent.
 
 ## Completed and material changes
 
-A hash-bound actual .github ROADMAP fixture and native alpha.2 regression controls qualify existing source collection. The second checkpoint proves public-interface denial parity and two complete33-file native bundles. No executable action/workflow/collector, owner pin, catalog or publication gate changes.
+Adds one explicit native report bridge and unchanged canonical report schema capsule. Public30 admission precedes report inspection; source/tree/clean/policy/executable selections are checked independently. Two existing Health facets retain adoption metadata and partial inventory. Legacy lock and summary adapters remain unchanged.
 
 ## Validation and review evidence
 
-Eight focused methods pass without skips. Actual eight-stage action builds match all bytes across checkouts; no-snapshot compatibility remains explicitly unavailable. Dated receipts preserve exact source, runtime, clocks and bundle hashes. Strict continuity validation passes.
+Fourteen new controls plus25 existing Health renderer checks pass. Actual EgoLint/Mantle native source canaries preserve source/index and reports; Mantle observe0/enforce1 retain222 findings. Common normalization and rendered findings posture pass, with null score and original clocks. Strict continuity checks pass.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Hosted scheduling/artifacts, consumer publication and broad acceptance remain separate. Akashic source readiness requires its own source proposal. Existing historical global-suite/catalog debt was not rerun or erased.
+Hosted collection/artifacts, matching Empathy regression, full fault matrix, broad CI, publication and other platforms remain unqualified. The adapter does not sign or authenticate a hosted producer from report claims. Local source-builder integration belongs151.
 
 ## Next dependency-ready work
 
-Review this foundation, then connect issue150 native Health through issue151 existing canonical graph composer. Preserve all nine independent coverage claims and normalize once.
+Review this adapter with the151 canonical source-plan extension. Retain exact original producer inputs and separately qualify actual consumer artifact delivery and deployment.
 
 ## Parallel changes and reconciliation
 
-The native Health and composition slices are being prepared independently. Reconcile their root handoffs semantically when stacking; do not copy their changes or claim their acceptance here.
+Merged foundations: Relay215. Known remaining integration peers: 216,217,219. The checkpoint was reconciled by the candidate objective and current immutable main; earlier qualification receipts remain unchanged. Preserve unrelated code and separately authored semantic intent.
 
 ## Privacy and redaction
 
-Only public source identities, admitted structured fixture content and hashes enter source. Raw captures, signed URLs, credentials and private staging paths are excluded.
+Raw finding prose, paths, configuration sources, actor strings, process logs and signed URLs remain outside public projections/source. Only admitted public identities, finite metadata and retained integrity hashes enter the receipt.
 
 ## Handoff update protocol
 
-After project checks, recheck target/main and candidate diff. Refresh this operational snapshot before PR changes and validate pinned schema, real formats, headings and budgets.
+Recheck mutable provider facts immediately before PR changes. Validate exact closed contracts, real date-time/URI formats, three negative controls, twelve headings and fixed budgets after domain checks.
 
 ## Compaction and supersession
 
-Git and issues112/113 preserve history. Replace this checkpoint for the next authorized candidate; do not close later hosted or parent acceptance from these local proofs.
+Git, issue150 and the bounded receipt preserve history. Replace this operational checkpoint for the next candidate; native local qualification does not close the broader Health or publication campaign.
