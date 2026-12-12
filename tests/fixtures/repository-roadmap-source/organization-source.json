@@ -1,0 +1,21 @@
+{
+  "repository": "egohygiene/.github",
+  "revision": "21a5c3aed294ca93b6320d78969ca1872528e7f1",
+  "path": "ROADMAP.md",
+  "url": "https://github.com/egohygiene/.github/blob/21a5c3aed294ca93b6320d78969ca1872528e7f1/ROADMAP.md",
+  "git_blob_sha1": "04b6856e1cb5adff07a61f8b8f0697cf54495a8a",
+  "sha256": "7c52a96cd8b082dc854890c8922aa018c8995ea14534be2b74e064549aa6f0ac",
+  "size_bytes": 12430,
+  "visibility": "public",
+  "visibility_evidence": "GitHub repository API private=false and visibility=public verified2026-12-10 before local collection; no issue/provider inventory was collected.",
+  "source_manifest_updated": "2026-09-25",
+  "observed_at": "2026-12-10T05:03:47Z",
+  "selected_step_ids": [
+    "ORG-Q01",
+    "ORG-Q02",
+    "ORG-Q03",
+    "ORG-Q04",
+    "ORG-Q05"
+  ],
+  "scope": "Exact canonical source capture for current native alpha.2 roadmap tests; historical declared intent remains separate from current issue/provider acceptance."
+}
