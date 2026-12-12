@@ -105,13 +105,15 @@ review:
     outcome: not-run
     observed_at: '2026-12-10T05:30:00Z'
     notes: These require separately reviewed consumer/source selections; no local replay upgrades their acceptance.
-  - command: Exact-main integration, unchanged production-tree comparison, pinned strict continuity schema and
-      whitespace check
+  - command: Exact-main integration, production closure, strict continuity and current-main source-delta whitespace
+      checks
     outcome: passed
     observed_at: '2026-12-12T23:05:49Z'
     notes: Only CONTINUITY conflicted. Incoming production source bytes match already-qualified main exactly;
       candidate-owned workflow/catalog bytes are retained. Upstream nonconflicting tests/docs are retained.
-      Existing domain evidence is historical, not rerun or retimed.
+      Existing domain evidence is historical, not rerun or retimed. Whole incoming-tree whitespace also reported
+      three inherited blank context lines in the unchanged unapplied review patch; those bytes are retained
+      and the new delta against current main passes.
   environment_limitations:
   - Local six-source normalization is publication-denied and distinct from the artifact-backed production model.
   - Hygiene/Holon/Relay source evidence retains its actual collection time and stale intent/dependency states.
@@ -167,7 +169,7 @@ Review the three source producer drafts and their source holds. After integratio
 
 ## Parallel changes and reconciliation
 
-Merged foundations: Relay215,Relay218,Relay219,Relay216. Known remaining integration peers: . The checkpoint was reconciled by the candidate objective and current immutable main; earlier qualification receipts remain unchanged. Preserve unrelated code and separately authored semantic intent.
+Merged foundations: Relay215,Relay218,Relay219,Relay216. No additional selected Relay integration peer remains; the external cohort and hosted acceptance still belong to their owning issues. The checkpoint was reconciled by the candidate objective and current immutable main; earlier qualification receipts remain unchanged. Preserve unrelated code and separately authored semantic intent.
 
 ## Privacy and redaction
 
