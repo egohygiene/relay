@@ -230,3 +230,13 @@ branch.
 Start with the [read-only caller](../../examples/workflows/stale-pull-requests.md),
 review the bounded plan, and grant write authority only when warnings or closure
 are intentionally enabled.
+
+## Relay native adoption cohort
+
+`intelligence-cohort.yml` is Relay's own manual public-main source/seed caller,
+not a reusable publisher. It selects bounded public capture, native Journey,
+Dependencies and Search at an immutable Relay source, then retains ordinary
+snapshot/dashboard artifacts. Roadmap defaults false while its authored readiness
+contradiction is under explicit review. It has no Pages/OIDC/write scope or
+scheduled trigger; evidence-preserving concurrency keeps independent manual
+receipts intact. See [the source handoff](../../docs/intelligence/native-adoption.md).
