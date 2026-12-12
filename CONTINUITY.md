@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-10T05:51:51Z'
+  updated_at: '2026-12-12T22:58:12Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -66,39 +66,38 @@ work:
     depends_on: []
 state:
   base:
-    revision: 9750e329c93e03670294310be81dd55c1161ce9f
-    ref: refs/heads/feat/150-health-report-adapter-20261210
-    verified_at: '2026-12-10T05:51:51Z'
+    revision: d2ea03ba1539525cd1f7cc8e24c81155d273c1e6
+    ref: refs/heads/main
+    verified_at: '2026-12-12T22:58:12Z'
   candidate:
     branch: feat/151-source-composition-20261210
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/relay#219
+      url: https://github.com/egohygiene/relay/pull/219
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-10T05:51:51Z'
-    default_branch_revision: 05bf31cc932213143fbaa8ba000c78832e8c479d
+    observed_at: '2026-12-12T22:58:12Z'
+    default_branch_revision: d2ea03ba1539525cd1f7cc8e24c81155d273c1e6
     issue_state: open
-    pull_request_state: not-applicable
-    notes: Main05bf and parent draft218/head9750 were rechecked. This source slice is stacked on218, not represented
-      as merged main. Functional a340 qualifies Identity;27a adds the exact locked Hygiene URL correction. Later
-      merge/docs/tests leave their production code closure byte-identical.
+    pull_request_state: open
+    notes: 'Explicit user authorization covers integration. Current main d2ea03ba1539525cd1f7cc8e24c81155d273c1e6
+      and issue state were refreshed. Merged foundations: Relay215,Relay218. This candidate reconciles only
+      the operational checkpoint; original qualified source 252367ffe95979c4418a24c2b776895f5d385b65 and its
+      owner/runtime bytes are retained. No new hosted artifact, deployment, release or human disposition is
+      inferred.'
   parallel_changes:
-  - provider: github
-    id: egohygiene/relay#215
-    url: https://github.com/egohygiene/relay/pull/215
   - provider: github
     id: egohygiene/relay#216
     url: https://github.com/egohygiene/relay/pull/216
   - provider: github
     id: egohygiene/relay#217
     url: https://github.com/egohygiene/relay/pull/217
-  - provider: github
-    id: egohygiene/relay#218
-    url: https://github.com/egohygiene/relay/pull/218
 review:
   status: partial
-  reviewed_at: '2026-12-10T05:51:51Z'
+  reviewed_at: '2026-12-12T22:58:12Z'
   reviewed_by: Codex
   evidence:
   - command: 19native adapter/source-plan,7composition/coverage and1exact-owner guard methods
@@ -129,6 +128,13 @@ review:
     outcome: not-run
     observed_at: '2026-12-10T05:51:51Z'
     notes: Separate acceptance gates; no local snapshot or report mints provider/deployment identity.
+  - command: Exact-main integration, unchanged production-tree comparison, pinned strict continuity schema and
+      whitespace check
+    outcome: passed
+    observed_at: '2026-12-12T22:58:12Z'
+    notes: Only CONTINUITY conflicted. All action/workflow/collector/contract/owner/runtime source bytes match
+      the qualified candidate; upstream nonconflicting tests/docs are retained. Existing domain evidence is
+      historical, not rerun or retimed.
   environment_limitations:
   - Direct native reports8MiB; existing same-run capture artifact1MiB perinput remains unchanged.
   - Actual source clocks are retained separately from collection/candidate documentation times.
@@ -165,7 +171,7 @@ Compose selected native Health with canonical Decisions and Roadmap through the 
 
 ## State snapshot
 
-The target is parent draft218 at9750; default main remains05bf. This containing candidate has no self SHA or PR at checkpoint time. Actual a340Identity and27aHygiene proofs stay immutable and inspectable; later documentation merge preserves their production closure.
+Current main `d2ea03ba1539525cd1f7cc8e24c81155d273c1e6` was refreshed at `2026-12-12T22:58:12Z`. User-authorized integration follows Relay215,Relay218. This candidate retains qualified source `252367ffe95979c4418a24c2b776895f5d385b65`; its containing revision is null and PR#219 is open at this observation. Build, artifact, publication and human-review boundaries remain independent.
 
 ## Completed and material changes
 
@@ -185,7 +191,7 @@ Review218 and this dependent source slice, then promote exact compatible owner p
 
 ## Parallel changes and reconciliation
 
-215qualifies existing Roadmap interfaces,216prepares Relay consumer and217the next-cohort fixture. Parent218owns native admission. Its checkpoint was merged semantically before refreshing this151objective; do not concatenate stale histories when retargeting later.
+Merged foundations: Relay215,Relay218. Known remaining integration peers: 216,217. The checkpoint was reconciled by the candidate objective and current immutable main; earlier qualification receipts remain unchanged. Preserve unrelated code and separately authored semantic intent.
 
 ## Privacy and redaction
 

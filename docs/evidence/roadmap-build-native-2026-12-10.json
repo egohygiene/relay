@@ -1,0 +1,45 @@
+{
+  "action_sha256": "7b26e750e897a8c85ab6b57b8f991b2963ce5860d406143532e635128f174b75",
+  "actual_checked_in_Bash_stages": 8,
+  "generator_revision": "05bf31cc932213143fbaa8ba000c78832e8c479d",
+  "issue": "https://github.com/egohygiene/relay/issues/113",
+  "limits": [
+    "Exact authored action Bash executed locally, not GitHub Actions scheduling, provider artifact upload or hosted reusable-workflow acceptance.",
+    "No new pipeline, executable product code, owner/resource pin, permission, event, job, contract or publisher changed.",
+    "Source intent remains stale and provider domains remain uncollected; this is not a currently refreshed roadmap or issue/organization health claim.",
+    "Consumer-owned route composition, live canaries and release/parent acceptance remain separate."
+  ],
+  "no_snapshot_compatibility": {
+    "actual_checked_in_Bash_stages": 8,
+    "manifest_sha256": "db85be60daefa7ee225003dd52ea8348fffbe5b0ac176bec691f91d18b6c7612",
+    "native_receipt_absent": true,
+    "roadmap": "Observatory roadmap unavailable"
+  },
+  "portable_complete_bundle": {
+    "all_bytes_equal_across_differently_named_checkouts": true,
+    "bundle_digest": "sha256:5048787a998378ea857addf9d73024a4389e784a77c08aa8b8c97b86dfe4c1fe",
+    "bytes": 648457,
+    "files": 33,
+    "manifest_sha256": "b1ec9897766c4c78c21b5c200fdd112154b3a09681e1563a8f602f98370fb402",
+    "source_pair_and_receipt_bytes_equal": true,
+    "tracked_source_and_index_preserved": true
+  },
+  "schema": "egohygiene.relay.roadmap-build-acceptance/v1",
+  "source": {
+    "commit": "21a5c3aed294ca93b6320d78969ca1872528e7f1",
+    "observed_at": "2026-12-10T05:03:47Z",
+    "repository": "egohygiene/.github"
+  },
+  "status": "local-composite-and-interface-qualified",
+  "unselected_local_artifact_intake": "not-run; this is the supported local native-source path",
+  "workflow_parity": {
+    "checks": [
+      "opt-in false on composite/call/dispatch",
+      "boolean workflow input forwarded to exact called action",
+      "caller executable runtime not admitted by reusable interface",
+      "actual authored Bash rejects nonboolean/conflicting/external/runtime selections"
+    ],
+    "executed_denial_cases": 5,
+    "methods": 2
+  }
+}

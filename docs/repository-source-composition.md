@@ -149,3 +149,44 @@ Hosted scheduling, provider artifact delivery, consumer-owned complete-site
 composition, deployment, rollback and live product acceptance remain separate.
 Keep #112/#113/#151/#101 open where those criteria are still unproven; local
 qualification does not manufacture provider receipts or source approval.
+
+## Native interface acceptance follow-up — 2026-12-10
+
+The earlier static-only checkpoint is historical. The Roadmap-specific proof
+at Relay `05bf31c` has actual local owner/native and composite-action evidence
+recorded in the [source acceptance](evidence/roadmap-source-native-2026-12-10.json)
+and [build acceptance](evidence/roadmap-build-native-2026-12-10.json) records.
+No collector, schema, runtime pin, workflow gate or executable product file needed
+to change for these proofs.
+
+Real `.github@21a5c3a` supplies five canonical steps at the explicit
+`2026-12-10T05:03:47Z` boundary. The standalone source review and production
+source-plan CLI validate through the current ADR alpha.2 runtime. The exact
+checked-in composite action then executes all eight Bash stages, renders the
+real Roadmap, binds the native receipt and passes the full bundle validator.
+Every byte of both 33-file bundles is equal from two differently named Git
+checkouts at identical source/pins/time/inputs. Tracked source and indexes remain
+unchanged. This proves portable local reproduction, not GitHub scheduling or
+artifact/publication acceptance.
+
+A separate no-snapshot build executes the same eight authored stages and keeps
+`Observatory roadmap unavailable`, without a native-source receipt. The opt-in
+does not silently collect for existing callers. New interface tests cover
+matching false defaults and boolean forwarding on workflow-call/manual inputs,
+and execute the real composite preflight's five conflicting-selection denials.
+The workflow still chooses its own trusted runtime; it never accepts a caller's
+executable runtime path.
+
+```sh
+python3 -B -I -m unittest discover --start-directory tests \
+  --pattern test_repository_roadmap_workflow.py --verbose
+```
+
+Roadmap coverage is current/observed while the captured September intent remains
+stale; the other eight domains remain uncollected. The source fixture and its
+hash-bound Git revision are documented in the
+[collector guide](repository-roadmap-collector.md#current-alpha2-native-acceptance--2026-12-10).
+Actual hosted orchestration/upload, matching consumer canaries and live
+publication remain separate. The new tests and local proof do not complete
+#112/#113, the composition continuation #151, final product #101 or fleet rollout
+by themselves.
