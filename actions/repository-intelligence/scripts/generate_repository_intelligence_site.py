@@ -1327,7 +1327,7 @@ def roadmap_body(snapshot: dict[str, Any] | None) -> str:
         )
     return f'''<section class="ri-section ri-section--lead ri-roadmap-intro" aria-labelledby="roadmap-heading">
       <div class="ri-section-heading"><div><span class="ri-eyebrow">Canonical intent</span><h2 id="roadmap-heading">The quest line</h2></div><p>Follow the dependency path, inspect delivery evidence, and return to the exact step in <a href="{escaped(roadmap_url)}">ROADMAP.md</a>.</p></div>
-      <div class="ri-roadmap-metrics" aria-label="Roadmap progress summary"><article><strong>{complete}/{len(steps)}</strong><span>verified complete</span></article><article><strong>{active}</strong><span>active now</span></article><article><strong>{blocked}</strong><span>explicitly blocked</span></article><article><strong>{completed_criteria}/{total_criteria}</strong><span>exit criteria met</span></article></div>
+      <div class="ri-roadmap-metrics" aria-label="Roadmap progress summary"><article><strong>{complete}/{len(steps)}</strong><span>declared complete</span></article><article><strong>{active}</strong><span>active now</span></article><article><strong>{blocked}</strong><span>explicitly blocked</span></article><article><strong>{completed_criteria}/{total_criteria}</strong><span>declared exit criteria met</span></article></div>
       <details class="ri-progress-rules"><summary>How progress is determined</summary><p>Quest state comes from canonical roadmap declarations normalized by Observatory. Exit-criteria completion is the only percentage denominator. Commits and other linked records are evidence, never progress units. Missing, stale, inferred, and unknown evidence remain labelled.</p></details>
     </section>
     <div class="ri-roadmap-layout">

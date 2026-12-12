@@ -1,0 +1,245 @@
+{
+  "actual_canaries": [
+    {
+      "actual_exit": 0,
+      "actual_source_and_index_unchanged": true,
+      "consumer": "egohygiene/egolint",
+      "coverage": {
+        "collection": "partial",
+        "freshness": "current",
+        "observed_at": "2026-12-10T05:24:01Z",
+        "reason": "filtered"
+      },
+      "findings": 0,
+      "generated_at": "2026-12-10T05:24:01Z",
+      "health_execution": "success",
+      "health_findings": "clear",
+      "mode": "observe",
+      "native_status": "clean",
+      "policy_sha256": "a06cc849f35b64c112ce14f7d66a239b25ab40909c5684e10aca2b71eb10fcc3",
+      "report_sha256": "124477a7e033b457aa87adf4e4ec0d615053192d84ac4ed6375b1c4e85546245",
+      "source_commit": "c1c77ad6090bae2e1a74baeebddeb1fce008daf6"
+    },
+    {
+      "actual_exit": 1,
+      "actual_source_and_index_unchanged": true,
+      "consumer": "egohygiene/mantle",
+      "coverage": {
+        "collection": "partial",
+        "freshness": "current",
+        "observed_at": "2026-12-10T05:26:34Z",
+        "reason": "filtered"
+      },
+      "findings": 222,
+      "generated_at": "2026-12-10T05:26:34Z",
+      "health_execution": "success",
+      "health_findings": "findings",
+      "mode": "enforce",
+      "native_status": "findings",
+      "policy_sha256": "ada63e7124a77f916b42f40fce9edf8fb8b370fbb41909079efa37653fb179d7",
+      "report_sha256": "f2e32b4951f81dd2723c0049732118e91b7339828db1e808a52711865f1929d2",
+      "source_commit": "9b2eb5d6206ed45a45f4642bf7c33ae96133e278"
+    },
+    {
+      "actual_exit": 0,
+      "actual_source_and_index_unchanged": true,
+      "consumer": "egohygiene/mantle",
+      "coverage": {
+        "collection": "partial",
+        "freshness": "current",
+        "observed_at": "2026-12-10T05:24:03Z",
+        "reason": "filtered"
+      },
+      "findings": 222,
+      "generated_at": "2026-12-10T05:24:03Z",
+      "health_execution": "success",
+      "health_findings": "findings",
+      "mode": "observe",
+      "native_status": "findings",
+      "policy_sha256": "ada63e7124a77f916b42f40fce9edf8fb8b370fbb41909079efa37653fb179d7",
+      "report_sha256": "53ce72504e989b55eadbdd686fcf478d342b075d8fbefd60d6138f8e6d5cecc6",
+      "source_commit": "9b2eb5d6206ed45a45f4642bf7c33ae96133e278"
+    }
+  ],
+  "base_revision": "05bf31cc932213143fbaa8ba000c78832e8c479d",
+  "binary": {
+    "binary_identity_limit": "This actual debug binary is separately qualified; byte identity with the historical release build is not asserted.",
+    "build": "cargo build --locked --offline --bin egolint",
+    "cache_preparation": "Offline resolution first lacked pulldown-cmark; bounded cargo fetch --locked acquired pulldown-cmark0.13.0 and unicase2.10.0 before the successful offline build. Existing target/dependency cache reused.",
+    "historical_release_binary_sha256": "86896a3154cf7b7396e1c4afdf71fdf8395c5cfcdfb0dccb12822c7f962abfdc",
+    "profile": "debug, incremental disabled, jobs2",
+    "sha256": "665032db2f6bb5fdbda819f507a85a2e4cc76a5d86ad2620559d282ed0bd6485",
+    "toolchain": "Rust1.85.1 Linuxx86_64"
+  },
+  "focused_validation": {
+    "existing_Health_renderer_tests": 25,
+    "failure_controls": [
+      "legacy unbound",
+      "wrong commit",
+      "wrong tree",
+      "dirty",
+      "missing policy",
+      "missing executable",
+      "wrong report hash",
+      "wrong producer",
+      "wrong policy",
+      "wrong executable",
+      "future",
+      "stale",
+      "missing",
+      "unavailable",
+      "failed",
+      "cancelled",
+      "skipped",
+      "partial",
+      "execution error",
+      "symlink",
+      "inconsistent counts",
+      "inconsistent adoption code",
+      "typed receipt mutation"
+    ],
+    "native_adapter_tests": 14,
+    "privacy_controls": "Unknown/private poison inputs excluded before paths/hash inspection; finding prose/config/tool ownership strings cannot change public projection.",
+    "same_capture_different_adapter_checkout": "complete receipt equality passed",
+    "stdlib_portable_receipt": "python -S positive and typed tamper rejection passed"
+  },
+  "functional_revision": "7a4d83dfde007696e7468a8f70c25ec0e1fafc83",
+  "harness_observation": "Initial third-canary precondition treated the already-generated untracked .reports/egolint files as source dirt. It was corrected to the native owner exclusion; original observe captures retained, no source/report relabeling.",
+  "issue": "https://github.com/egohygiene/relay/issues/150",
+  "legacy_interfaces": {
+    "Health_locks_and_legacy_receipts": "unchanged",
+    "health_lock_sha256": "f02406cbaad62a803ac6e67a1ed7c604367f69ebf68365d4cc60cd719ef0c4ee",
+    "legacy_report_summary_producers": [
+      "osv",
+      "megalinter",
+      "scorecard"
+    ],
+    "shared_composer_and_root_continuity": "not edited by this candidate"
+  },
+  "mantle_adoption_comparison": {
+    "HTML_scope": "The existing health_body() fragment hashes match; byte-identical full routed pages, source clocks and provenance are not asserted.",
+    "Health_execution_both": "success",
+    "Health_findings_posture_both": "findings",
+    "canonical_finding_array_sha256": "3b381d569f3d7ab2a3e40f8840d2ce260078eb3b48aa0e6b531bbf752af9607f",
+    "canonical_finding_arrays_equal": true,
+    "effective_policy_digest_equal": true,
+    "enforce_exit": 1,
+    "finding_count_both": 222,
+    "observe_exit": 0,
+    "rendered_Health_body_fragment_equal": true,
+    "same_rendered_findings_posture": true
+  },
+  "normalization_and_Health_render": [
+    {
+      "check_states": {
+        "clear": 1,
+        "success": 1
+      },
+      "coverage": {
+        "collection": "partial",
+        "freshness": "current",
+        "observed_at": "2026-12-10T05:24:01Z",
+        "reason": "filtered"
+      },
+      "full_native_health_render": "passed",
+      "health_html_sha256": "b6d11d2a3ded4069366e948ecca5acedf4dd2792936841fabb25ef4f39b3e8ec",
+      "mode": "observe",
+      "projection_sha256": "792e690e0624398e9ed27f284905961dc5aad1fa576162e30443d6b3a36077fa",
+      "repository": "egohygiene/egolint",
+      "score": null,
+      "snapshot_sha256": "6f29e36fd0e4320854b60c4a75c18c4523ba98a5cb452aefa1a79460b4feb690",
+      "source_clock": "2026-12-10T05:24:01Z",
+      "source_commit": "c1c77ad6090bae2e1a74baeebddeb1fce008daf6",
+      "validation": {
+        "coverage": "valid",
+        "hygiene": "valid",
+        "observatory": "normalized"
+      }
+    },
+    {
+      "check_states": {
+        "findings": 1,
+        "success": 1
+      },
+      "coverage": {
+        "collection": "partial",
+        "freshness": "current",
+        "observed_at": "2026-12-10T05:26:34Z",
+        "reason": "filtered"
+      },
+      "full_native_health_render": "passed",
+      "health_html_sha256": "5dfbf221e1532af0588a24478930e4b3edddda58386d2326af729c9d118c8cc0",
+      "mode": "enforce",
+      "projection_sha256": "4a61b6d1cdc3f5f0cf0a5313de80ae3b4e2d867a94a17bc85d24db41a8d04dac",
+      "repository": "egohygiene/mantle",
+      "score": null,
+      "snapshot_sha256": "50feeee13af0383650ed151681ef1e4daf05713ba55f5f0c366cf07ea316330e",
+      "source_clock": "2026-12-10T05:26:34Z",
+      "source_commit": "9b2eb5d6206ed45a45f4642bf7c33ae96133e278",
+      "validation": {
+        "coverage": "valid",
+        "hygiene": "valid",
+        "observatory": "normalized"
+      }
+    },
+    {
+      "check_states": {
+        "findings": 1,
+        "success": 1
+      },
+      "coverage": {
+        "collection": "partial",
+        "freshness": "current",
+        "observed_at": "2026-12-10T05:24:03Z",
+        "reason": "filtered"
+      },
+      "full_native_health_render": "passed",
+      "health_html_sha256": "5dfbf221e1532af0588a24478930e4b3edddda58386d2326af729c9d118c8cc0",
+      "mode": "observe",
+      "projection_sha256": "2bf066687f8d5f27488c59fccdede6b4af8191f911c8de550b7844b93c19e1a8",
+      "repository": "egohygiene/mantle",
+      "score": null,
+      "snapshot_sha256": "0a26b0c7b489b95345968c3dcba53665998de3bb53c89d1ee8f7db7c27ca22ab",
+      "source_clock": "2026-12-10T05:24:03Z",
+      "source_commit": "9b2eb5d6206ed45a45f4642bf7c33ae96133e278",
+      "validation": {
+        "coverage": "valid",
+        "hygiene": "valid",
+        "observatory": "normalized"
+      }
+    }
+  ],
+  "observed_at": "2026-12-10T05:37:46.398320+00:00",
+  "producer": {
+    "repository": "egohygiene/egolint",
+    "revision": "f26e5a17e0114792d342db2817b004b4d61d15e9",
+    "schema_path": "schemas/report.schema.json",
+    "schema_sha256": "ea0c51d1622ff92c4eca6327a5e1fbd8cc31ec861462bff3f5b7a1073a387668",
+    "tree": "f7160c9f94e0b2cf72c2ed73528fed39d437dab7"
+  },
+  "schema_owner": {
+    "repository": "egohygiene/egolint",
+    "revision": "c1c77ad6090bae2e1a74baeebddeb1fce008daf6",
+    "same_schema_at_producer": true,
+    "schema_blob": "b79f125648e305e5d4c7f3e7da665818112569ff",
+    "schema_path": "schemas/report.schema.json",
+    "tree": "fc960aea688c677cf861e7c5178da2c8c531a8a8"
+  },
+  "schema_sha256": "ea0c51d1622ff92c4eca6327a5e1fbd8cc31ec861462bff3f5b7a1073a387668",
+  "scope": [
+    "Actual native CLI executions, original reports and tracked index/source preservation are qualified for the inspected EgoLint c1c and Mantle9b2 commits.",
+    "Actual common ADR alpha.2 validation/normalization and existing Health HTML rendering pass for both consumers. All snapshots retain partial selected-producer coverage and score:null.",
+    "Mantle observe/enforce original generation clocks differ. Equal finding arrays/policy and equal rendered findings posture do not relabel those clocks.",
+    "Trusted selection is a caller-qualified binding, not a report-supplied assertion, signature, hosted run or publication approval.",
+    "Source-build composition and consumer pipeline adoption are coordinated in Relay151; this isolated boundary does not close hosted collection, artifact upload, Empathy matching/mismatch, platform, release or live publication acceptance.",
+    "No full Relay CI run, engine/container scan, signed release or Mac/Windows qualification performed.",
+    "No provider write or consumer source mutation performed. Native reports/SARIF/process logs and private staging paths remain outside committed evidence."
+  ],
+  "source_bound_enforcement": [
+    "Exact independently selected repository commit/tree and source.dirty=false.",
+    "Original report bytes, effective-policy digest, producing executable digest and locked producer revision match the separately qualified invocation.",
+    "Original generated_at_unix is preserved and compared to observation/age; never replaced with the selection time.",
+    "Explicit supported public30 admission runs before selection paths or report hashes; old public defaults are unchanged."
+  ],
+  "status": "passed-bounded-local-native-admission-and-render"
+}

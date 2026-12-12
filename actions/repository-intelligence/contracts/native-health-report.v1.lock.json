@@ -1,0 +1,32 @@
+{
+  "input_schema_version": 1,
+  "integration_issue": "https://github.com/egohygiene/relay/issues/150",
+  "legacy_health_lock_sha256": "f02406cbaad62a803ac6e67a1ed7c604367f69ebf68365d4cc60cd719ef0c4ee",
+  "maximum_records": 16384,
+  "maximum_report_bytes": 8388608,
+  "producer": {
+    "repository": "egohygiene/egolint",
+    "revision": "f26e5a17e0114792d342db2817b004b4d61d15e9",
+    "schema_path": "schemas/report.schema.json",
+    "schema_sha256": "ea0c51d1622ff92c4eca6327a5e1fbd8cc31ec861462bff3f5b7a1073a387668",
+    "tree": "f7160c9f94e0b2cf72c2ed73528fed39d437dab7"
+  },
+  "profile": "egolint-native-health/v1",
+  "public_admission_module_sha256": "3e0c1be5be2f7239a20bbcfeacbbed335140f8f3ba1cf1d7d5220db698fed692",
+  "public_catalog_lock_path": "contracts/public-fleet-catalog-admission.v1.lock.json",
+  "public_catalog_lock_sha256": "a22729eb9d593e3107f17d7e4a49c8f480ce00902b174446a9b29363a496956c",
+  "publication": "denied",
+  "schema": "egohygiene.relay.native-health-report-lock/v1",
+  "schema_local_path": "contracts/native-health/egolint-report.schema.json",
+  "schema_owner": {
+    "repository": "egohygiene/egolint",
+    "revision": "c1c77ad6090bae2e1a74baeebddeb1fce008daf6",
+    "same_schema_at_producer": true,
+    "schema_blob": "b79f125648e305e5d4c7f3e7da665818112569ff",
+    "schema_path": "schemas/report.schema.json",
+    "tree": "fc960aea688c677cf861e7c5178da2c8c531a8a8"
+  },
+  "supported_operations": [
+    "check"
+  ]
+}

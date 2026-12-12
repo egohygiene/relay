@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-10T05:28:34.625865+00:00'
+  updated_at: '2026-12-12T23:00:50Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -68,12 +68,12 @@ work:
     depends_on: []
 state:
   base:
-    revision: 05bf31cc932213143fbaa8ba000c78832e8c479d
+    revision: fa53599f58bdd752495964a9121d7daaed7675cb
     ref: refs/heads/main
-    verified_at: '2026-12-10T05:19:04.178779+00:00'
+    verified_at: '2026-12-12T23:00:50Z'
   candidate:
     branch: feat/native-intelligence-adoption-20261210
-    revision: 610d45b406e41c27c6fa378b17c255adf83abd4d
+    revision: null
     pull_request:
       provider: github
       id: egohygiene/relay#216
@@ -81,27 +81,21 @@ state:
     handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-10T05:28:34.625865+00:00'
-    default_branch_revision: 05bf31cc932213143fbaa8ba000c78832e8c479d
+    observed_at: '2026-12-12T23:00:50Z'
+    default_branch_revision: fa53599f58bdd752495964a9121d7daaed7675cb
     issue_state: open
-    pull_request_state: draft
-    notes: Actual draftPR216 is open at provider head610d45b406e41c27c6fa378b17c255adf83abd4d; main remains05bf31cc932213143fbaa8ba000c78832e8c479d.
-      Candidate revision binds that functional source commit, not this containing documentation successor. Actual
-      local native receipts still represent the earlier exact base and original capture clocks. No hosted capture/seed/site/deployment
-      is claimed.
+    pull_request_state: open
+    notes: 'Current main fa53599f58bdd752495964a9121d7daaed7675cb and issue state were refreshed. Merged foundations:
+      Relay215,Relay218,Relay219. This candidate reconciles only the operational checkpoint; original qualified
+      source 513a34572132724d495e5f1b6fc79f67531334b1 and its owner/runtime bytes are retained. No new hosted
+      artifact, deployment, release or human disposition is inferred.'
   parallel_changes:
   - provider: github
-    id: egohygiene/pace#31
-    url: https://github.com/egohygiene/pace/issues/31
-  - provider: github
-    id: egohygiene/relay#153
-    url: https://github.com/egohygiene/relay/issues/153
-  - provider: github
-    id: egohygiene/relay#215
-    url: https://github.com/egohygiene/relay/pull/215
+    id: egohygiene/relay#217
+    url: https://github.com/egohygiene/relay/pull/217
 review:
   status: partial
-  reviewed_at: '2026-12-10T05:28:34.625865+00:00'
+  reviewed_at: '2026-12-12T23:00:50Z'
   reviewed_by: Codex
   evidence:
   - command: Actual bounded public GitHub Sources capture and exact native composition
@@ -129,6 +123,13 @@ review:
     observed_at: '2026-12-10T05:22:58.610229+00:00'
     notes: 26lifecycleclasses pass including new evidence-preserving caller. General validator retains8 byte-identical
       baseline SPDX/README advertisement findings; no new workflow finding remains.
+  - command: Exact-main integration, unchanged production-tree comparison, pinned strict continuity schema and
+      whitespace check
+    outcome: passed
+    observed_at: '2026-12-12T23:00:50Z'
+    notes: Only CONTINUITY conflicted. Incoming production source bytes match already-qualified main exactly;
+      candidate-owned workflow/catalog bytes are retained. Upstream nonconflicting tests/docs are retained.
+      Existing domain evidence is historical, not rerun or retimed.
   environment_limitations:
   - Pages unconfigured; central mode needs reviewed native-host migration. REL-Q03 readiness contradicts active
     prerequisiteREL-Q02; unapplied two-line demotion proposal is locally qualified.
@@ -166,7 +167,7 @@ Deliver the manual read-only source/seed workflow and a locally native-qualified
 
 ## State snapshot
 
-Fresh public main05bf31c remains the source base. Actual draft PR216 is open at recorded functional source610d45b; this documentation-only successor has no containing self revision. Actual local proof uses that exact base at2026-12-10T05:07:15Z; the candidate workflow's hosted execution remains unproven.
+Current main `fa53599f58bdd752495964a9121d7daaed7675cb` was refreshed at `2026-12-12T23:00:50Z`. User-authorized integration follows Relay215,Relay218,Relay219. This candidate retains qualified source `513a34572132724d495e5f1b6fc79f67531334b1`; its containing revision is null and PR#216 is open at this observation. Build, artifact, publication and human-review boundaries remain independent.
 
 ## Completed and material changes
 
@@ -186,7 +187,7 @@ Root reviews/integrates the bounded source, then manually selects the real merge
 
 ## Parallel changes and reconciliation
 
-Pace31/13 own cohort/fleet acceptance and Relay153 the actual fleet handoff. Relay215 owns separate shared roadmap qualification; ongoing shared151source fixes are not silently substituted for this exact05bf selection. Preserve prior continuity history in Git and unrelated repository work.
+Merged foundations: Relay215,Relay218,Relay219. Known remaining integration peers: 217. The checkpoint was reconciled by the candidate objective and current immutable main; earlier qualification receipts remain unchanged. Preserve unrelated code and separately authored semantic intent.
 
 ## Privacy and redaction
 
