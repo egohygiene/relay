@@ -1,0 +1,103 @@
+{
+  "catalog_revision": "eaee94c059e286530e739fe82a9498afd0a4bf00",
+  "evaluation_at": "2026-12-10T05:23:58Z",
+  "generator_revision": "05bf31cc932213143fbaa8ba000c78832e8c479d",
+  "limits": [
+    "Actual original producer artifact tuples for Akashic/Empathy/Identity are preserved exactly, not refreshed by this local replay.",
+    "Next3 source observations retain original05:07 clocks. Stale intent/dependency record freshness is not replaced with collection time.",
+    "Hygiene complete-03Dependencies=false profile is distinct from its earlier local qualification; original capture bytes remain the same.",
+    "Native source/rendering proof, provider artifact production, Pages deployment and organization host publication are separate gates."
+  ],
+  "local_six_model_states": {
+    "egohygiene/akashic": "current",
+    "egohygiene/empathy": "current",
+    "egohygiene/holon": "stale",
+    "egohygiene/hygiene": "stale",
+    "egohygiene/identity": "current",
+    "egohygiene/relay": "stale"
+  },
+  "minimum_extra_public_context": {
+    "private": false,
+    "repository": "egohygiene/aether",
+    "repository_id": 1315637692,
+    "scope": "Explicit public context only, no candidate or last-known artifact.",
+    "source_commit": "7abe9b59d3eb98c42a3ce54cf4cfc7b55474e139",
+    "visibility": "public"
+  },
+  "next_cohort_local_projection_inputs": {
+    "egohygiene/holon": {
+      "capture_receipt_sha256": "0341624f36d1983da96c7dcc193e39db76dc4e90d66a5d64cda70aafc9617a89",
+      "native_domains": [
+        "dependencies",
+        "health",
+        "journey",
+        "releases",
+        "work"
+      ],
+      "native_receipt_sha256": "f4489eab8f0c1e58ad18d1596b5432a2b118b4591ad127159cd1a56f6029d4f0",
+      "observed_at": "2026-12-10T05:07:06Z",
+      "path": "holon-local-projection.json",
+      "represented_commit": "7de109e2da6f917d648330da9638f53cef65892a",
+      "sha256": "1b56bc4d01d6f6b4c37016844df4c93c02d365c24c6f73c993e46a0e9522bd91"
+    },
+    "egohygiene/hygiene": {
+      "capture_receipt_sha256": "4af322f24e584a8c70dcdcbeec4a7d7d0c035f41d2ad12a4ffd61b98064bbd21",
+      "native_domains": [
+        "health",
+        "journey",
+        "releases",
+        "roadmap",
+        "work"
+      ],
+      "native_receipt_sha256": "c194dce07d0ce58a1003710a2bf691884f7e969814617e1adbab13d96393e24a",
+      "observed_at": "2026-12-10T05:07:09Z",
+      "path": "hygiene-local-projection.json",
+      "profile_note": "Separate complete-03 Action profile: Dependencies=false, Journey32, Roadmap/Work/Health/Releases/Search enabled. Original earlier15d075 pair and its qualification stay historical.",
+      "represented_commit": "ff4abbb19da40e73aeb0a83a9b0b904ef6faabed",
+      "sha256": "8ccb820a3cab7fd0cb9c779d7e7833547796af09e80b7c4a95f4150568e9a0d4"
+    },
+    "egohygiene/relay": {
+      "capture_receipt_sha256": "5c9c5d003b16cf6428bb4ccf15b89ba0091ee41019fee2d1b76c8f6ad6de025c",
+      "native_domains": [
+        "dependencies",
+        "health",
+        "journey",
+        "releases",
+        "work"
+      ],
+      "native_receipt_sha256": "f18fdb3638e7afe3ff7db934eb1ec90a615a508de70be07d6583f397458e5e02",
+      "observed_at": "2026-12-10T05:07:15Z",
+      "path": "relay-local-projection.json",
+      "represented_commit": "05bf31cc932213143fbaa8ba000c78832e8c479d",
+      "sha256": "02f1bdd203a432f04b51fc73e79769c985c817c47092fc4c12b743f4c2f9c028"
+    }
+  },
+  "next_cohort_provider_states": "All three candidate and last_known fields remain null/unavailable. Local input checksums do not satisfy provider artifact selection.",
+  "remaining_public_contexts": [
+    "egohygiene/aether",
+    "egohygiene/egolint",
+    "egohygiene/mantle",
+    "egohygiene/realm"
+  ],
+  "retained_native_projection_inputs": {
+    "egohygiene/akashic": {
+      "path": "00-candidate.json",
+      "represented_commit": "e525fcecf81fdc661f862631cb34ba4bc819951a",
+      "sha256": "30820dab48126ffbd5c619bf0071182c5b639e1f26b706d5f457c1859d6d3033"
+    },
+    "egohygiene/empathy": {
+      "path": "02-candidate.json",
+      "represented_commit": "8688538ed5202cbbb63f41a0eb432a6d1a65ba46",
+      "sha256": "d4d83569775383b0a2e3649667a579d8700191c032c6a7225f7f122f043f27be"
+    },
+    "egohygiene/identity": {
+      "path": "05-candidate.json",
+      "represented_commit": "f153c2ad5d96d50fd7219def8c55ce03a83110ee",
+      "sha256": "2c6446191d65b674406bd236f9a8562cd66bdf6038acc949d8a4165dcc06da1c"
+    }
+  },
+  "scope": "Same existing transport-plan schema. Next cohort has actual local native source evidence but no selected provider artifacts. This is not another registry or hosted/live adoption record.",
+  "six_model_local_fleet_sha256": "9446797008ec023b1d408baca68c764f245408ea46162b68dd50f00f3f4ccb3a",
+  "source_only_provider_model_count": 3,
+  "three_model_fleet_sha256": "0043fd68d551f046a8e43e74c16ade40297eee6a66176de6ffb9cb4a89796e1c"
+}

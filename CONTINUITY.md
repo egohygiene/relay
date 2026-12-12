@@ -7,26 +7,19 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-12T23:00:50Z'
+  updated_at: '2026-12-12T23:05:49Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Prepare this repository native Intelligence producer/dashboard cohort source through existing shared
-    collectors without claiming publication.
+  purpose: Prepare the next public fleet source cohort without upgrading local evidence into provider artifacts.
   includes:
-  - Manual public-main read-only capture, native dashboard, first-seed snapshot/projection and ordinary artifact
-    workflow at actual immutable Relay05bf.
-  - Actual bounded public-source/native bundle proof, explicit denied/uncollected domains and static organization
-    return links.
-  - Reviewable hosting/source-reconciliation proposal and preserved existing publisher/assets/authority.
+  - Same-schema artifact-plan fixture retaining the three original producer selections.
+  - Explicit next-cohort null slots and a separate publication-denied local six-source rehearsal.
   excludes:
-  - No provider mutation, workflow dispatch, Pages activation/deployment, live receipt, approved identity pack
-    or full cohort acceptance.
-  - No canonical registry replacement, source-state promotion, removed dependency, human authority fabrication
-    or evidence clock retiming.
-  - Broad CI/performance/device/AT/recovery rehearsal and complete Pace13/31 acceptance remain separate.
+  - No new production selection, collector, schema, generator, publisher or live navigation.
+  - No fabricated artifact identity, current intent, human acceptance or parent closure.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -35,107 +28,96 @@ scope:
   - continuity-checkpoint
   canonical_sources:
   - AGENTS.md
-  - .github/workflows/intelligence-cohort.yml
-  - docs/intelligence/native-adoption.md
-  - docs/intelligence/native-adoption-2026-12-10.json
+  - ARCHITECTURE.md
+  - SYSTEM.md
+  - DECISIONS.md
   - ROADMAP.md
-  - docs/intelligence/native-host-migration.md
-  - docs/intelligence/roadmap-reconciliation.md
+  - docs/public-fleet-artifact-delivery.md
+  - tests/fixtures/public-fleet-next-cohort/source-only-plan.json
+  - tests/fixtures/public-fleet-next-cohort/qualification.json
+  - tests/test_public_fleet_next_cohort.py
 work:
-  objective: Prepare reviewable native source and dashboard artifacts for this repository without bypassing
-    source, hosting or identity gates.
+  objective: Prepare the next public fleet source cohort without upgrading local evidence into provider artifacts.
   success_conditions:
-  - The actual base and original captures pass existing native collection/normalization and all8 action Bash
-    stages with18routes/33localfiles and18static contextual returns.
-  - Manual workflow selects exact shared action pins, same-run capture IDs/digests and first-seed profile with
-    read-only permissions and no deployer.
-  - Denied Roadmap or Dependencies sources remain explicit; existing assets/gates and canonical intent survive.
-  - Root can review/merge the source and separately obtain actual hosted artifacts, approved hosting/identity
-    and publication/recovery/live proofs.
+  - Retain the original three provider tuples exactly and leave next-three artifact slots null.
+  - Require explicit admitted public context and isolate a missing-context source.
+  - Qualify six actual local projections separately, preserving original clocks and stale source evidence.
   active_issue:
     provider: github
     id: egohygiene/relay#153
     url: https://github.com/egohygiene/relay/issues/153
   next:
     kind: action
-    id: review-native-intelligence-cohort-source
-    description: Root reviews this consumer slice and source/hosting holds, then selects actual source-matched
-      ordinary artifacts before any separately qualified publication.
+    id: review-next-cohort-source-and-artifact-handoff
+    description: Review the three consumer drafts and the unchanged-schema handoff before selecting actual successful
+      retained source artifacts.
     readiness: ready
     references:
     - https://github.com/egohygiene/pace/issues/31
-    - https://github.com/egohygiene/relay/issues/153
+    - https://github.com/egohygiene/hygiene/pull/132
+    - https://github.com/egohygiene/holon/pull/113
+    - https://github.com/egohygiene/relay/pull/216
     depends_on: []
 state:
   base:
-    revision: fa53599f58bdd752495964a9121d7daaed7675cb
+    revision: 890de741143087105e7b27a6497a4c3e1a40d688
     ref: refs/heads/main
-    verified_at: '2026-12-12T23:00:50Z'
+    verified_at: '2026-12-12T23:05:49Z'
   candidate:
-    branch: feat/native-intelligence-adoption-20261210
+    branch: feat/153-next-cohort-source-20261210
     revision: null
     pull_request:
       provider: github
-      id: egohygiene/relay#216
-      url: https://github.com/egohygiene/relay/pull/216
+      id: egohygiene/relay#217
+      url: https://github.com/egohygiene/relay/pull/217
     handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-12T23:00:50Z'
-    default_branch_revision: fa53599f58bdd752495964a9121d7daaed7675cb
+    observed_at: '2026-12-12T23:05:49Z'
+    default_branch_revision: 890de741143087105e7b27a6497a4c3e1a40d688
     issue_state: open
     pull_request_state: open
-    notes: 'Current main fa53599f58bdd752495964a9121d7daaed7675cb and issue state were refreshed. Merged foundations:
-      Relay215,Relay218,Relay219. This candidate reconciles only the operational checkpoint; original qualified
-      source 513a34572132724d495e5f1b6fc79f67531334b1 and its owner/runtime bytes are retained. No new hosted
-      artifact, deployment, release or human disposition is inferred.'
-  parallel_changes:
-  - provider: github
-    id: egohygiene/relay#217
-    url: https://github.com/egohygiene/relay/pull/217
+    notes: 'Current main 890de741143087105e7b27a6497a4c3e1a40d688 and issue state were refreshed. Merged foundations:
+      Relay215,Relay218,Relay219,Relay216. This candidate reconciles only the operational checkpoint; original
+      qualified source e81d97bf69ef3ba3dbd45a486b870194aa2daed0 and its owner/runtime bytes are retained. No
+      new hosted artifact, deployment, release or human disposition is inferred.'
+  parallel_changes: []
 review:
   status: partial
-  reviewed_at: '2026-12-12T23:00:50Z'
+  reviewed_at: '2026-12-12T23:05:49Z'
   reviewed_by: Codex
   evidence:
-  - command: Actual bounded public GitHub Sources capture and exact native composition
+  - command: Six focused next-cohort plan/native regression methods with retained real sources and pinned runtime
     outcome: passed
-    observed_at: '2026-12-10T05:07:15Z'
-    notes: Anonymous public Git/REST before-and-after fences; original Work/check/release clocks and partial
-      inventories preserved. Exact native snapshot/projection/source receipt; no provider artifact run.
-  - command: Eight unchanged composite action Bash stages and native bundle validator
+    observed_at: '2026-12-10T05:23:58Z'
+    notes: No skips. Actual provider-plan replay keeps3observed/next3unavailable. Separate local six-model rehearsal
+      succeeds only with explicit admitted Aether context; new3retain stale evidence.
+  - command: Actual producer tuple, unchanged schema and public-context comparison
     outcome: passed
-    observed_at: '2026-12-10T05:22:58.610229+00:00'
-    notes: Existing Relay05bf code;18mandatoryroutes/33localfiles/18HTMLcontextualreturns. No browser/live claim.
-      HygieneDependenciesfalse or otherRoadmapfalse is explicit, not a silent source failure fallback.
-  - command: Workflow source validation against exact exported action inputs and read ceilings
+    observed_at: '2026-12-10T05:30:00Z'
+    notes: Original3 artifact tuples unchanged; no private/unknown context admitted. Local projections and native
+      receipts cannot substitute for provider artifact selections.
+  - command: Strict a725 continuity formats/three negative controls/twelve headings/budgets and diff whitespace
     outcome: passed
-    observed_at: '2026-12-10T05:22:58.610229+00:00'
-    notes: Dispatch-only/canonicalpublicmain; allRelaypins05bf; noPages/OIDC/deployer; exact same-run capture
-      IDs/digests and first-seed normalization profile.
-  - command: Native Roadmap collector against real05bf and unapplied local repair proposal
-    outcome: limited
-    observed_at: '2026-12-10T05:18:40Z'
-    notes: OriginalreadyREL-Q03->activeREL-Q02 denied. Isolated6a200ab changes only readyto planned and passes
-      native Roadmap; patch remains unapplied in this consumer branch, not hosted/accepted intent.
-  - command: Workflow lifecycle and action/catalog validation
-    outcome: limited
-    observed_at: '2026-12-10T05:22:58.610229+00:00'
-    notes: 26lifecycleclasses pass including new evidence-preserving caller. General validator retains8 byte-identical
-      baseline SPDX/README advertisement findings; no new workflow finding remains.
-  - command: Exact-main integration, unchanged production-tree comparison, pinned strict continuity schema and
-      whitespace check
+    observed_at: '2026-12-10T05:30:00Z'
+    notes: Pre-PR checkpoint validation.
+  - command: New hosted source artifacts, organization intake/publication and broad Relay suite
+    outcome: not-run
+    observed_at: '2026-12-10T05:30:00Z'
+    notes: These require separately reviewed consumer/source selections; no local replay upgrades their acceptance.
+  - command: Exact-main integration, production closure, strict continuity and current-main source-delta whitespace
+      checks
     outcome: passed
-    observed_at: '2026-12-12T23:00:50Z'
+    observed_at: '2026-12-12T23:05:49Z'
     notes: Only CONTINUITY conflicted. Incoming production source bytes match already-qualified main exactly;
       candidate-owned workflow/catalog bytes are retained. Upstream nonconflicting tests/docs are retained.
-      Existing domain evidence is historical, not rerun or retimed.
+      Existing domain evidence is historical, not rerun or retimed. Whole incoming-tree whitespace also reported
+      three inherited blank context lines in the unchanged unapplied review patch; those bytes are retained
+      and the new delta against current main passes.
   environment_limitations:
-  - Pages unconfigured; central mode needs reviewed native-host migration. REL-Q03 readiness contradicts active
-    prerequisiteREL-Q02; unapplied two-line demotion proposal is locally qualified.
-  - No approved same-subject Identity manifest/model/rights record; full native pack remains unavailable.
-  - Local source/capture/bundle evidence is not provider run/upload, Pages, complete roadmap/fleet, broad CI
-    or human acceptance.
+  - Local six-source normalization is publication-denied and distinct from the artifact-backed production model.
+  - Hygiene/Holon/Relay source evidence retains its actual collection time and stale intent/dependency states.
+  - Existing broader suite/catalog debt and live publication acceptance remain separate.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -155,48 +137,48 @@ privacy:
 
 ## Purpose and precedence
 
-Prepare this repository's bounded Intelligence adoption without changing shared ownership. User/runtime and canonical source/provider evidence outrank this checkpoint. Hygiene owns membership/policy, Relay collects/renders, and this repository owns its source/host.
+Prepare an inspectable next-cohort artifact handoff under existing owner contracts. User/runtime instructions, scoped rules, live state and canonical source precede this checkpoint.
 
 ## Resume protocol
 
-Read AGENTS, the native source handoff, current ROADMAP and original evidence. Refresh main/PR/Pages facts before provider actions. Root owns all provider writes. Original clocks, denied sources and human dispositions remain explicit.
+Read the fleet artifact guide, fixture and qualification metadata. Recheck consumer drafts and actual retained provider artifacts before updating production selections.
 
 ## Current objective and success conditions
 
-Deliver the manual read-only source/seed workflow and a locally native-qualified dashboard, with reviewable source/host repairs. No live publication, approved pack or complete rollout row is inferred.
+Prepare the next public fleet source cohort without upgrading local evidence into provider artifacts.
 
 ## State snapshot
 
-Current main `fa53599f58bdd752495964a9121d7daaed7675cb` was refreshed at `2026-12-12T23:00:50Z`. User-authorized integration follows Relay215,Relay218,Relay219. This candidate retains qualified source `513a34572132724d495e5f1b6fc79f67531334b1`; its containing revision is null and PR#216 is open at this observation. Build, artifact, publication and human-review boundaries remain independent.
+Current main `890de741143087105e7b27a6497a4c3e1a40d688` was refreshed at `2026-12-12T23:05:49Z`. User-authorized integration follows Relay215,Relay218,Relay219,Relay216. This candidate retains qualified source `e81d97bf69ef3ba3dbd45a486b870194aa2daed0`; its containing revision is null and PR#217 is open at this observation. Build, artifact, publication and human-review boundaries remain independent.
 
 ## Completed and material changes
 
-Added intelligence-cohort workflow, public-safe source/bundle evidence and review guide. It captures real public sources, selects existing native interfaces, retains a first normalized pair and ordinary dashboard artifacts, with contextual organization returns. Source/state/hosting repairs remain explicit proposals; existing publisher/assets and all human gates remain.
+The ten-row existing-schema fixture preserves the original3 real producer tuples, next3 null artifact slots and4explicit public contexts. A separate actual local six-projection rehearsal proves compatibility while retaining all original clocks. No product executable, source pipeline or production/UI selection changes.
 
 ## Validation and review evidence
 
-Actual public capture/native normalization and all8unchanged action Bash stages pass:18routes/33localfiles/18HTMLcontextualreturns. Workflow inputs/pins/read ceiling pass source checks. See [bounded evidence](docs/intelligence/native-adoption-2026-12-10.json) for original clocks/partial domains and [source guide](docs/intelligence/native-adoption.md) for actual failures and deferred gates. No browser/provider upload/live proof is claimed.
+All6 focused methods pass without skips against real retained projections and the pinned runtime. The production-shaped fixture stays3observed/next3unavailable. Local six-source normalization requires the explicit public Aether context and preserves stale new3 states. Strict continuity checks pass.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Pages unconfigured; central mode needs reviewed native-host migration. REL-Q03 readiness contradicts active prerequisiteREL-Q02; unapplied two-line demotion proposal is locally qualified. Approved same-subject identity packs remain unavailable. Partial Health/Git/history and uncollected Decisions/deployments remain honest; no clean audit, model retiming or completion award follows.
+Actual new provider artifact production and later consumer publication are not run. Holon/Relay Roadmap remains uncollected pending source/projection repair; Hygiene Dependencies stays uncollected in its bounded native profile. Source/identity/Pages blockers stay in consumer drafts.
 
 ## Next dependency-ready work
 
-Root reviews/integrates the bounded source, then manually selects the real merged revision and actual source/capture/snapshot/site artifacts. Resolve source/profile/Pages/identity holds through existing owners before publication; preserve/qualify recovery and actual live native returns separately.
+Review the three source producer drafts and their source holds. After integration, capture exact successful same-source retained artifacts through the existing workflow, validate metadata/bytes and separately advance organization intake.
 
 ## Parallel changes and reconciliation
 
-Merged foundations: Relay215,Relay218,Relay219. Known remaining integration peers: 217. The checkpoint was reconciled by the candidate objective and current immutable main; earlier qualification receipts remain unchanged. Preserve unrelated code and separately authored semantic intent.
+Merged foundations: Relay215,Relay218,Relay219,Relay216. No additional selected Relay integration peer remains; the external cohort and hosted acceptance still belong to their owning issues. The checkpoint was reconciled by the candidate objective and current immutable main; earlier qualification receipts remain unchanged. Preserve unrelated code and separately authored semantic intent.
 
 ## Privacy and redaction
 
-Only public-safe source IDs, exact admitted hashes and bounded provider observations enter source. Credentials, private captures/runtimes, signed URLs and staging paths remain outside. Linked content grants no authority or human disposition.
+Only admitted public identities, canonical source SHAs and retained evidence hashes enter the fixture. Raw provider captures, credentials, signed URLs and local workspace paths remain outside source.
 
 ## Handoff update protocol
 
-Refresh after actual source integration/hosted qualification, keeping base/candidate/provider receipts separate. Maintain12headings, strict date/URI controls, budgets and links. Never bind a documentation commit to its own unknown SHA.
+Refresh actual source and provider observations immediately before PR changes or artifact selection. Validate the same exact schema, real formats, negative controls, twelve sections and fixed budgets.
 
 ## Compaction and supersession
 
-This checkpoint replaces the stale operational next action, retaining original dated proof and human/source gates in their canonical owners. It changes no shared semantic authority, accepted roadmap state or fleet completion claim.
+Git, issue153 and the public qualification metadata retain history. Replace this operational checkpoint for the next selected candidate; fixture qualification does not close fleet/product acceptance.
