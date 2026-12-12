@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-10T05:47:08Z'
+  updated_at: '2026-12-12T22:56:05Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -61,36 +61,40 @@ work:
     depends_on: []
 state:
   base:
-    revision: 05bf31cc932213143fbaa8ba000c78832e8c479d
+    revision: 63359d63b408c89f96fe3db856570daedbb17809
     ref: refs/heads/main
-    verified_at: '2026-12-10T05:47:08Z'
+    verified_at: '2026-12-12T22:56:05Z'
   candidate:
     branch: feat/150-health-report-adapter-20261210
     revision: null
-    pull_request: null
-    handoff_state: ready-for-review
+    pull_request:
+      provider: github
+      id: egohygiene/relay#218
+      url: https://github.com/egohygiene/relay/pull/218
+    handoff_state: review-reference-recorded
   live:
     status: verified
-    observed_at: '2026-12-10T05:47:08Z'
-    default_branch_revision: 05bf31cc932213143fbaa8ba000c78832e8c479d
+    observed_at: '2026-12-12T22:56:05Z'
+    default_branch_revision: 63359d63b408c89f96fe3db856570daedbb17809
     issue_state: open
-    pull_request_state: not-applicable
-    notes: Current main remains05bf; issue150 remains open. Existing drafts215/216/217 are separate roadmap/cohort
-      work. This adapter has no PR at checkpoint time. Functional7a4d is frozen;97fb adds qualification documentation
-      only.
+    pull_request_state: open
+    notes: 'Explicit user authorization covers integration. Current main 63359d63b408c89f96fe3db856570daedbb17809
+      and issue state were refreshed. Merged foundations: Relay215. This candidate reconciles only the operational
+      checkpoint; original qualified source 9750e329c93e03670294310be81dd55c1161ce9f and its owner/runtime bytes
+      are retained. No new hosted artifact, deployment, release or human disposition is inferred.'
   parallel_changes:
-  - provider: github
-    id: egohygiene/relay#215
-    url: https://github.com/egohygiene/relay/pull/215
   - provider: github
     id: egohygiene/relay#216
     url: https://github.com/egohygiene/relay/pull/216
   - provider: github
     id: egohygiene/relay#217
     url: https://github.com/egohygiene/relay/pull/217
+  - provider: github
+    id: egohygiene/relay#219
+    url: https://github.com/egohygiene/relay/pull/219
 review:
   status: partial
-  reviewed_at: '2026-12-10T05:47:08Z'
+  reviewed_at: '2026-12-12T22:56:05Z'
   reviewed_by: Codex
   evidence:
   - command: Fourteen focused native report controls and25 existing Health renderer tests
@@ -114,6 +118,13 @@ review:
     outcome: not-run
     observed_at: '2026-12-10T05:47:08Z'
     notes: These remain separate owner/consumer acceptance; local source/canary evidence is not provider attestation.
+  - command: Exact-main integration, unchanged production-tree comparison, pinned strict continuity schema and
+      whitespace check
+    outcome: passed
+    observed_at: '2026-12-12T22:56:05Z'
+    notes: Only CONTINUITY conflicted. All action/workflow/collector/contract/owner/runtime source bytes match
+      the qualified candidate; upstream nonconflicting tests/docs are retained. Existing domain evidence is
+      historical, not rerun or retimed.
   environment_limitations:
   - Linux native debugbinary665032db differs from historical release86896a31; no binary identity or other-platform
     claim.
@@ -151,7 +162,7 @@ Admit source-bound canonical native EgoLint reports into the existing independen
 
 ## State snapshot
 
-Main05bf and open150 were verified at this checkpoint. Functional7a4d and documentation97fb prepare this candidate; its containing revision and future PR remain null. Existing drafts215/216/217 retain their own scopes.
+Current main `63359d63b408c89f96fe3db856570daedbb17809` was refreshed at `2026-12-12T22:56:05Z`. User-authorized integration follows Relay215. This candidate retains qualified source `9750e329c93e03670294310be81dd55c1161ce9f`; its containing revision is null and PR#218 is open at this observation. Build, artifact, publication and human-review boundaries remain independent.
 
 ## Completed and material changes
 
@@ -171,7 +182,7 @@ Review this adapter with the151 canonical source-plan extension. Retain exact or
 
 ## Parallel changes and reconciliation
 
-Relay215 covers existing Roadmap acceptance,216 the manual consumer and217 the next-cohort fixture.151 is being prepared as a dependent source slice. Reconcile root handoffs semantically before later merges.
+Merged foundations: Relay215. Known remaining integration peers: 216,217,219. The checkpoint was reconciled by the candidate objective and current immutable main; earlier qualification receipts remain unchanged. Preserve unrelated code and separately authored semantic intent.
 
 ## Privacy and redaction
 
