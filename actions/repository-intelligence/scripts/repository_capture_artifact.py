@@ -128,6 +128,7 @@ def plan_selection(root, plan_bytes):
     # The existing closed data-only plan reader selects references; it cannot
     # supply code, modules, runtime locations or consumer command arguments.
     args = SimpleNamespace(capture_plan=root / PLAN, repository_root=root,
+        native_health_report=None, native_health_selection=None,
         collect_work=False, work_capture=None, work_maximum_age_seconds=86400,
         collect_health=False, health_expect_report=[], health_report=[], health_check_runs=None,
         health_check_runs_observed_at=None, health_check_runs_state="not-requested",
@@ -137,6 +138,13 @@ def plan_selection(root, plan_bytes):
     require(read(root / PLAN, 65536) == plan_bytes)
     helper.apply(args)
     selections = {PLAN: "plan"}
+    if args.native_health_selection is not None:
+        for path, kind in ((args.native_health_selection, "native-health-selection"),
+                           (args.native_health_report, "native-health-report")):
+            if path is not None:
+                key = relative(path.relative_to(root).as_posix())
+                require(key not in selections)
+                selections[key] = kind
     if args.collect_work:
         selections[relative(args.work_capture.relative_to(root).as_posix())] = "work"
     if args.collect_health:
@@ -179,6 +187,17 @@ def source_identity(content, kind, expected, observed, environments=()):
             and document.get("producer") == kind and document.get("repository") == expected["repository"]
             and document.get("commit") == expected["source_commit"]
             and instant(document.get("generated_at")) <= observed)
+    elif kind == "native-health-selection":
+        require(document.get("schema") == "egohygiene.relay.native-health-selection/v1"
+            and document.get("repository") == expected["repository"]
+            and document.get("source_commit") == expected["source_commit"])
+    elif kind == "native-health-report":
+        # Transport admission checks identity only. The native adapter separately
+        # validates exact schema, clean tree, policy and executable selection.
+        require(isinstance(document.get("source"), dict)
+            and document["source"].get("commit") == expected["source_commit"]
+            and type(document.get("generated_at_unix")) is int
+            and 0 <= document["generated_at_unix"] <= observed.timestamp())
     elif kind == "github-check-runs":
         runs = document.get("check_runs")
         require(type(document.get("total_count")) is int and document["total_count"] >= 0

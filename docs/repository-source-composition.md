@@ -138,21 +138,22 @@ acceptance and does not authorize publishing incomplete source plans.
 
 ## Review and deferred acceptance
 
-This implementation pass includes static source review and Python/JSON/YAML/shell
-syntax inspection only. No tests, native runtime replay, cross-checkout build,
-consumer canary, CI investigation, deployment, release or live page acceptance
-has been performed. Keep #112/#113/#151/#101 open for their remaining evidence.
+The original implementation checkpoint was static-only. The December 10 native
+qualification now exercises real canonical sources and the existing build path;
+its separate [native Health composition guide](repository-native-health-composition.md)
+records the exact source, input selection and remaining acceptance boundaries.
+Source-intent freshness and independently bounded domain inventories remain
+visible throughout composition.
 
-Next review: exercise valid Roadmap-only and Roadmap+Decisions sources at exact
-pins, malformed and missing sources, stale intent, mixed-source denial, privacy,
-equal complete bundles across checkout paths, and consumer-owned composition.
-Then adopt through a reviewed consumer preview, preserving branding, existing
-assets and rollback history. No acceptance checklist is advanced by this draft.
+Hosted scheduling, provider artifact delivery, consumer-owned complete-site
+composition, deployment, rollback and live product acceptance remain separate.
+Keep #112/#113/#151/#101 open where those criteria are still unproven; local
+qualification does not manufacture provider receipts or source approval.
 
 ## Native interface acceptance follow-up — 2026-12-10
 
-The original implementation-only checkpoint above is historical. Current
-Relay `05bf31c` now has actual local owner/native and composite-action evidence
+The earlier static-only checkpoint is historical. The Roadmap-specific proof
+at Relay `05bf31c` has actual local owner/native and composite-action evidence
 recorded in the [source acceptance](evidence/roadmap-source-native-2026-12-10.json)
 and [build acceptance](evidence/roadmap-build-native-2026-12-10.json) records.
 No collector, schema, runtime pin, workflow gate or executable product file needed
