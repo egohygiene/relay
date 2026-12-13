@@ -1,0 +1,9 @@
+{
+  "files": {
+    "contracts/organization-intelligence/export/export-manifest.v2.schema.json": "c5708804fb464fe2acea15537bf9365778954ef1aec30ef5a20a426f665ed073",
+    "contracts/organization-intelligence/export/organization-routes.v1.json": "ee34306a5124dad52a0dfb01ac4a6f3edef6989856afe239e8680c23ab4c4391"
+  },
+  "owner": "egohygiene/egohygiene.io",
+  "revision": "249c66635c1a48e08261d8c25bea6368fe24dadc",
+  "schema": "egohygiene.relay.organization-intelligence-export-owner/v2"
+}

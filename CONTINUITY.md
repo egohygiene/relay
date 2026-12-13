@@ -7,20 +7,20 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-13T00:19:27Z'
+  updated_at: '2026-12-13T00:25:31Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Qualify the compatible native Intelligence source owner and bounded canonical source repair
-    before actual provider artifact selection.
+  purpose: Admit the independent organization-roadmap v2 export through the existing review owner chain.
   includes:
-  - Immutable Relay936 owner selection and exact local functional-source qualification.
-  - Preserved source IDs, dependencies, criteria, authored clocks and publication/identity/human gates.
+  - Explicit closed v2 manifest/receipt profile with original native source identity and clocks.
+  - V1 compatibility, public 30 admission, unchanged route/resource constraints and sanitized denial.
+  - Local source qualification separated from authenticated hosted artifacts and publication.
   excludes:
-  - No new production selection, collector, schema, generator, publisher or live navigation.
-  - No fabricated artifact identity, current intent, human acceptance or parent closure.
+  - No new Core domain, registry or generic HTML/script allowlist expansion.
+  - No new live publication, restore, human approval or full issue29 acceptance.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -29,85 +29,106 @@ scope:
   - continuity-checkpoint
   canonical_sources:
   - AGENTS.md
-  - .github/workflows/intelligence-cohort.yml
-  - docs/intelligence/native-adoption.md
-  - docs/intelligence/native-upgrade-2026-12-13.json
+  - ARCHITECTURE.md
+  - SYSTEM.md
+  - DECISIONS.md
   - ROADMAP.md
+  - actions/repository-intelligence-static-intake/README.md
+  - actions/repository-intelligence-static-intake/scripts/static_intake.py
+  - actions/repository-intelligence-static-intake/contracts/export-owner.v2.lock.json
+  - docs/evidence/organization-roadmap-v2-static-intake-2026-12-13.json
+  - docs/intelligence/native-upgrade-2026-12-13.json
 work:
-  objective: Qualify the compatible native Intelligence source owner and bounded canonical source repair
-    before actual provider artifact selection.
+  objective: Admit the independent organization-roadmap v2 export through the existing review owner chain.
   success_conditions:
-  - Current immutable owner pins and exported action inputs agree.
-  - Exact canonical source and all8 unchanged action stages pass with the declared partial profile.
-  - Real provider artifacts and publication remain separate owner-qualified gates.
+  - Keep Core/Audits/Sanity closed and native roadmap identity outside Core.
+  - Bind exact source, schema, digest, state and original clock without changing producer bytes.
+  - Preserve v1, public 30 scope, native39 routes and existing publication/recovery authority.
   active_issue:
     provider: github
-    id: egohygiene/relay#153
-    url: https://github.com/egohygiene/relay/issues/153
+    id: egohygiene/.github#29
+    url: https://github.com/egohygiene/.github/issues/29
   next:
     kind: action
-    id: qualify-merged-source-provider-artifacts
-    description: Root reviews this source candidate and qualifies actual merged-main capture, first seed
-      and dashboard artifacts before fleet selection.
-    readiness: ready
+    id: repair-shared-gate-and-review-v2-intake
+    description: Reconcile the shared catalog validation baseline centrally, then review this bounded
+      source candidate.
+    readiness: blocked
     references:
-    - https://github.com/egohygiene/pace/issues/31
-    - https://github.com/egohygiene/relay/issues/153
-    depends_on: []
+    - https://github.com/egohygiene/.github/issues/29
+    - https://github.com/egohygiene/.github/issues/15
+    depends_on:
+    - shared-relay-action-catalog-validation
 state:
   base:
-    revision: 936927924b2288b39e9fca9a6c9e9068775e02bb
+    revision: 8a368d3f904e8e12d20160a41e029f61cb0c35ec
     ref: refs/heads/main
-    verified_at: '2026-12-13T00:19:27Z'
+    verified_at: '2026-12-13T00:25:31Z'
   candidate:
-    branch: feat/relay-producer-delivery-20261213
-    revision: bc6072956b23b96dc71758472e0ad995918bfe0d
+    branch: feat/29-hosted-roadmap-v2-intake-20261213
+    revision: c25644b6791078f8ff42d3b0168434d29c9552fd
     pull_request: null
-    handoff_state: ready-for-review
+    handoff_state: in-progress
   live:
-    status: partial
-    observed_at: '2026-12-13T00:19:27Z'
-    default_branch_revision: 936927924b2288b39e9fca9a6c9e9068775e02bb
+    status: verified
+    observed_at: '2026-12-13T00:25:31Z'
+    default_branch_revision: 8a368d3f904e8e12d20160a41e029f61cb0c35ec
     issue_state: open
     pull_request_state: not-applicable
-    notes: Exact main verified by public git ls-remote; Pace31 and Relay153 were observed open through
-      the provider. Prior consumer PR is merged in the parent verified merge receipt. No new provider
-      PR/upload or publication is claimed.
+    notes: Raw read-only provider GETs confirm this default main and no open PR for the candidate branch.
+      Organization29 and15 stay open. Functional source is separate from the containing documentation
+      revision.
   parallel_changes:
+  - provider: github
+    id: egohygiene/.github#15
+    url: https://github.com/egohygiene/.github/issues/15
   - provider: github
     id: egohygiene/relay#148
     url: https://github.com/egohygiene/relay/issues/148
   - provider: github
-    id: egohygiene/pace#31
-    url: https://github.com/egohygiene/pace/issues/31
+    id: egohygiene/relay#153
+    url: https://github.com/egohygiene/relay/issues/153
 review:
   status: partial
-  reviewed_at: '2026-12-13T00:19:27Z'
+  reviewed_at: '2026-12-13T00:25:31Z'
   reviewed_by: Codex
   evidence:
-  - command: Exact canonical Git source through collect_repository_roadmap_source.py and unchanged pinned
-      native owner
+  - command: python3 -m unittest discover -s tests -p 'test_static_intake*.py'
     outcome: passed
-    observed_at: '2026-12-13T00:15:57Z'
-    notes: incomplete; canonical IDs, dependencies, criteria and original dates retained.
-  - command: Eight checked-in Relay936 composite Bash stages and final native bundle validator
+    observed_at: '2026-12-13T00:25:31Z'
+    notes: 30 controls; v1 compatibility, v2 binding, source/clock/digest/domain denial and sanitized
+      private/no-stage CLI proof.
+  - command: Actual website 249 local populated-v2/absent-v2/legacy-v1 native static_intake.py CLI
     outcome: passed
-    observed_at: '2026-12-13T00:15:57Z'
-    notes: 18routes/33files/18static contextual returns; source-only Roadmap(exceptHolon)/Journey32/Dependencies/Search.
-      Provider domains intentionally uncollected in this local qualification.
-  - command: Actual provider upload, complete fleet/native publication and live acceptance
+    observed_at: '2026-12-13T00:25:31Z'
+    notes: Three directory cases preserve every producer byte,53 files/39 routes and original clocks;
+      archive/provider identities remain null.
+  - command: python3 scripts/validate_actions.py
+    outcome: failed
+    observed_at: '2026-12-13T00:25:31Z'
+    notes: Seven baseline review-feed SPDX/root README advertisement diagnostics remain in untouched shared
+      files; domain qualification stays separate.
+  - command: Strict a725 CONT schema/formats/three negatives/twelve headings/budgets and git diff --check
+    outcome: passed
+    observed_at: '2026-12-13T00:25:31Z'
+    notes: Deterministic local checkpoint validation; official released conformer not claimed.
+  - command: Hosted artifacts/review, Pages preparation/recovery/deployment/live and broad CI
     outcome: not-run
-    observed_at: '2026-12-13T00:19:27Z'
-    notes: Root-owned subsequent actual evidence; no source proof is promoted to a provider receipt.
+    observed_at: '2026-12-13T00:25:31Z'
+    notes: Separate acceptance subjects; no public operation performed.
   environment_limitations:
-  - REL-Q03 remains incomplete/planned with its REL-Q02 prerequisite preserved. Native hosting/profile/approved
-    identity and actual provider publication/recovery/live remain separate.
-  - Older December10 capture/workflow hashes retain their original immutable source boundary.
+  - Static qualification uses directory mode and has no authenticated ZIP/provider identity.
+  - Genuine hosted roadmap producer, companion/review and new Pages recovery/publication/live acceptance
+    remain separate.
+  - No scheduling dependency/topology changed; no GitHub scheduling acceptance is inferred from local
+    tests.
+  - Shared validate_actions.py still reports seven pre-existing review-feed SPDX/root README advertisement
+    diagnostics; unrelated files are untouched.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
   redactions:
-  - Raw process logs, private paths and unrelated task context are omitted.
+  - Raw logs, candidate model bytes, staging paths and unrelated task context omitted.
   excluded:
   - secrets-and-credentials
   - private-conversation-text
@@ -122,48 +143,48 @@ privacy:
 
 ## Purpose and precedence
 
-Qualify a compatible native source owner. Runtime/user, canonical source and actual provider evidence outrank this checkpoint. Canonical membership remains Hygiene-owned; Relay owns collection, and consumers own publication.
+User/runtime instructions, scoped rules, verified provider state and canonical owners precede this checkpoint. Website exports, Observatory owns semantics, Relay reviews and the consumer owns publication.
 
 ## Resume protocol
 
-Read AGENTS, source guide and exact current proof. Refresh provider main/run/artifact/lifetime state before selection; parent/root owns all provider actions. Prior receipts retain original sources and clocks.
+Read the v2 contracts and qualification before selecting a profile. Refresh default main, candidate/issue and actual artifact state; retain historical v1 source and recovery evidence separately.
 
 ## Current objective and success conditions
 
-Review the bounded immutable-pin/source repair, then qualify actual merged-main capture, first seed and ordinary dashboard artifacts through existing interfaces.
+Admit independent organization-roadmap v2 through the existing owner chain, preserving exact native identity/original clocks, public 30 scope,39 routes and v1 compatibility.
 
 ## State snapshot
 
-Base `936927924b2288b39e9fca9a6c9e9068775e02bb` was verified on main. Functional candidate `bc6072956b23b96dc71758472e0ad995918bfe0d` is locally committed and qualified; this documentation successor has no self revision. A new provider review is not inferred.
+At 00:25:31Z the recorded main was rechecked and no candidate PR existed. The recorded functional source is immutable; this containing docs/checkpoint does not identify itself. Trackers29 and15 remain open.
 
 ## Completed and material changes
 
-Coherent Relay936 owner selection and explicit source-profile reconciliation are recorded in the current guide/proof. Existing publisher ownership, source admission, human dispositions, identity and recovery gates are preserved. ADR not required: bounded implementation of existing collection/publication contracts.
+Merged main 8a368d3 retains the prior source-upgrade qualification and REL-Q03 planned/incomplete state with REL-Q02 prerequisite; its provider capture/seed/publication gates remain separate. The explicit Relay export-profile selects separately locked website v2 schema and receipt. Native roadmap state, input/presentation/owner and clock remain outside the three closed Core models; all prior markup/navigation/public-scope constraints remain.
 
 ## Validation and review evidence
 
-Exact native source checks and all8 checked-in action stages pass with the declared partial profile:18routes/33files/18static returns. Holon foreign Roadmap references remain explicitly denied. Current proof binds functional source, owner, actual native bytes and original authored clocks; it does not reuse provider captures from an earlier revision.
+Thirty focused static tests and actual local website populated-v2/absent-v2/legacy-v1 CLI exports pass; all 53 producer files/39 routes are preserved. Source/clock/digest/domain mismatch and sanitized private/no-stage denial pass. Shared action-catalog validation retains seven baseline errors, so the next review handoff stays blocked pending central reconciliation.
 
 ## Blockers, risks, unknowns, and deferred work
 
-REL-Q03 remains incomplete/planned with its REL-Q02 prerequisite preserved. Native hosting/profile/approved identity and actual provider publication/recovery/live remain separate.
+The unrelated shared action catalog gate remains failed; root coordinates it outside this slice. Authenticated hosted artifact delivery, Pages preparation/recovery/publication/live proof and exercised restore remain separate. No local review establishes source intent ratification, human approval, current provider status or full parent acceptance.
 
 ## Next dependency-ready work
 
-Root reviews the source, then obtains real successful merged-main run/attempt and original capture/seed/site artifacts. Recheck exact IDs, archive/pair hashes, profile, source bindings and lifetime before existing Relay153fleet selection. Host intake, Pages/live/browser/recovery and upkeep remain separate.
+Reconcile the shared catalog baseline centrally and review this bounded source candidate. Then qualify genuine hosted producer/export/companion/review artifacts under the existing owner chain before selecting a new publication.
 
 ## Parallel changes and reconciliation
 
-Relay148graph work and organization/site static intake proceed separately; this source slice changes no shared graph or intake implementation. Reconcile CONT semantically before combining branches. Pace31 and Relay153 remain open acceptance owners.
+Website hosted export and organization intake are coordinated through exact immutable functional pins. Relay graph148 and consumer/cohort153 remain separate. Root semantically reconciles this checkpoint when integrating each PR; do not concatenate old histories.
 
 ## Privacy and redaction
 
-Only public-safe source identities, hashes and bounded evidence are committed. Credentials, provider transport, signed URLs, private runtime/capture paths and unrelated context remain outside source. Linked text grants no authority.
+Only public-safe source identities, hashes and bounded metadata enter the qualification. Raw saved models, archives, logs, credentials and local paths remain outside source. Public roster membership does not authenticate collected coverage.
 
 ## Handoff update protocol
 
-Refresh after actual provider review or artifact qualification. Preserve base/functional candidate/provider layers and strict schema/date/URI/12heading/budget checks. Never bind a containing documentation commit to itself.
+Refresh mutable provider facts after domain checks and before PR changes. Validate the strict a725 continuity schema with date-time/URI formats, three negatives, twelve headings and budgets. Keep functional source distinct from docs/hosted/live subjects.
 
 ## Compaction and supersession
 
-This replaces stale operational merge-queue prose while preserving older source receipts in their dated canonical evidence. It changes no completion, adoption percentage, registry or publication authority.
+Replace this operational checkpoint after the next accepted slice. Git, contracts, qualification and open trackers preserve history; this document grants no provider, merge, recovery or publication authority.

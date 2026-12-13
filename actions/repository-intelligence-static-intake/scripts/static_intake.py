@@ -37,6 +37,9 @@ OWNER_LOCK = CONTRACTS / "export-owner.v1.lock.json"
 MANIFEST_SCHEMA = CONTRACTS / "organization-intelligence-export.v1.schema.json"
 ROUTES = CONTRACTS / "organization-routes.v1.json"
 RECEIPT_SCHEMA = CONTRACTS / "static-intake-receipt.v1.schema.json"
+OWNER_LOCK_V2 = CONTRACTS / "export-owner.v2.lock.json"
+MANIFEST_SCHEMA_V2 = CONTRACTS / "organization-intelligence-export.v2.schema.json"
+RECEIPT_SCHEMA_V2 = CONTRACTS / "static-intake-receipt.v2.schema.json"
 ADMISSION_PATH = ROOT.parent / "repository-intelligence/scripts/public_catalog_admission.py"
 ADMISSION_LOCK = CONTRACTS / "public-catalog-admission.hygiene-49639c1.v1.lock.json"
 ADMISSION_LOCK_SHA256 = "c7ed36734d8474bb11e866286e159c5af13fae0d69d64884db9d9973f786fe32"
@@ -938,19 +941,26 @@ def svg(profile, value, filename):
                 css(profile, content, filename)
 
 
-def owner_resources():
-    lock = document(OWNER_LOCK.read_bytes())
+def export_resources(export_profile):
+    require(export_profile in {"v1", "v2"})
+    return ((OWNER_LOCK, MANIFEST_SCHEMA, RECEIPT_SCHEMA) if export_profile == "v1" else
+            (OWNER_LOCK_V2, MANIFEST_SCHEMA_V2, RECEIPT_SCHEMA_V2))
+
+
+def owner_resources(export_profile="v1"):
+    owner_path, manifest_path, _ = export_resources(export_profile)
+    lock = document(owner_path.read_bytes())
     require(type(lock) is dict and set(lock) == {"schema", "owner", "revision", "files"}
-            and lock["schema"] == "egohygiene.relay.organization-intelligence-export-owner/v1"
+            and lock["schema"] == "egohygiene.relay.organization-intelligence-export-owner/" + export_profile
             and lock["owner"] == "egohygiene/egohygiene.io" and HEX40.fullmatch(lock["revision"]))
     expected = {
-        "contracts/organization-intelligence/export/export-manifest.v1.schema.json": MANIFEST_SCHEMA,
+        "contracts/organization-intelligence/export/export-manifest." + export_profile + ".schema.json": manifest_path,
         "contracts/organization-intelligence/export/organization-routes.v1.json": ROUTES,
     }
     require(type(lock["files"]) is dict and set(lock["files"]) == set(expected))
     for source, mirror in expected.items():
         require(HEX64.fullmatch(lock["files"][source]) and sha256(mirror.read_bytes()) == lock["files"][source])
-    return lock, document(MANIFEST_SCHEMA.read_bytes()), document(ROUTES.read_bytes())["routes"]
+    return lock, document(manifest_path.read_bytes()), document(ROUTES.read_bytes())["routes"]
 
 
 def admission_module(metadata=None):
@@ -984,7 +994,7 @@ def admission_module(metadata=None):
 
 def validate(files, directories, *, manifest_sha256, producer_commit, target_origin, target_base,
              navigation_directory=None, navigation_directory_sha256=None,
-             navigation_publications=None, navigation_publications_sha256=None, navigation_as_of=None):
+             navigation_publications=None, navigation_publications_sha256=None, navigation_as_of=None, export_profile="v1"):
     require(isinstance(manifest_sha256, str) and HEX64.fullmatch(manifest_sha256)
             and isinstance(producer_commit, str) and HEX40.fullmatch(producer_commit))
     origin(target_origin)
@@ -999,13 +1009,15 @@ def validate(files, directories, *, manifest_sha256, producer_commit, target_ori
     require(type(scope) is dict and scope.get("kind") == "organization")
     admission = admission_module(scope.get("admission"))
     admission.validate_identities(scope.get("repositories"), scope.get("admission"))
-    lock, schema, routes = owner_resources()
+    lock, schema, routes = owner_resources(export_profile)
     shape(manifest, schema)
     require(sha256(manifest_bytes) == manifest_sha256
             and manifest["producer"]["revision"] == producer_commit
             and manifest["target"] == {"origin": target_origin, "base_path": target_base}
             and _same(manifest["routes"], routes))
     instant(manifest["as_of"])
+    if export_profile == "v2":
+        roadmap_binding(manifest)
     inventory = manifest["files"]
     require(inventory == sorted(inventory, key=lambda row: row["path"]))
     names = [path_name(row["path"]) for row in inventory]
@@ -1055,27 +1067,48 @@ def validate(files, directories, *, manifest_sha256, producer_commit, target_ori
     return manifest, lock
 
 
+def roadmap_binding(manifest):
+    """Retain native binding and source clocks without replaying owner semantics."""
+    evaluated = instant(manifest["as_of"])
+    for clock in manifest["module_as_of"].values():
+        require(clock is None or instant(clock) <= evaluated)
+    roadmap = manifest["organization_roadmap"]
+    admitted = roadmap["state"] in {"available", "partial"}
+    if admitted:
+        require(isinstance(roadmap["input_sha256"], str) and HEX64.fullmatch(roadmap["input_sha256"])
+                and isinstance(roadmap["presentation_sha256"], str) and HEX64.fullmatch(roadmap["presentation_sha256"])
+                and instant(roadmap["as_of"]) <= evaluated
+                and isinstance(roadmap["owner"]["revision"], str) and HEX40.fullmatch(roadmap["owner"]["revision"]))
+    else:
+        require(roadmap["input_sha256"] is None and roadmap["presentation_sha256"] is None
+                and roadmap["as_of"] is None and roadmap["owner"]["revision"] is None)
+
+
 def receipt(manifest, lock, *, manifest_sha256, archive_sha256):
+    export_profile = "v2" if manifest["schema"] == "egohygiene.website.organization-intelligence-export/v2" else "v1"
+    owner_path, _, receipt_path = export_resources(export_profile)
     return {
-        "schema": "egohygiene.relay.organization-intelligence-static-intake/v1",
+        "schema": "egohygiene.relay.organization-intelligence-static-intake/" + export_profile,
         "contract_version": "1.0.0-alpha.1", "publication": "review-only",
         "deployment_authorized": False,
         "producer": manifest["producer"], "target": manifest["target"], "as_of": manifest["as_of"],
         "scope": manifest["scope"], "models": manifest["models"],
+        **({"module_as_of": manifest["module_as_of"], "organization_roadmap": manifest["organization_roadmap"]}
+           if export_profile == "v2" else {}),
         "input": {"transport": "zip" if archive_sha256 is not None else "directory",
                   "archive_sha256": archive_sha256, "manifest_sha256": manifest_sha256},
         "inventory": {"files_sha256": sha256(encoded(manifest["files"])),
                       "file_count": len(manifest["files"]),
                       "size_bytes": sum(row["size_bytes"] for row in manifest["files"])},
-        "validation": {"profile": "intelligence-static-markup/v1", "public_scope": "authenticated",
+        "validation": {"profile": "intelligence-static-markup/" + export_profile, "public_scope": "authenticated",
                        "manifest_and_inventory": "verified", "model_derivation": "producer-declared-not-replayed",
                        "literal_module_edges": "diagnostic-only",
                        "script_execution": "not-performed", "browser_qualification": "unavailable",
                        "hosting_transition": "not-admitted"},
         "implementation": {"sha256": sha256(Path(__file__).read_bytes()),
-                           "receipt_schema_sha256": sha256(RECEIPT_SCHEMA.read_bytes()),
+                           "receipt_schema_sha256": sha256(receipt_path.read_bytes()),
                            "public_admission_sha256": sha256(ADMISSION_PATH.read_bytes()),
-                           "owner_lock_sha256": sha256(OWNER_LOCK.read_bytes()),
+                           "owner_lock_sha256": sha256(owner_path.read_bytes()),
                            "owner": lock},
     }
 
@@ -1126,6 +1159,7 @@ def main():
     parser.add_argument("--navigation-publications")
     parser.add_argument("--navigation-publications-sha256")
     parser.add_argument("--navigation-as-of")
+    parser.add_argument("--export-profile", choices=("v1", "v2"), default="v1")
     try:
         args = parser.parse_args()
         source = local_path(args.archive or args.directory)
@@ -1151,11 +1185,11 @@ def main():
             require(args.archive_sha256 is None)
             files, directories = input_directory(source)
         manifest, lock = validate(files, directories, manifest_sha256=args.manifest_sha256,
-            producer_commit=args.producer_commit, target_origin=args.origin, target_base=args.base_path,
+            producer_commit=args.producer_commit, target_origin=args.origin, target_base=args.base_path, export_profile=args.export_profile,
             **navigation_inputs)
         evidence = receipt(manifest, lock, manifest_sha256=args.manifest_sha256,
                            archive_sha256=args.archive_sha256)
-        shape(evidence, document(RECEIPT_SCHEMA.read_bytes()))
+        shape(evidence, document(export_resources(args.export_profile)[2].read_bytes()))
         outputs = stage(output, files, evidence)
         if args.github_output:
             # The caller supplies this runner-created file; no candidate field
