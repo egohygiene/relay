@@ -1,4 +1,21 @@
-# Roadmap source reconciliation — unapplied proposal
+# Roadmap source reconciliation — conservative source correction
+
+## Current candidate — 2026-12-13
+
+Functional source `bc6072956b23b96dc71758472e0ad995918bfe0d` applies only the two state lines below:
+REL-Q03 becomes `planned` rather than declaring unsupported readiness. REL-Q02
+remains `active`; every ID, edge, outcome, criterion and authored manifest date
+is unchanged. Current native admission retains all16steps, reports stale intent
+and leaves ordinary evidence-adoption warnings explicit. The workflow default
+can therefore request Roadmap without bypassing validation. This conservative
+correction supplies no human ADR disposition or completed roadmap acceptance.
+See [exact current qualification](native-upgrade-2026-12-13.json).
+
+## Retained unapplied proposal observation — 2026-12-10
+
+The following describes the earlier source boundary. Its statement that the
+patch was unapplied remains historical; the current candidate above applies it.
+
 
 Exact Relay05bf fails `EGO-INTEL-ROADMAP-STATE-001` at REL-Q03: declared `ready`
 depends on REL-Q02, which remains `active` with unchecked reconciliation criteria.

@@ -23,6 +23,7 @@ The transport inputs are required:
 | `origin` | Explicit intended public HTTPS origin, without trailing slash |
 | `base-path` | Intended directory mount, for example `/.github/` |
 | `output-directory` | New local directory under an existing trusted parent |
+| `export-profile` | Optional closed profile `v1` (default) or `v2` |
 
 Optional pairs select existing public owner navigation sources independently
 from candidate exports: `navigation-directory` / `navigation-directory-sha256`
@@ -161,3 +162,33 @@ is still distinct from retained provider acquisition, publication, browser
 acceptance, recovery and full repository CI.
 
 Refs egohygiene/.github#41.
+
+## Organization roadmap v2 profile
+
+The explicit `v2` profile admits the website-owned export manifest v2 and emits
+static-intake receipt v2. Its immutable owner lock selects website
+`249c66635c1a48e08261d8c25bea6368fe24dadc`; the 39-route inventory is unchanged.
+Select it with action input `export-profile: v2` or CLI `--export-profile v2`.
+The default v1 profile retains its original resources and cannot admit v2 bytes.
+
+The independent top-level `organization_roadmap` binding preserves the native
+Observatory schema, owner revision, input and presentation digests, state and
+original source clock. Available or partial models require complete identities;
+unavailable, incompatible and error models retain null identities. The existing
+`models` and `module_as_of` objects stay closed to Core, Audits and Sanity. Native
+roadmap intent does not become a new Core domain, registry entry, provider status
+or human approval.
+
+The v2 receipt preserves the original clocks and binding alongside unchanged
+producer bytes. It uses the same closed markup, resource, public-admission and
+navigation checks; no HTML, CSS or script allowlist was expanded. A separate
+consumer-owned verifier must join the authenticated selection companion to this
+exact manifest. This action still neither authenticates transport nor replays
+native model normalization.
+
+The [local qualification](../../docs/evidence/organization-roadmap-v2-static-intake-2026-12-13.json)
+records actual populated-v2, absent-v2 and legacy-v1 native exports from that
+website source: all 53 files and 39 routes pass, with every producer byte
+preserved. Thirty focused controls cover profile crossing, source/clock/digest
+mismatch and sanitized private denial. These directory proofs have no hosted
+artifact identity and establish no publication, recovery or live acceptance.

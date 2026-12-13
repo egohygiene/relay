@@ -7,7 +7,7 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-13T00:38:30Z'
+  updated_at: '2026-12-13T00:39:32Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
@@ -36,6 +36,10 @@ scope:
   - docs/public-fleet-artifact-delivery.md
   - docs/evidence/public-fleet-cohort-plan-2026-12-13.json
   - docs/evidence/public-fleet-cohort-upload-2026-12-13.json
+  - docs/intelligence/native-upgrade-2026-12-13.json
+  - docs/dependency-graph-canary-2026-12-13.md
+  - docs/evidence/dependency-graph-native-2026-12-13.json
+  - docs/evidence/organization-roadmap-v2-static-intake-2026-12-13.json
 work:
   objective: Record actual merged-source cohort artifact identities and the existing native six-model
     fleet checkpoint without awarding public adoption.
@@ -59,23 +63,24 @@ work:
     depends_on: []
 state:
   base:
-    revision: 936927924b2288b39e9fca9a6c9e9068775e02bb
+    revision: 74710f6c78e60bf84b3190eed7194c8bf2383c9c
     ref: refs/heads/main
-    verified_at: '2026-12-13T00:33:43Z'
+    verified_at: '2026-12-13T00:39:32Z'
   candidate:
     branch: feat/relay-fleet-delivery-20261213
-    revision: null
+    revision: a959518cac32031669038c6badbeb53e54127d74
     pull_request: null
     handoff_state: ready-for-review
   live:
     status: partial
-    observed_at: '2026-12-13T00:33:43Z'
-    default_branch_revision: null
+    observed_at: '2026-12-13T00:39:32Z'
+    default_branch_revision: 74710f6c78e60bf84b3190eed7194c8bf2383c9c
     issue_state: open
     pull_request_state: not-applicable
-    notes: Parent verified source upgrades Hygiene135/Holon114/Relay220 merged. Actual successful snapshot
-      tuples are verified from captured provider metadata/archives. This branch has no provider PR yet;
-      mutable host/live acceptance is separately qualified.
+    notes: Current public main fetched at74710f6. Normal local merge preserves source220, v2intake221
+      and graph222 bytes. Actual fleet49046266555/1 is separately bound to carriera058; functional artifact-plan
+      sourcea959 is distinct from this containing merge/documentation commit. No provider PR or host publication
+      is inferred.
   parallel_changes:
   - provider: github
     id: egohygiene/egohygiene.io#27
@@ -83,6 +88,12 @@ state:
   - provider: github
     id: egohygiene/relay#148
     url: https://github.com/egohygiene/relay/issues/148
+  - provider: github
+    id: egohygiene/relay#221
+    url: https://github.com/egohygiene/relay/pull/221
+  - provider: github
+    id: egohygiene/relay#222
+    url: https://github.com/egohygiene/relay/pull/222
 review:
   status: partial
   reviewed_at: '2026-12-13T00:38:30Z'
@@ -106,6 +117,11 @@ review:
     outcome: not-run
     observed_at: '2026-12-13T00:38:30Z'
     notes: Owned by existing host and parent; no inferred acceptance from this ordinary upload.
+  - command: Normal merge of fetched main74710f6; source220/static-intake221/graph222 byte preservation
+    outcome: passed
+    observed_at: '2026-12-13T00:39:32Z'
+    notes: Only CONT conflicts and is semantically reconciled. Existing action/source pins and all incoming
+      executable/documentation bytes stay intact.
   environment_limitations:
   - Holon foreign Roadmap, native hosting/identity and Hygiene47 human ADR gates remain.
   - The failed upgraded Relay producer and unavailable original request cause are retained; no retry is
@@ -143,7 +159,7 @@ Review the actual baseline/current cohort tuples and existing native six-model f
 
 ## State snapshot
 
-This candidate records exact actual producer archives and native output. The containing documentation commit has no self revision and no provider review is inferred. Parent-verified source upgrades are separately linked in the matrix.
+This candidate records exact actual producer archives and native output. The containing documentation commit has no self revision and no provider review is inferred. Parent-verified source upgrades are separately linked in the matrix. Functional artifact plan is a959518; current main74710f6 is normally merged, preserving220/221/222. This containing successor is not self-bound.
 
 ## Completed and material changes
 
@@ -163,7 +179,7 @@ Root reviews the exact current fleet handoff and existing consumer selection. Re
 
 ## Parallel changes and reconciliation
 
-Website27/30 and organization29 own existing hosted/static intake; Relay148 graph work proceeds separately. Reconcile overlapping CONT semantically and preserve all historical source-only fixtures and retained tuples.
+Website27/30 and organization29 own existing hosted/static intake. Merged Relay222 retains local native EgoLint/Relay/Observatory graph and keyboard/static proof; no hosted graph acceptance is inferred. Merged221 v2static intake and220 producer sources are preserved. Reconcile overlapping CONT semantically and preserve all historical source-only fixtures and retained tuples.
 
 ## Privacy and redaction
 
