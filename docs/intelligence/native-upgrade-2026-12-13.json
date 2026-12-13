@@ -1,0 +1,109 @@
+{
+  "base_revision": "936927924b2288b39e9fca9a6c9e9068775e02bb",
+  "complete_action": {
+    "bundle_digest": "sha256:ac1d3d8925417761145a2b1e98537b82ec815d7528ab27c8f2af49c4d480873c",
+    "candidate_digests": {
+      "projection_sha256": "f6460ae9d8cf055046695c6c3e4e94d44b82b9fb1a15eecf33b1825c3bf5025a",
+      "snapshot_sha256": "153f11993d15e0478c0d51c68380bb02e4bf6b548a936488895893c3ea1eb8a9"
+    },
+    "coverage": {
+      "checks": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "decisions": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "deployments": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "git": {
+        "collection": "partial",
+        "freshness": "current",
+        "observed_at": "2026-12-13T00:15:57Z",
+        "reason": "truncated"
+      },
+      "history": {
+        "collection": "partial",
+        "freshness": "current",
+        "observed_at": "2026-12-13T00:15:57Z",
+        "reason": "incomplete"
+      },
+      "issues": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "pull_requests": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "releases": {
+        "collection": "uncollected",
+        "freshness": "unknown",
+        "observed_at": null,
+        "reason": "not_requested"
+      },
+      "roadmap": {
+        "collection": "observed",
+        "freshness": "current",
+        "observed_at": "2026-12-13T00:15:57Z",
+        "reason": "complete"
+      }
+    },
+    "executed_stages": 8,
+    "files": 33,
+    "html_documents": 18,
+    "mandatory_routes": 18,
+    "manifest_sha256": "sha256:b67143adc49847bb3d1ffd0f862afb5f0a17103b870a1a0e8039af9bdff1d874",
+    "source_profile": "Roadmap (except Holon), Journey32, Dependencies, Search attribution; Work/Health/Releases/ADRs/deployments uncollected in this pin-only qualification.",
+    "source_receipt_sha256": "0a8879cf99ad6f2cac7288072ac5597687b507356536453ee064a1a62cf85be1",
+    "static_contextual_returns": 18,
+    "status": "passed"
+  },
+  "decision_impact": "ADR not required: bounded implementation of existing collection/publication contracts; no ownership or human disposition change.",
+  "functional_revision": "bc6072956b23b96dc71758472e0ad995918bfe0d",
+  "generator": "936927924b2288b39e9fca9a6c9e9068775e02bb",
+  "observed_at": "2026-12-13T00:15:57Z",
+  "provider_artifact": null,
+  "publication": "unverified",
+  "recorded_at": "2026-12-13T00:19:27Z",
+  "remaining": "REL-Q03 remains incomplete/planned with its REL-Q02 prerequisite preserved. Native hosting/profile/approved identity and actual provider publication/recovery/live remain separate.",
+  "repository": "egohygiene/relay",
+  "roadmap": {
+    "diagnostics": [
+      {
+        "message": "adrs evidence is explicitly unknown; conformance is incomplete",
+        "rule": "EGO-INTEL-ADOPTION-001"
+      },
+      {
+        "message": "commit evidence is truncated at the declared maximum of 1 commits",
+        "rule": "EGO-INTEL-ADOPTION-001"
+      },
+      {
+        "message": "commit-history evidence is explicitly unknown; conformance is incomplete",
+        "rule": "EGO-INTEL-ADOPTION-001"
+      }
+    ],
+    "intent_freshness": "stale",
+    "native_status": "incomplete",
+    "projection_sha256": "0936b617490938b7f07e8d04aa1e2816fceac66582d1f0c0fec80ff7b2045339",
+    "snapshot_sha256": "e2d5d8b317c5c9e405163f124f41894a248b1fbba8a7afea4e36ce2d8b4c84ba",
+    "source_sha256": "7d3c4dac35276b60a842fdb72291dbf3085d65724f4f26441667c20ef3414fc0",
+    "steps": 16
+  },
+  "scope": "Exact local canonical Git source and unchanged pinned native owner; no provider upload or publication.",
+  "source_commit": "bc6072956b23b96dc71758472e0ad995918bfe0d",
+  "workflow_sha256": "c86a480d7d0f9f178b1151a257044a0acc82c0b42680ead6bfc3ab00c55177d3"
+}
