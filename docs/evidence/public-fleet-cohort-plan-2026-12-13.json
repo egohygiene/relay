@@ -1,0 +1,122 @@
+{
+  "catalog_revision": "eaee94c059e286530e739fe82a9498afd0a4bf00",
+  "organization": "egohygiene",
+  "repositories": [
+    {
+      "candidate": null,
+      "last_known": null,
+      "repository": "egohygiene/aether",
+      "represented_commit": "7abe9b59d3eb98c42a3ce54cf4cfc7b55474e139"
+    },
+    {
+      "candidate": {
+        "artifact_id": 16255903942,
+        "artifact_sha256": "9597f6096928cfd4cd8b275734965affd609b13f63443a72281b1dbb79cc6d15",
+        "run_attempt": 2,
+        "run_id": 48242599497,
+        "source_commit": "e525fcecf81fdc661f862631cb34ba4bc819951a"
+      },
+      "last_known": null,
+      "repository": "egohygiene/akashic",
+      "represented_commit": "e525fcecf81fdc661f862631cb34ba4bc819951a"
+    },
+    {
+      "candidate": null,
+      "last_known": null,
+      "repository": "egohygiene/egolint",
+      "represented_commit": "c80a322608b90916160bca95e36afcfa02d50756"
+    },
+    {
+      "candidate": {
+        "artifact_id": 16262047171,
+        "artifact_sha256": "8304edbc51d5ec284b0aef65c860602e333bbdadd25454427aed104e4223b150",
+        "run_attempt": 1,
+        "run_id": 48257166366,
+        "source_commit": "8688538ed5202cbbb63f41a0eb432a6d1a65ba46"
+      },
+      "last_known": null,
+      "repository": "egohygiene/empathy",
+      "represented_commit": "8688538ed5202cbbb63f41a0eb432a6d1a65ba46"
+    },
+    {
+      "candidate": {
+        "artifact_id": 16647615397,
+        "artifact_sha256": "0731a4a7bc6ce834496e4ede18f215b84c28110feee38d6d65244b6ed7a6f886",
+        "run_attempt": 1,
+        "run_id": 49045432808,
+        "source_commit": "5040bbcddb797d8008414b1583894caf7148b41d"
+      },
+      "last_known": {
+        "artifact_id": 16646711684,
+        "artifact_sha256": "c9d0745b6ea207d839a6c04a0373e35a819a57d5410f33966cacfef9f52e8ccd",
+        "run_attempt": 1,
+        "run_id": 49044785612,
+        "source_commit": "91fcc31a386d2dc7c64359f62babe4ed6c217102"
+      },
+      "repository": "egohygiene/holon",
+      "represented_commit": "5040bbcddb797d8008414b1583894caf7148b41d"
+    },
+    {
+      "candidate": {
+        "artifact_id": 16646852363,
+        "artifact_sha256": "12ccd9b5b7d103f43bc47a0581993cb30863ac32475d3b8cf9f3eb86d1733f55",
+        "run_attempt": 1,
+        "run_id": 49045430238,
+        "source_commit": "aec67dc6f1556f5deb8cb8e6bc120d9b4625d2ad"
+      },
+      "last_known": {
+        "artifact_id": 16646299750,
+        "artifact_sha256": "64b21dd702fe4a5ae866e0228a94e2e91f5b3b67a894ee50670ef4c522d41dac",
+        "run_attempt": 1,
+        "run_id": 49044783039,
+        "source_commit": "cfbaac470019bc17c3fd8ecefef65e30bccdeb69"
+      },
+      "repository": "egohygiene/hygiene",
+      "represented_commit": "aec67dc6f1556f5deb8cb8e6bc120d9b4625d2ad"
+    },
+    {
+      "candidate": {
+        "artifact_id": 16275711832,
+        "artifact_sha256": "0801ea544b129bfbd64f86f17fadd8a188eb62817efbba524a79366e10fe12c7",
+        "run_attempt": 1,
+        "run_id": 48288249182,
+        "source_commit": "f153c2ad5d96d50fd7219def8c55ce03a83110ee"
+      },
+      "last_known": null,
+      "repository": "egohygiene/identity",
+      "represented_commit": "f153c2ad5d96d50fd7219def8c55ce03a83110ee"
+    },
+    {
+      "candidate": null,
+      "last_known": null,
+      "repository": "egohygiene/mantle",
+      "represented_commit": "4888ff58c563e295718cde5f002afb9aa999e3fa"
+    },
+    {
+      "candidate": null,
+      "last_known": null,
+      "repository": "egohygiene/realm",
+      "represented_commit": "920b185e2ffe98f42319baa131b7130891869991"
+    },
+    {
+      "candidate": {
+        "artifact_id": 16647087762,
+        "artifact_sha256": "88c593390ea3bb48327c545a917cc4473444ea6f77d4d3209d9e4f24c005ce5b",
+        "run_attempt": 1,
+        "run_id": 49045760177,
+        "source_commit": "8a368d3f904e8e12d20160a41e029f61cb0c35ec"
+      },
+      "last_known": {
+        "artifact_id": 16645889506,
+        "artifact_sha256": "b5a2aa1560d9d283ec6c516bbeb9c2d0e2925923823a083be16e84ac5a4e62c2",
+        "run_attempt": 1,
+        "run_id": 49044788640,
+        "source_commit": "936927924b2288b39e9fca9a6c9e9068775e02bb"
+      },
+      "repository": "egohygiene/relay",
+      "represented_commit": "8a368d3f904e8e12d20160a41e029f61cb0c35ec"
+    }
+  ],
+  "schema": "egohygiene.relay.public-fleet-artifact-plan/v1",
+  "visibility": "public"
+}

@@ -291,3 +291,40 @@ keep evidence current or install a refresh schedule. Host export/review/Pages,
 navigation evidence, recovery, broader #153 acceptance and fleet rollout remain
 separate. No workflow, schema, executable producer or publication state changes
 in this checkpoint.
+
+## Actual next-cohort provider archives — 2026-12-13
+
+The [exact new provider plan](evidence/public-fleet-cohort-plan-2026-12-13.json)
+is a separate successor to the unchanged December10 source-only fixture. Its
+five-field selections come from genuine main producer snapshot archives, with
+explicit real baseline selections. The
+[qualification](evidence/public-fleet-cohort-provider-2026-12-13.json) binds native
+re-normalization, source ages, original pair/profile hashes and actual controls.
+It records any separately qualified ordinary fleet upload independently.
+
+The six native subjects retain old Akashic/Empathy/Identity tuples and real new
+Hygiene/Holon/Relay evidence. Four public contexts remain unavailable; Aether
+has no candidate or last-known model. The upgraded Hygiene dependency profile
+now references Aether too. Omission denies affected current sources; only an
+explicit compatible real baseline may preserve a last-known subject. Original
+source clocks, denied Holon Roadmap, stale intent, failed producer attempts and
+all publication/identity/human gates survive.
+
+This is the existing registry-free fleet transport and owner normalization.
+An artifact-backed source model, actual ordinary fleet upload, host selection,
+Pages publication and live acceptance are distinct evidence. The old local
+six-projection rehearsal is not relabeled as provider production. No scheduler,
+new publisher, source-state promotion or complete153/31 acceptance is introduced.
+
+The [actual six-model upload proof](evidence/public-fleet-cohort-upload-2026-12-13.json) binds successful main
+run49046266555/1 at carrier `a058a330a2e86408dfa654abbbe73cd7cdaf731c`,
+ordinary artifact16646774619, ZIP `5816a148422c61ef2b72ce569d596c2b678949e0a333bf7634f29de9919a349f`,
+canonical fleet `72aa9bbca2009fcbc3bca1d2db2cceba6840586984e877a03181d4770959ddd4`
+and raw manifest `3150cafec43cdcdc260f788b2c0465fd74c09c2d28389fb8ba66c586bb76918b`.
+Its evaluation remains2026-12-13T00:32:22Z. Required policy/fleet jobs pass;
+site/seed/Compare jobs are explicitly skipped in this ordinary fleet mode.
+The selected immutable action is7a6, separately from the carrier/current source
+and936native producer owner. Full captured-input native replay reproduces the
+canonical fleet bytes exactly. Hosted/local executable receipts remain distinct.
+Actual consumer export/intake/publication/live acceptance remains separately
+owned; this upload does not establish complete Pace31/Relay153 adoption.
