@@ -112,13 +112,13 @@ issues: []
 
 <!-- roadmap-step
 id: REL-Q03
-status: ready
+status: planned
 depends_on: [REL-Q02]
 issues: []
 -->
 #### REL-Q03 — Define the roadmap build contract
 
-**State:** `ready`
+**State:** `planned`
 **Depends on:** `REL-Q02`
 
 **Outcome:** A reusable workflow validates canonical roadmap data and emits a static quest-site artifact.
