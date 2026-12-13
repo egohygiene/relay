@@ -112,8 +112,12 @@ excluded counts and raw validation diagnostics are absent from public receipts.
 Public evidence hashes cover admitted visited rows, direct edges and selected
 policy evidence only. The immutable source revision remains public provenance.
 
-Shared action/composer/provenance wiring is a separate integration slice. This
-adapter does not enable consumers, claim issue acceptance or change deployment
-scheduling. Native execution, end-to-end qualification, tests and CI remain
-deferred at the user's request. Hygiene's proposed catalog checkpoint policy
-and unrelated ADR/human source decisions are not ratified by collection.
+The [2026-12-13 native canary](dependency-graph-canary-2026-12-13.md) records
+actual current-consumer collection, a permitted public depth-two chain,
+normalization, the existing shared renderer, checkout replay and keyboard/static
+fallback checks. It also distinguishes the standard composer's unchanged
+depth-one selection from the collector's explicit depth bound. This supersedes
+the earlier native-execution deferral for that bounded local case. Actual
+consumer/provider publication, broader private/cycle acceptance and Hygiene's
+catalog checkpoint remain separate; collection does not ratify unrelated ADR
+or human source decisions.

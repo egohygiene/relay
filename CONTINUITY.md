@@ -7,20 +7,26 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-13T00:25:31Z'
+  updated_at: '2026-12-13T00:32:53Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Admit the independent organization-roadmap v2 export through the existing review owner chain.
+  purpose: Qualify the existing native declared dependency graph with exact public sources, real consumers
+    and a bounded manual consumer-owned publication handoff.
   includes:
-  - Explicit closed v2 manifest/receipt profile with original native source identity and clocks.
-  - V1 compatibility, public 30 admission, unchanged route/resource constraints and sanitized denial.
-  - Local source qualification separated from authenticated hosted artifacts and publication.
+  - Real EgoLint empty, Relay direct-edge and Observatory depth-two public canaries using existing627 declarations
+    and ADR runtime.
+  - Normalized Dependencies/dashboard graph, keyboard/static fallback, equal checkout replay and unchanged
+    consumer source.
+  - Current-main integration preserves220 producer and221 v2 static intake; native generator936 proof remains
+    separately qualified.
   excludes:
-  - No new Core domain, registry or generic HTML/script allowlist expansion.
-  - No new live publication, restore, human approval or full issue29 acceptance.
+  - No new domain, canonical registry, inference rule, action input, workflow, schedule or publisher.
+  - No current inventory, runtime adoption, required-policy acceptance, human ratification or hosted graph
+    publication inferred.
+  - No closure of148, Hygiene36 or neighboring publication/fleet issues from local graph proof.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -33,97 +39,111 @@ scope:
   - SYSTEM.md
   - DECISIONS.md
   - ROADMAP.md
-  - actions/repository-intelligence-static-intake/README.md
-  - actions/repository-intelligence-static-intake/scripts/static_intake.py
-  - actions/repository-intelligence-static-intake/contracts/export-owner.v2.lock.json
-  - docs/evidence/organization-roadmap-v2-static-intake-2026-12-13.json
+  - docs/dependency-source-build.md
+  - docs/dependency-graph-canary-2026-12-13.md
+  - docs/evidence/dependency-graph-native-2026-12-13.json
+  - actions/repository-intelligence/scripts/collect_repository_dependency_source.py
+  - actions/repository-intelligence/scripts/repository_dependency_build_contract.py
   - docs/intelligence/native-upgrade-2026-12-13.json
+  - docs/evidence/organization-roadmap-v2-static-intake-2026-12-13.json
 work:
-  objective: Admit the independent organization-roadmap v2 export through the existing review owner chain.
+  objective: Qualify the existing native declared dependency graph with exact public sources, real consumers
+    and a bounded manual consumer-owned publication handoff.
   success_conditions:
-  - Keep Core/Audits/Sanity closed and native roadmap identity outside Core.
-  - Bind exact source, schema, digest, state and original clock without changing producer bytes.
-  - Preserve v1, public 30 scope, native39 routes and existing publication/recovery authority.
+  - Use exact627 canonical declarations and keep Nov9 intent/public inventory stale under the30day bound.
+  - Keep EgoLint outgoing graph empty; preserve all three independently authored edges in the permitted depth-two
+    canary.
+  - Normalize/render through existing owners; prove complete checkout replay and native keyboard/static fallback
+    without changing source.
+  - Document manual refresh and separate consumer-owned artifact/deployment/live acceptance; preserve upstream220/221
+    work.
   active_issue:
     provider: github
-    id: egohygiene/.github#29
-    url: https://github.com/egohygiene/.github/issues/29
-  next:
-    kind: action
-    id: repair-shared-gate-and-review-v2-intake
-    description: Reconcile the shared catalog validation baseline centrally, then review this bounded
-      source candidate.
-    readiness: blocked
-    references:
-    - https://github.com/egohygiene/.github/issues/29
-    - https://github.com/egohygiene/.github/issues/15
-    depends_on:
-    - shared-relay-action-catalog-validation
-state:
-  base:
-    revision: 8a368d3f904e8e12d20160a41e029f61cb0c35ec
-    ref: refs/heads/main
-    verified_at: '2026-12-13T00:25:31Z'
-  candidate:
-    branch: feat/29-hosted-roadmap-v2-intake-20261213
-    revision: c25644b6791078f8ff42d3b0168434d29c9552fd
-    pull_request: null
-    handoff_state: in-progress
-  live:
-    status: verified
-    observed_at: '2026-12-13T00:25:31Z'
-    default_branch_revision: 8a368d3f904e8e12d20160a41e029f61cb0c35ec
-    issue_state: open
-    pull_request_state: not-applicable
-    notes: Raw read-only provider GETs confirm this default main and no open PR for the candidate branch.
-      Organization29 and15 stay open. Functional source is separate from the containing documentation
-      revision.
-  parallel_changes:
-  - provider: github
-    id: egohygiene/.github#15
-    url: https://github.com/egohygiene/.github/issues/15
-  - provider: github
     id: egohygiene/relay#148
     url: https://github.com/egohygiene/relay/issues/148
+  next:
+    kind: action
+    id: review-native-graph-and-consumer-publication-handoff
+    description: Review this bounded local native graph proof, reconcile the shared action-catalog validation
+      baseline centrally and select an explicit consumer integration before claiming hosted refresh.
+    readiness: ready
+    references:
+    - https://github.com/egohygiene/relay/issues/148
+    - https://github.com/egohygiene/hygiene/issues/36
+    depends_on: []
+state:
+  base:
+    revision: a058a330a2e86408dfa654abbbe73cd7cdaf731c
+    ref: refs/heads/main
+    verified_at: '2026-12-13T00:32:53Z'
+  candidate:
+    branch: agent/relay-148-native-graph-20261213
+    revision: null
+    pull_request: null
+    handoff_state: ready-for-review
+  live:
+    status: verified
+    observed_at: '2026-12-13T00:32:53Z'
+    default_branch_revision: a058a330a2e86408dfa654abbbe73cd7cdaf731c
+    issue_state: open
+    pull_request_state: not-applicable
+    notes: Read-only provider confirms maina058 and no open Relay PRs at observation. Normal merge preserves
+      incoming220/221 bytes. Exact local generator936 canary proof is historical; no native run at a058 or
+      hosted graph delivery is claimed.
+  parallel_changes:
+  - provider: github
+    id: egohygiene/relay#220
+    url: https://github.com/egohygiene/relay/pull/220
+  - provider: github
+    id: egohygiene/relay#221
+    url: https://github.com/egohygiene/relay/pull/221
+  - provider: github
+    id: egohygiene/.github#29
+    url: https://github.com/egohygiene/.github/issues/29
   - provider: github
     id: egohygiene/relay#153
     url: https://github.com/egohygiene/relay/issues/153
 review:
   status: partial
-  reviewed_at: '2026-12-13T00:25:31Z'
+  reviewed_at: '2026-12-13T00:32:53Z'
   reviewed_by: Codex
   evidence:
-  - command: python3 -m unittest discover -s tests -p 'test_static_intake*.py'
+  - command: Actual native627 collector and shared dependency-only composer with prepared locked ADR runtime
     outcome: passed
-    observed_at: '2026-12-13T00:25:31Z'
-    notes: 30 controls; v1 compatibility, v2 binding, source/clock/digest/domain denial and sanitized
-      private/no-stage CLI proof.
-  - command: Actual website 249 local populated-v2/absent-v2/legacy-v1 native static_intake.py CLI
+    observed_at: '2026-12-13T00:23:00Z'
+    notes: EgoLint7b4 no outgoing edges; Relay936 direct edge; Observatory8c8 depth2 has3authored edges. Nov9
+      clocks stay stale; all9inventories/adoption uncollected. Native3file checkout replay equal;8denials
+      and inert-selector invariance pass.
+  - command: Existing immutable936 action stages and real browser graph/Dependencies canaries
     outcome: passed
-    observed_at: '2026-12-13T00:25:31Z'
-    notes: Three directory cases preserve every producer byte,53 files/39 routes and original clocks;
-      archive/provider identities remain null.
+    observed_at: '2026-12-13T00:32:53Z'
+    notes: Two equal complete33file bundles, manifest19c56fa2/bundlebcb9473d. Desktop/mobile/320noJS graph
+      controls, source drilldown, direction, keyboard and static directory pass; current EgoLint empty view
+      remains explicit.
+  - command: python3 -m unittest tests.test_repository_intelligence_dependency_profile tests.test_repository_intelligence_dependencies
+      --verbose
+    outcome: passed
+    observed_at: '2026-12-13T00:32:53Z'
+    notes: 14 focused methods pass after current-main integration; no broad suite claim.
   - command: python3 scripts/validate_actions.py
     outcome: failed
-    observed_at: '2026-12-13T00:25:31Z'
-    notes: Seven baseline review-feed SPDX/root README advertisement diagnostics remain in untouched shared
-      files; domain qualification stays separate.
+    observed_at: '2026-12-13T00:32:53Z'
+    notes: 8inherited findings:2SPDX manifest headers and6README action/workflow advertisements; shared source
+      files untouched.
   - command: Strict a725 CONT schema/formats/three negatives/twelve headings/budgets and git diff --check
     outcome: passed
-    observed_at: '2026-12-13T00:25:31Z'
+    observed_at: '2026-12-13T00:32:53Z'
     notes: Deterministic local checkpoint validation; official released conformer not claimed.
-  - command: Hosted artifacts/review, Pages preparation/recovery/deployment/live and broad CI
+  - command: New hosted graph artifacts, consumer deployment/live and broad CI
     outcome: not-run
-    observed_at: '2026-12-13T00:25:31Z'
-    notes: Separate acceptance subjects; no public operation performed.
+    observed_at: '2026-12-13T00:32:53Z'
+    notes: Local canary is distinct from provider/publication acceptance; root retains provider-write authority.
   environment_limitations:
-  - Static qualification uses directory mode and has no authenticated ZIP/provider identity.
-  - Genuine hosted roadmap producer, companion/review and new Pages recovery/publication/live acceptance
-    remain separate.
-  - No scheduling dependency/topology changed; no GitHub scheduling acceptance is inferred from local
-    tests.
-  - Shared validate_actions.py still reports seven pre-existing review-feed SPDX/root README advertisement
-    diagnostics; unrelated files are untouched.
+  - The qualified native generator is936; currentmaina058 integration is documented without retiming historical
+    native proof.
+  - Baseline action-catalog diagnostics need central reconciliation; no unrelated files changed here.
+  - Broader cycles/private adversarial acceptance, Hygiene36 current identities/allowlist and consumer hosted
+    graph publication remain separate.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
@@ -143,48 +163,48 @@ privacy:
 
 ## Purpose and precedence
 
-User/runtime instructions, scoped rules, verified provider state and canonical owners precede this checkpoint. Website exports, Observatory owns semantics, Relay reviews and the consumer owns publication.
+User/runtime instructions, scoped rules, verified provider state and canonical owners precede this checkpoint. Hygiene owns declarations, Observatory normalizes, Relay renders and consumers own publication.
 
 ## Resume protocol
 
-Read the v2 contracts and qualification before selecting a profile. Refresh default main, candidate/issue and actual artifact state; retain historical v1 source and recovery evidence separately.
+Read the native graph canary, active source-build guide, exact lock and dated proof. Recheck main/issue and actual artifact state; retained local output is evidence, never source or deployment authority.
 
 ## Current objective and success conditions
 
-Admit independent organization-roadmap v2 through the existing owner chain, preserving exact native identity/original clocks, public 30 scope,39 routes and v1 compatibility.
+Qualify the existing declared graph and a manual publication handoff. Preserve exact public selection, direct-edge semantics, source clocks, unknown execution/adoption and all nine closed inventory domains.
 
 ## State snapshot
 
-At 00:25:31Z the recorded main was rechecked and no candidate PR existed. The recorded functional source is immutable; this containing docs/checkpoint does not identify itself. Trackers29 and15 remain open.
+Provider maina058 was verified at2026-12-13T00:32:53Z with no open Relay PRs. A normal merge includes220 producer and221 v2 static intake. Local native proof remains tied to generator936, consumer EgoLint7b4/Relay936/Observatory8c8 and owner627; no a058 native build or hosted graph result is inferred.
 
 ## Completed and material changes
 
-Merged main 8a368d3 retains the prior source-upgrade qualification and REL-Q03 planned/incomplete state with REL-Q02 prerequisite; its provider capture/seed/publication gates remain separate. The explicit Relay export-profile selects separately locked website v2 schema and receipt. Native roadmap state, input/presentation/owner and clock remain outside the three closed Core models; all prior markup/navigation/public-scope constraints remain.
+The dated canary documents EgoLint's empty outgoing graph, Relay→EgoLint and Observatory's three authored edges, including the two-hop path. Existing Dependencies records and dashboard graph render without new product code, domain or registry. The manual collector supports explicit depth2; standard shared composition keeps depth1.
 
 ## Validation and review evidence
 
-Thirty focused static tests and actual local website populated-v2/absent-v2/legacy-v1 CLI exports pass; all 53 producer files/39 routes are preserved. Source/clock/digest/domain mismatch and sanitized private/no-stage denial pass. Shared action-catalog validation retains seven baseline errors, so the next review handoff stays blocked pending central reconciliation.
+Actual native collection/composition, three-file source replay, two complete33file rendered bundles and14focused profile/renderer methods pass. Eight actual-receipt/native denials reject corrupt or absent evidence; an unvisited nonmember selector is inert. Real desktop/mobile/320noJS, keyboard graph controls, canonical provenance, static directory and empty-view checks pass. Consumer tracked source is unchanged.
 
 ## Blockers, risks, unknowns, and deferred work
 
-The unrelated shared action catalog gate remains failed; root coordinates it outside this slice. Authenticated hosted artifact delivery, Pages preparation/recovery/publication/live proof and exercised restore remain separate. No local review establishes source intent ratification, human approval, current provider status or full parent acceptance.
+The shared action validator has8inherited SPDX/README advertisement findings. Broader cycles/private adversarial acceptance, Hygiene36 current public identity/allowlist and actual consumer artifact/deployment/live refresh remain separate. All9inventories and runtime adoption stay uncollected. Required policy is not approval.
 
 ## Next dependency-ready work
 
-Reconcile the shared catalog baseline centrally and review this bounded source candidate. Then qualify genuine hosted producer/export/companion/review artifacts under the existing owner chain before selecting a new publication.
+Root reviews the native canary and exact manual source selection, reconciles shared catalog validation centrally, then selects a consumer integration through its existing sole publisher. Qualify actual refreshed public bytes separately; do not close148 from local proof.
 
 ## Parallel changes and reconciliation
 
-Website hosted export and organization intake are coordinated through exact immutable functional pins. Relay graph148 and consumer/cohort153 remain separate. Root semantically reconciles this checkpoint when integrating each PR; do not concatenate old histories.
+Incoming220 producer adoption and221 organization-roadmap v2 intake are preserved byte-for-byte against currentmaina058. Their exact evidence, original clocks and absent hosted/publication identities remain in their linked native-upgrade/v2 records. Organization29/15, Relay153 and fleet acceptance remain independently gated.
 
 ## Privacy and redaction
 
-Only public-safe source identities, hashes and bounded metadata enter the qualification. Raw saved models, archives, logs, credentials and local paths remain outside source. Public roster membership does not authenticate collected coverage.
+Only admitted public source IDs, closed scope, digests, counts and observations enter this handoff. Raw catalog content, excluded names/counts, logs and private paths are omitted. No provider identity, current intent, human approval or deployment is fabricated.
 
 ## Handoff update protocol
 
-Refresh mutable provider facts after domain checks and before PR changes. Validate the strict a725 continuity schema with date-time/URI formats, three negatives, twelve headings and budgets. Keep functional source distinct from docs/hosted/live subjects.
+Refresh after domain checks and immediately before PR presentation. Retain original source clocks and distinct collection/render/provider/publication states. Validate strict formats, negative controls, twelve headings and budgets; the containing revision remains null.
 
 ## Compaction and supersession
 
-Replace this operational checkpoint after the next accepted slice. Git, contracts, qualification and open trackers preserve history; this document grants no provider, merge, recovery or publication authority.
+Git and linked dated evidence retain prior checkpoints. This handoff changes no architecture, strategic priority, canonical graph declaration, human disposition or consumer publication authority.

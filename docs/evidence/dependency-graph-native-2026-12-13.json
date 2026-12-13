@@ -1,0 +1,312 @@
+{
+  "schema": "egohygiene.relay.dependency-graph-native-acceptance/v1",
+  "issue": "https://github.com/egohygiene/relay/issues/148",
+  "observed_at": "2026-12-13T00:23:00Z",
+  "qualified_generator": "936927924b2288b39e9fca9a6c9e9068775e02bb",
+  "owner_catalog": "627b448f655afb2f4366654ba3ca3050389e464a",
+  "declarations_observed_at": "2026-11-09",
+  "public_inventory_observed_at": "2026-11-09T14:06:57Z",
+  "maximum_catalog_age_days": 30,
+  "catalog_freshness": "stale",
+  "canaries": {
+    "egolint": {
+      "repository": "egohygiene/egolint",
+      "source_commit": "7b4bb57f42c27eefcb9842f46bcba025ecd38a49",
+      "maximum_depth": 2,
+      "status": "stale",
+      "direct_declared_edges": [],
+      "boundary_policies": [],
+      "runtime": {
+        "lock_sha256": "44e9b34d5c2531c5c8c4cae83111146f4e812a0188bb665288e69af4bfdfdb6c",
+        "egolint_sha256": "0a5a6ddc760f7f7a741a2f3d2087d1d6c245b38bebabd578ac029ca8f2f372e3",
+        "owner_revisions": {
+          "egolint": "d917ea524962639494e5bb4b3196192238ba57d9",
+          "hygiene": "639a003d5ddc4d242c2cf190eeb59a9fc522d199",
+          "hygiene_adr": "a05b14f8b9e2772124f879f818e09a911e996ad8",
+          "observatory": "f411b83398dd07aa3d5e6e2c89d1e8dfff746085"
+        }
+      },
+      "digests": {
+        "projection": "28a454a9cf0fd095dd0b93251a68ac3fe0cb31aa0618c5c52552c8defc93ed3a",
+        "snapshot": "36b1b8d73e5d917fed94d92a6bf9e225cb0b2297b624c85bf6a65367a90982bd",
+        "receipt": "7a1b24edc88c103de84f8a4c70c5b3f8c36eed03c301673f7f79b883398b51bd"
+      }
+    },
+    "relay": {
+      "repository": "egohygiene/relay",
+      "source_commit": "936927924b2288b39e9fca9a6c9e9068775e02bb",
+      "maximum_depth": 1,
+      "status": "stale",
+      "direct_declared_edges": [
+        {
+          "source": "egohygiene/relay",
+          "target": "egohygiene/egolint"
+        }
+      ],
+      "boundary_policies": [
+        {
+          "policies": [
+            {
+              "contract": null,
+              "contract_status": "required",
+              "id": "RELATIONSHIP-008",
+              "pinning": "immutable-or-versioned"
+            }
+          ],
+          "source": "egohygiene/relay",
+          "target": "egohygiene/egolint"
+        }
+      ],
+      "runtime": {
+        "lock_sha256": "44e9b34d5c2531c5c8c4cae83111146f4e812a0188bb665288e69af4bfdfdb6c",
+        "egolint_sha256": "0a5a6ddc760f7f7a741a2f3d2087d1d6c245b38bebabd578ac029ca8f2f372e3",
+        "owner_revisions": {
+          "egolint": "d917ea524962639494e5bb4b3196192238ba57d9",
+          "hygiene": "639a003d5ddc4d242c2cf190eeb59a9fc522d199",
+          "hygiene_adr": "a05b14f8b9e2772124f879f818e09a911e996ad8",
+          "observatory": "f411b83398dd07aa3d5e6e2c89d1e8dfff746085"
+        }
+      },
+      "digests": {
+        "projection": "8d251cffc326422f1d8b98240c6a16b25c9074d693833d72beae0c5bbb04a7b3",
+        "snapshot": "13aabbd4405e914ecd038996e90ed466f6600f6467f5d112ef64011945f23b54",
+        "receipt": "c5fc0675c956df42272e9bb93b23b5bd9cae2e0ff442a6248c0ccf7ef0c10155"
+      }
+    },
+    "observatory": {
+      "repository": "egohygiene/observatory",
+      "source_commit": "8c8badbf427519c94595faffecbb4b6b184d9b20",
+      "maximum_depth": 2,
+      "status": "stale",
+      "direct_declared_edges": [
+        {
+          "source": "egohygiene/observatory",
+          "target": "egohygiene/egolint"
+        },
+        {
+          "source": "egohygiene/observatory",
+          "target": "egohygiene/relay"
+        },
+        {
+          "source": "egohygiene/relay",
+          "target": "egohygiene/egolint"
+        }
+      ],
+      "boundary_policies": [
+        {
+          "policies": [
+            {
+              "contract": null,
+              "contract_status": "required",
+              "id": "RELATIONSHIP-010",
+              "pinning": "versioned"
+            }
+          ],
+          "source": "egohygiene/observatory",
+          "target": "egohygiene/egolint"
+        },
+        {
+          "policies": [
+            {
+              "contract": null,
+              "contract_status": "required",
+              "id": "RELATIONSHIP-007",
+              "pinning": "immutable"
+            },
+            {
+              "contract": null,
+              "contract_status": "required",
+              "id": "RELATIONSHIP-009",
+              "pinning": "versioned"
+            }
+          ],
+          "source": "egohygiene/observatory",
+          "target": "egohygiene/relay"
+        },
+        {
+          "policies": [
+            {
+              "contract": null,
+              "contract_status": "required",
+              "id": "RELATIONSHIP-008",
+              "pinning": "immutable-or-versioned"
+            }
+          ],
+          "source": "egohygiene/relay",
+          "target": "egohygiene/egolint"
+        }
+      ],
+      "runtime": {
+        "lock_sha256": "44e9b34d5c2531c5c8c4cae83111146f4e812a0188bb665288e69af4bfdfdb6c",
+        "egolint_sha256": "0a5a6ddc760f7f7a741a2f3d2087d1d6c245b38bebabd578ac029ca8f2f372e3",
+        "owner_revisions": {
+          "egolint": "d917ea524962639494e5bb4b3196192238ba57d9",
+          "hygiene": "639a003d5ddc4d242c2cf190eeb59a9fc522d199",
+          "hygiene_adr": "a05b14f8b9e2772124f879f818e09a911e996ad8",
+          "observatory": "f411b83398dd07aa3d5e6e2c89d1e8dfff746085"
+        }
+      },
+      "digests": {
+        "projection": "f3f1296733a759973c9a0d371284c334415775b6f2e17087e5ea69b86dcd07e2",
+        "snapshot": "d3c699723fd3ef8fc3867a46ddbc087c3f7b9fc354aeb84c2447e7a2ae24de29",
+        "receipt": "d647afcf09ef96bb65334908cf77c17836659a29b29a3de91091b451041da0b1"
+      }
+    }
+  },
+  "rendered_chain": {
+    "complete_equal_bundle_files": 33,
+    "manifest_sha256": "19c56fa2fd2decf263690a4d29fbb8db55426f1d062adcfa526c69e0ff85733f",
+    "bundle_digest": "sha256:bcb9473d025c5c3000bd8f709f96d0d9555ba1d858c99925b70f7c8f4c4a25f6",
+    "native_equal_replay_files": [
+      "projection.json",
+      "snapshot.json",
+      "receipt.json"
+    ],
+    "source_preservation": {
+      "source-a": [],
+      "replay-different-checkout-name": [],
+      "egolint-source": []
+    }
+  },
+  "checks": {
+    "focused_profile_renderer_tests": 14,
+    "native_controls": {
+      "status": "passed",
+      "native_checkout_replay_files": 3,
+      "receipt_and_native_negative_controls": [
+        {
+          "case": "mixed-source",
+          "result": "rejected"
+        },
+        {
+          "case": "invented-edge",
+          "result": "rejected"
+        },
+        {
+          "case": "overclaimed-coverage",
+          "result": "rejected"
+        },
+        {
+          "case": "invented-current-status",
+          "result": "rejected"
+        },
+        {
+          "case": "out-of-range-depth",
+          "result": "rejected"
+        },
+        {
+          "case": "unknown-selected-root",
+          "result": "rejected"
+        },
+        {
+          "case": "missing-owner-git-object",
+          "result": "rejected"
+        },
+        {
+          "case": "incompatible-runtime",
+          "result": "rejected"
+        }
+      ],
+      "unvisited_unadmitted_selector": "inert, all three outputs byte-equal"
+    },
+    "browser": {
+      "status": "passed",
+      "scope": "Actual native source627 graph rendered by existing immutable936 action; local browser only, no hosted publication.",
+      "layouts": [
+        {
+          "name": "desktop",
+          "width": 1440,
+          "javaScriptEnabled": true,
+          "directed_edges": 3,
+          "static_fallback": true,
+          "source_links": 9,
+          "keyboard": true,
+          "graph_controls": true,
+          "sizes": {
+            "body": 1440,
+            "document": 1440
+          }
+        },
+        {
+          "name": "mobile",
+          "width": 390,
+          "javaScriptEnabled": true,
+          "directed_edges": 3,
+          "static_fallback": true,
+          "source_links": 9,
+          "keyboard": true,
+          "graph_controls": true,
+          "sizes": {
+            "body": 390,
+            "document": 390
+          }
+        },
+        {
+          "name": "nojs",
+          "width": 320,
+          "javaScriptEnabled": false,
+          "directed_edges": 3,
+          "static_fallback": true,
+          "source_links": 9,
+          "keyboard": true,
+          "graph_controls": false,
+          "sizes": {
+            "body": 320,
+            "document": 320
+          }
+        }
+      ],
+      "errors": []
+    },
+    "empty_consumer_browser": {
+      "status": "passed",
+      "source": "7b4bb57f42c27eefcb9842f46bcba025ecd38a49",
+      "empty_dependency_query": true,
+      "nine_inventories_uncollected": true,
+      "width": 320,
+      "no_js": true,
+      "keyboard": true,
+      "errors": []
+    }
+  },
+  "limitations": [
+    "Local native source and render acceptance only; no new provider artifact, hosted refresh, deployment or issue closure.",
+    "All nine inventory coverage domains, runtime adoption, package dependency inference and excluded topology remain uncollected.",
+    "Required boundary policies are source declarations, not approval, contract delivery or installed integration.",
+    "Hygiene36 inventory/allowlist acceptance, cycles/private adversarial matrix and broader issue148 criteria remain separately owned.",
+    "Initial browser harness used a multi-element single-locator accessor; correcting the accessor required no product change.",
+    "Initial composer invocation supplied release-only generator Git proof without selecting releases; the existing input guard denied it. Correct dependency-only invocation succeeded.",
+    "A nonmember selector that is not reached is inert rather than an invalid root; all three resulting outputs remain byte-equal."
+  ],
+  "baseline_validation": {
+    "command": "python3 scripts/validate_actions.py",
+    "result": "failed",
+    "notes": "Eight inherited SPDX/README action/workflow advertisement findings; no source executable changed by this canary documentation."
+  },
+  "publication_handoff": {
+    "authority": "consumer-owned",
+    "selection": "manual reviewed immutable source only",
+    "default_composer_depth": 1,
+    "explicit_collector_depth": 2,
+    "new_workflow_or_schedule": false,
+    "new_domain_or_registry": false
+  },
+  "shared_composer": {
+    "repository": "egohygiene/egolint",
+    "source_commit": "7b4bb57f42c27eefcb9842f46bcba025ecd38a49",
+    "selected_domains": [
+      "dependencies"
+    ],
+    "maximum_depth": 1,
+    "receipt_sha256": "273ac7ca0992d4088d85de58a56190c75d971d3894409d3cb5110b2f1e2acc0a",
+    "status": "stale",
+    "result": "passed"
+  },
+  "local_harness_hashes": {
+    "run-native-action.py": "45e391814384ba6664a8aa1be49ba6b53fae6e92ee315214569e2425422fdb87",
+    "browser-graph.cjs": "c85e657410f051710e1b042225834dc78934756675a2da3051084f047c81c073",
+    "browser-graph.json": "78eb65918eb2341a4e0ca1ee06780c471a0a3dc2b5780d4854c988c8ddd9c99d",
+    "browser-egolint-empty.json": "f9fb757e79c10d78bb6f9897ef2ff74c0aa9e47a00a7868d12879fa56b673a3c",
+    "negative-controls.json": "9639abdb38c8d4586d429061b16ca6ccbe43104098b93ba3dd06dbd35c8b3ede"
+  }
+}
