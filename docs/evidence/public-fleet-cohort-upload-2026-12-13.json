@@ -1,0 +1,685 @@
+{
+  "artifact": {
+    "created_at": "2026-12-13T00:34:28Z",
+    "expires_at": "2027-01-12T00:34:26Z",
+    "id": 16646774619,
+    "name": "public-repository-intelligence-fleet-v1-49046266555-1",
+    "sha256": "5816a148422c61ef2b72ce569d596c2b678949e0a333bf7634f29de9919a349f",
+    "size_bytes": 178358
+  },
+  "files": {
+    "fleet-artifact.json": {
+      "sha256": "3150cafec43cdcdc260f788b2c0465fd74c09c2d28389fb8ba66c586bb76918b",
+      "size_bytes": 20897
+    },
+    "fleet.json": {
+      "sha256": "72aa9bbca2009fcbc3bca1d2db2cceba6840586984e877a03181d4770959ddd4",
+      "size_bytes": 2637860
+    }
+  },
+  "generator": {
+    "implementation_sha256": "92b1e39f783cd22f0651bdb4489987f41a9f5c2058b9ab8d06c9d747686c9d8c",
+    "repository": "egohygiene/relay",
+    "revision": "7a6cddb327aed41b8e05c7769e31753cf9370608"
+  },
+  "handoff_expires_at": "2027-01-12T00:32:22Z",
+  "hosted_runtime": {
+    "assembler_sha256": "453110cecf84c2da1ea32815eb71257dbb7ada4b2ffe6da1ebbbbb4caf549646",
+    "egolint_sha256": "e4a176eeda39f62fbe282203399e19282bc06e2c8fb3c94a661917c3c4192e5a",
+    "lock_sha256": "13c9d3dc38e2c52b564401c5a01e25600eb2cb761cb34c9db006e91192f3aa80",
+    "normalizer_sha256": "94af44c5a4980d5bc2b457d4937078bedb2b43247e191a6c49fb0bcaf7b20453",
+    "pins": {
+      "integration_issue": "https://github.com/egohygiene/relay/issues/153",
+      "profile": "public-fleet-review-only/v1",
+      "publication": "denied",
+      "schema": "egohygiene.relay.public-fleet-lock/v1",
+      "sources": {
+        "egolint": {
+          "files": {
+            ".config/rules/repository-intelligence-coverage-sources.v1.json": "d092a56ac69eb27bbdab60ee322e8eaa0dcd59c74a77ef4e98b7dae02b159870",
+            ".config/rules/repository-intelligence.v1.toml": "a0a03c63a722a0af37109976abb40a6691a6cd2cd8e7d25b412862a40b744993",
+            "Cargo.lock": "ecca8f57ebf40c8207ae113a7e14e4522393a8a10dc5f6576b59b6f7b48a96ab",
+            "Cargo.toml": "0949d1e241d8346e8485885b929892a018dd04d098d1cd3c13915c007f4510c6",
+            "rust-toolchain.toml": "24e1453b4e314d5d4407c1da60e7c7eac3914e7483b5098efd436cdd5978fccd",
+            "schemas/intelligence-coverage-report.schema.json": "1e2742f003d780900f7b7de2d6556b07a71be623742906b79b4965aadb78eb20",
+            "schemas/repository-intelligence-report.schema.json": "fa2d0ac0660a6ebdca23f450aa2400017835bfa6a0ae8b3ddaecf7f352155716",
+            "schemas/repository-intelligence.schema.json": "06cee6d863c6c2c9b5009b85fba8574aa55535fffecaa06415b839b0d6c752f5"
+          },
+          "repository": "egohygiene/egolint",
+          "revision": "d917ea524962639494e5bb4b3196192238ba57d9",
+          "tree": "033b3d4c4b91d31de7e9004744dcf97549d12de8"
+        },
+        "hygiene": {
+          "files": {
+            "catalog/repository-intelligence-vocabulary.json": "e61ac19d7907b80d3e1d3e9158d34039a5da43208c309b81919105a9450f8cd7",
+            "docs/ecosystem/REPOSITORY_INTELLIGENCE_COVERAGE.md": "e2889b9481d05afeb3f8e030887ccf1420827ab2ee4cfb524cdfea0a09e1e5f5",
+            "schemas/repository-intelligence.alpha2.schema.json": "7fd7b19c22b2df8c4c6b6f6e8b7c36ae9082a1c415786dc23e33090790c45cf1",
+            "tools/intelligence.py": "a46e0899fc50c8b03a51f1b1cf80c8ca8b8a7f4e6a4dfcae3fdb067f14c7a4c5"
+          },
+          "repository": "egohygiene/hygiene",
+          "revision": "639a003d5ddc4d242c2cf190eeb59a9fc522d199",
+          "tree": "212a81d3f0527dc925ab1379afacaffeebb23658"
+        },
+        "hygiene_catalog": {
+          "files": {
+            "schemas/repository-catalog.v1.schema.json": "a5cfd6e465b4e6fd38eb4e2227e484c5e04d86281edfc6cdc9ee34366a93344d",
+            "tools/catalog.py": "8737c354f0efcbfb96c905ab78c611ec37a44a82f32f373c3cf97899882c494c"
+          },
+          "repository": "egohygiene/hygiene",
+          "revision": "fa41ccc95d0cd0365b38008e02bdc67b928c5ed2",
+          "tree": "d381e20f4d2204d701c32a7bdc863480bcbc3a95"
+        },
+        "observatory": {
+          "files": {
+            "contracts/hygiene.repository-intelligence.alpha2.lock.json": "df0b55290173a574c079f12018e316d0ee68bf0bd8a1d7092793889622a9dec1",
+            "schemas/repository-intelligence-fleet.v1.schema.json": "743e2e1eb52d6182ad401d5d32881360315e873a082f8fde37c1002949cfe793",
+            "schemas/repository-intelligence-read-model.v1.schema.json": "1671c32157a1224695bc81e9c89f2c04516954f6d593f1f8483835a7556a7a53",
+            "src/observatory/intelligence.py": "d6a4b29580edad547f667f184457420b01cde6bae34198ade9c56351baacabe6"
+          },
+          "repository": "egohygiene/observatory",
+          "revision": "f411b83398dd07aa3d5e6e2c89d1e8dfff746085",
+          "tree": "bf621ef1b6c389979179e27c0f074b25d6f1565e"
+        }
+      }
+    },
+    "shared_runtime_sha256": "011034b57cd27ffe3f70b7572053e236fcff723e858d89ef907544fbe8b19311"
+  },
+  "jobs": [
+    {
+      "conclusion": "success",
+      "id": 150864304008,
+      "name": "Validate explicit ordinary artifact mode"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 150864304947,
+      "name": "Generate Repository Intelligence site artifact"
+    },
+    {
+      "conclusion": "success",
+      "id": 150864341673,
+      "name": "Retain the exact public fleet handoff"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 150864343293,
+      "name": "Compare an exact retained baseline with a fresh native public capture"
+    },
+    {
+      "conclusion": "skipped",
+      "id": 150864343381,
+      "name": "Retain one real normalized public snapshot seed"
+    }
+  ],
+  "local_runtime": {
+    "assembler_sha256": "453110cecf84c2da1ea32815eb71257dbb7ada4b2ffe6da1ebbbbb4caf549646",
+    "egolint_sha256": "0a5a6ddc760f7f7a741a2f3d2087d1d6c245b38bebabd578ac029ca8f2f372e3",
+    "lock_sha256": "13c9d3dc38e2c52b564401c5a01e25600eb2cb761cb34c9db006e91192f3aa80",
+    "normalizer_sha256": "94af44c5a4980d5bc2b457d4937078bedb2b43247e191a6c49fb0bcaf7b20453",
+    "pins": {
+      "integration_issue": "https://github.com/egohygiene/relay/issues/153",
+      "profile": "public-fleet-review-only/v1",
+      "publication": "denied",
+      "schema": "egohygiene.relay.public-fleet-lock/v1",
+      "sources": {
+        "egolint": {
+          "files": {
+            ".config/rules/repository-intelligence-coverage-sources.v1.json": "d092a56ac69eb27bbdab60ee322e8eaa0dcd59c74a77ef4e98b7dae02b159870",
+            ".config/rules/repository-intelligence.v1.toml": "a0a03c63a722a0af37109976abb40a6691a6cd2cd8e7d25b412862a40b744993",
+            "Cargo.lock": "ecca8f57ebf40c8207ae113a7e14e4522393a8a10dc5f6576b59b6f7b48a96ab",
+            "Cargo.toml": "0949d1e241d8346e8485885b929892a018dd04d098d1cd3c13915c007f4510c6",
+            "rust-toolchain.toml": "24e1453b4e314d5d4407c1da60e7c7eac3914e7483b5098efd436cdd5978fccd",
+            "schemas/intelligence-coverage-report.schema.json": "1e2742f003d780900f7b7de2d6556b07a71be623742906b79b4965aadb78eb20",
+            "schemas/repository-intelligence-report.schema.json": "fa2d0ac0660a6ebdca23f450aa2400017835bfa6a0ae8b3ddaecf7f352155716",
+            "schemas/repository-intelligence.schema.json": "06cee6d863c6c2c9b5009b85fba8574aa55535fffecaa06415b839b0d6c752f5"
+          },
+          "repository": "egohygiene/egolint",
+          "revision": "d917ea524962639494e5bb4b3196192238ba57d9",
+          "tree": "033b3d4c4b91d31de7e9004744dcf97549d12de8"
+        },
+        "hygiene": {
+          "files": {
+            "catalog/repository-intelligence-vocabulary.json": "e61ac19d7907b80d3e1d3e9158d34039a5da43208c309b81919105a9450f8cd7",
+            "docs/ecosystem/REPOSITORY_INTELLIGENCE_COVERAGE.md": "e2889b9481d05afeb3f8e030887ccf1420827ab2ee4cfb524cdfea0a09e1e5f5",
+            "schemas/repository-intelligence.alpha2.schema.json": "7fd7b19c22b2df8c4c6b6f6e8b7c36ae9082a1c415786dc23e33090790c45cf1",
+            "tools/intelligence.py": "a46e0899fc50c8b03a51f1b1cf80c8ca8b8a7f4e6a4dfcae3fdb067f14c7a4c5"
+          },
+          "repository": "egohygiene/hygiene",
+          "revision": "639a003d5ddc4d242c2cf190eeb59a9fc522d199",
+          "tree": "212a81d3f0527dc925ab1379afacaffeebb23658"
+        },
+        "hygiene_catalog": {
+          "files": {
+            "schemas/repository-catalog.v1.schema.json": "a5cfd6e465b4e6fd38eb4e2227e484c5e04d86281edfc6cdc9ee34366a93344d",
+            "tools/catalog.py": "8737c354f0efcbfb96c905ab78c611ec37a44a82f32f373c3cf97899882c494c"
+          },
+          "repository": "egohygiene/hygiene",
+          "revision": "fa41ccc95d0cd0365b38008e02bdc67b928c5ed2",
+          "tree": "d381e20f4d2204d701c32a7bdc863480bcbc3a95"
+        },
+        "observatory": {
+          "files": {
+            "contracts/hygiene.repository-intelligence.alpha2.lock.json": "df0b55290173a574c079f12018e316d0ee68bf0bd8a1d7092793889622a9dec1",
+            "schemas/repository-intelligence-fleet.v1.schema.json": "743e2e1eb52d6182ad401d5d32881360315e873a082f8fde37c1002949cfe793",
+            "schemas/repository-intelligence-read-model.v1.schema.json": "1671c32157a1224695bc81e9c89f2c04516954f6d593f1f8483835a7556a7a53",
+            "src/observatory/intelligence.py": "d6a4b29580edad547f667f184457420b01cde6bae34198ade9c56351baacabe6"
+          },
+          "repository": "egohygiene/observatory",
+          "revision": "f411b83398dd07aa3d5e6e2c89d1e8dfff746085",
+          "tree": "bf621ef1b6c389979179e27c0f074b25d6f1565e"
+        }
+      }
+    },
+    "shared_runtime_sha256": "011034b57cd27ffe3f70b7572053e236fcff723e858d89ef907544fbe8b19311"
+  },
+  "native_model_count": 6,
+  "native_replay": "byte-identical canonical fleet through unchanged selected owner and actual original9archive selections",
+  "observed_at": "2026-12-13T00:32:22Z",
+  "plan_sha256": "c1a6f5a0f09a29377ae46201d8ddbc9af0b4a95c1737320bf48e8b621dbfa1d4",
+  "producer": {
+    "event_name": "workflow_dispatch",
+    "repository": "egohygiene/relay",
+    "repository_id": 1321918958,
+    "run_attempt": 1,
+    "run_id": 49046266555,
+    "source_commit": "a058a330a2e86408dfa654abbbe73cd7cdaf731c"
+  },
+  "public_context_count": 4,
+  "qualified_at": "2026-12-13T00:37:14Z",
+  "remaining": "Existing consumer export/intake/companion receipt, Pages/live/recovery/upkeep and complete Pace31/Relay153 acceptance remain separately qualified.",
+  "repositories": [
+    {
+      "acquisition": {
+        "candidate": "missing",
+        "last_known": "missing",
+        "repository": "egohygiene/aether"
+      },
+      "admission": null,
+      "coverage": null,
+      "public_input_sha256": null,
+      "reason": "UNAVAILABLE",
+      "repository": "egohygiene/aether",
+      "represented_commit": null,
+      "requested_commit": "7abe9b59d3eb98c42a3ce54cf4cfc7b55474e139",
+      "snapshot_sha256": null,
+      "status": "unavailable"
+    },
+    {
+      "acquisition": {
+        "candidate": "available",
+        "last_known": "missing",
+        "repository": "egohygiene/akashic"
+      },
+      "admission": "projection",
+      "coverage": {
+        "checks": {
+          "collection": "partial",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T06:45:50Z",
+          "reason": "incomplete"
+        },
+        "decisions": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "deployments": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "git": {
+          "collection": "partial",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T06:45:51Z",
+          "reason": "truncated"
+        },
+        "history": {
+          "collection": "partial",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T06:45:51Z",
+          "reason": "incomplete"
+        },
+        "issues": {
+          "collection": "observed",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T06:45:48Z",
+          "reason": "complete"
+        },
+        "pull_requests": {
+          "collection": "observed",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T06:45:50Z",
+          "reason": "complete"
+        },
+        "releases": {
+          "collection": "observed_empty",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T06:45:50Z",
+          "reason": "complete"
+        },
+        "roadmap": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        }
+      },
+      "public_input_sha256": "30820dab48126ffbd5c619bf0071182c5b639e1f26b706d5f457c1859d6d3033",
+      "reason": null,
+      "repository": "egohygiene/akashic",
+      "represented_commit": "e525fcecf81fdc661f862631cb34ba4bc819951a",
+      "requested_commit": "e525fcecf81fdc661f862631cb34ba4bc819951a",
+      "snapshot_sha256": "7efb967200c1fd6f493f7bb4db9a1e5514c3ece3f7a5dd0b5820fe1b0c02d720",
+      "status": "stale"
+    },
+    {
+      "acquisition": {
+        "candidate": "missing",
+        "last_known": "missing",
+        "repository": "egohygiene/egolint"
+      },
+      "admission": null,
+      "coverage": null,
+      "public_input_sha256": null,
+      "reason": "UNAVAILABLE",
+      "repository": "egohygiene/egolint",
+      "represented_commit": null,
+      "requested_commit": "c80a322608b90916160bca95e36afcfa02d50756",
+      "snapshot_sha256": null,
+      "status": "unavailable"
+    },
+    {
+      "acquisition": {
+        "candidate": "available",
+        "last_known": "missing",
+        "repository": "egohygiene/empathy"
+      },
+      "admission": "projection",
+      "coverage": {
+        "checks": {
+          "collection": "partial",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T08:03:30Z",
+          "reason": "incomplete"
+        },
+        "decisions": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "deployments": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "git": {
+          "collection": "partial",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T08:03:31Z",
+          "reason": "truncated"
+        },
+        "history": {
+          "collection": "partial",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T08:03:31Z",
+          "reason": "incomplete"
+        },
+        "issues": {
+          "collection": "observed",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T08:03:28Z",
+          "reason": "complete"
+        },
+        "pull_requests": {
+          "collection": "observed",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T08:03:29Z",
+          "reason": "complete"
+        },
+        "releases": {
+          "collection": "observed_empty",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T08:03:31Z",
+          "reason": "complete"
+        },
+        "roadmap": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        }
+      },
+      "public_input_sha256": "d4d83569775383b0a2e3649667a579d8700191c032c6a7225f7f122f043f27be",
+      "reason": null,
+      "repository": "egohygiene/empathy",
+      "represented_commit": "8688538ed5202cbbb63f41a0eb432a6d1a65ba46",
+      "requested_commit": "8688538ed5202cbbb63f41a0eb432a6d1a65ba46",
+      "snapshot_sha256": "8ccf0a887e174d96fe49c7541cb36ddd6441ad60164cd4850d23ecf9ab3b09c6",
+      "status": "stale"
+    },
+    {
+      "acquisition": {
+        "candidate": "available",
+        "last_known": "available",
+        "repository": "egohygiene/holon"
+      },
+      "admission": "projection",
+      "coverage": {
+        "checks": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:24:26Z",
+          "reason": "filtered"
+        },
+        "decisions": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "deployments": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "git": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:24:27Z",
+          "reason": "truncated"
+        },
+        "history": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:24:27Z",
+          "reason": "incomplete"
+        },
+        "issues": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:24:26Z",
+          "reason": "incomplete"
+        },
+        "pull_requests": {
+          "collection": "observed",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:24:26Z",
+          "reason": "complete"
+        },
+        "releases": {
+          "collection": "observed_empty",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:24:27Z",
+          "reason": "complete"
+        },
+        "roadmap": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        }
+      },
+      "public_input_sha256": "ca2f991c2b33ba8a4620a28eb786f54e203c09ce16eb9419904cb6c5f5b45bd0",
+      "reason": null,
+      "repository": "egohygiene/holon",
+      "represented_commit": "5040bbcddb797d8008414b1583894caf7148b41d",
+      "requested_commit": "5040bbcddb797d8008414b1583894caf7148b41d",
+      "snapshot_sha256": "2cbe445d5559ebc265ecd59a127948e117070da88eb5d0de53177a09629de2df",
+      "status": "stale"
+    },
+    {
+      "acquisition": {
+        "candidate": "available",
+        "last_known": "available",
+        "repository": "egohygiene/hygiene"
+      },
+      "admission": "projection",
+      "coverage": {
+        "checks": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:24:25Z",
+          "reason": "filtered"
+        },
+        "decisions": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "deployments": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "git": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:24:25Z",
+          "reason": "truncated"
+        },
+        "history": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:24:25Z",
+          "reason": "incomplete"
+        },
+        "issues": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:24:24Z",
+          "reason": "incomplete"
+        },
+        "pull_requests": {
+          "collection": "observed",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:24:24Z",
+          "reason": "complete"
+        },
+        "releases": {
+          "collection": "observed_empty",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:24:25Z",
+          "reason": "complete"
+        },
+        "roadmap": {
+          "collection": "observed",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:24:25Z",
+          "reason": "complete"
+        }
+      },
+      "public_input_sha256": "4da1a6b6612eb1e1e74cda1f87e066478c7c70ab154aa3f9b0ec65ae432473ab",
+      "reason": null,
+      "repository": "egohygiene/hygiene",
+      "represented_commit": "aec67dc6f1556f5deb8cb8e6bc120d9b4625d2ad",
+      "requested_commit": "aec67dc6f1556f5deb8cb8e6bc120d9b4625d2ad",
+      "snapshot_sha256": "0a7640567b9c9a9f921e135235fe976c4ee21f7b458f8f9a46ae39321312c0d4",
+      "status": "stale"
+    },
+    {
+      "acquisition": {
+        "candidate": "available",
+        "last_known": "missing",
+        "repository": "egohygiene/identity"
+      },
+      "admission": "projection",
+      "coverage": {
+        "checks": {
+          "collection": "partial",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T11:09:15Z",
+          "reason": "filtered"
+        },
+        "decisions": {
+          "collection": "observed",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T11:09:16Z",
+          "reason": "complete"
+        },
+        "deployments": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "git": {
+          "collection": "partial",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T11:09:16Z",
+          "reason": "truncated"
+        },
+        "history": {
+          "collection": "partial",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T11:09:16Z",
+          "reason": "incomplete"
+        },
+        "issues": {
+          "collection": "observed",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T11:09:13Z",
+          "reason": "complete"
+        },
+        "pull_requests": {
+          "collection": "partial",
+          "freshness": "stale",
+          "observed_at": "2026-12-09T11:09:14Z",
+          "reason": "incomplete"
+        },
+        "releases": {
+          "collection": "unavailable",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "provider_unavailable"
+        },
+        "roadmap": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        }
+      },
+      "public_input_sha256": "2c6446191d65b674406bd236f9a8562cd66bdf6038acc949d8a4165dcc06da1c",
+      "reason": null,
+      "repository": "egohygiene/identity",
+      "represented_commit": "f153c2ad5d96d50fd7219def8c55ce03a83110ee",
+      "requested_commit": "f153c2ad5d96d50fd7219def8c55ce03a83110ee",
+      "snapshot_sha256": "1c4751fffd1d7b129dff6b4849411d2cfee399b4f34a7f1a6fba3175527b28ae",
+      "status": "stale"
+    },
+    {
+      "acquisition": {
+        "candidate": "missing",
+        "last_known": "missing",
+        "repository": "egohygiene/mantle"
+      },
+      "admission": null,
+      "coverage": null,
+      "public_input_sha256": null,
+      "reason": "UNAVAILABLE",
+      "repository": "egohygiene/mantle",
+      "represented_commit": null,
+      "requested_commit": "4888ff58c563e295718cde5f002afb9aa999e3fa",
+      "snapshot_sha256": null,
+      "status": "unavailable"
+    },
+    {
+      "acquisition": {
+        "candidate": "missing",
+        "last_known": "missing",
+        "repository": "egohygiene/realm"
+      },
+      "admission": null,
+      "coverage": null,
+      "public_input_sha256": null,
+      "reason": "UNAVAILABLE",
+      "repository": "egohygiene/realm",
+      "represented_commit": null,
+      "requested_commit": "920b185e2ffe98f42319baa131b7130891869991",
+      "snapshot_sha256": null,
+      "status": "unavailable"
+    },
+    {
+      "acquisition": {
+        "candidate": "available",
+        "last_known": "available",
+        "repository": "egohygiene/relay"
+      },
+      "admission": "projection",
+      "coverage": {
+        "checks": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:28:13Z",
+          "reason": "filtered"
+        },
+        "decisions": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "deployments": {
+          "collection": "uncollected",
+          "freshness": "unknown",
+          "observed_at": null,
+          "reason": "not_requested"
+        },
+        "git": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:28:13Z",
+          "reason": "truncated"
+        },
+        "history": {
+          "collection": "partial",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:28:13Z",
+          "reason": "incomplete"
+        },
+        "issues": {
+          "collection": "observed",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:28:11Z",
+          "reason": "complete"
+        },
+        "pull_requests": {
+          "collection": "observed",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:28:12Z",
+          "reason": "complete"
+        },
+        "releases": {
+          "collection": "observed",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:28:13Z",
+          "reason": "complete"
+        },
+        "roadmap": {
+          "collection": "observed",
+          "freshness": "current",
+          "observed_at": "2026-12-13T00:28:16Z",
+          "reason": "complete"
+        }
+      },
+      "public_input_sha256": "85876883f13fa1cb61a72e3212dbb3177a59ca30967fa42fd9742e906eb7bff9",
+      "reason": null,
+      "repository": "egohygiene/relay",
+      "represented_commit": "8a368d3f904e8e12d20160a41e029f61cb0c35ec",
+      "requested_commit": "8a368d3f904e8e12d20160a41e029f61cb0c35ec",
+      "snapshot_sha256": "1bafd6f5f9756b621f6f26c61028da95bbaa7a4a9eb4c12e359a1bda089bad73",
+      "status": "stale"
+    }
+  ],
+  "scope": "Actual successful main ordinary fleet upload, exact original bytes and native captured-input replay; no consumer publication claim.",
+  "status": "partial",
+  "workflow": ".github/workflows/repository-intelligence.yml"
+}
