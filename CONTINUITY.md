@@ -7,19 +7,20 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-12T23:05:49Z'
+  updated_at: '2026-12-13T00:25:31Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Prepare the next public fleet source cohort without upgrading local evidence into provider artifacts.
+  purpose: Admit the independent organization-roadmap v2 export through the existing review owner chain.
   includes:
-  - Same-schema artifact-plan fixture retaining the three original producer selections.
-  - Explicit next-cohort null slots and a separate publication-denied local six-source rehearsal.
+  - Explicit closed v2 manifest/receipt profile with original native source identity and clocks.
+  - V1 compatibility, public 30 admission, unchanged route/resource constraints and sanitized denial.
+  - Local source qualification separated from authenticated hosted artifacts and publication.
   excludes:
-  - No new production selection, collector, schema, generator, publisher or live navigation.
-  - No fabricated artifact identity, current intent, human acceptance or parent closure.
+  - No new Core domain, registry or generic HTML/script allowlist expansion.
+  - No new live publication, restore, human approval or full issue29 acceptance.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -32,97 +33,102 @@ scope:
   - SYSTEM.md
   - DECISIONS.md
   - ROADMAP.md
-  - docs/public-fleet-artifact-delivery.md
-  - tests/fixtures/public-fleet-next-cohort/source-only-plan.json
-  - tests/fixtures/public-fleet-next-cohort/qualification.json
-  - tests/test_public_fleet_next_cohort.py
+  - actions/repository-intelligence-static-intake/README.md
+  - actions/repository-intelligence-static-intake/scripts/static_intake.py
+  - actions/repository-intelligence-static-intake/contracts/export-owner.v2.lock.json
+  - docs/evidence/organization-roadmap-v2-static-intake-2026-12-13.json
+  - docs/intelligence/native-upgrade-2026-12-13.json
 work:
-  objective: Prepare the next public fleet source cohort without upgrading local evidence into provider artifacts.
+  objective: Admit the independent organization-roadmap v2 export through the existing review owner chain.
   success_conditions:
-  - Retain the original three provider tuples exactly and leave next-three artifact slots null.
-  - Require explicit admitted public context and isolate a missing-context source.
-  - Qualify six actual local projections separately, preserving original clocks and stale source evidence.
+  - Keep Core/Audits/Sanity closed and native roadmap identity outside Core.
+  - Bind exact source, schema, digest, state and original clock without changing producer bytes.
+  - Preserve v1, public 30 scope, native39 routes and existing publication/recovery authority.
   active_issue:
     provider: github
-    id: egohygiene/relay#153
-    url: https://github.com/egohygiene/relay/issues/153
+    id: egohygiene/.github#29
+    url: https://github.com/egohygiene/.github/issues/29
   next:
     kind: action
-    id: review-next-cohort-source-and-artifact-handoff
-    description: Review the three consumer drafts and the unchanged-schema handoff before selecting actual successful
-      retained source artifacts.
-    readiness: ready
+    id: repair-shared-gate-and-review-v2-intake
+    description: Reconcile the shared catalog validation baseline centrally, then review this bounded
+      source candidate.
+    readiness: blocked
     references:
-    - https://github.com/egohygiene/pace/issues/31
-    - https://github.com/egohygiene/hygiene/pull/132
-    - https://github.com/egohygiene/holon/pull/113
-    - https://github.com/egohygiene/relay/pull/216
-    depends_on: []
+    - https://github.com/egohygiene/.github/issues/29
+    - https://github.com/egohygiene/.github/issues/15
+    depends_on:
+    - shared-relay-action-catalog-validation
 state:
   base:
-    revision: 890de741143087105e7b27a6497a4c3e1a40d688
+    revision: 8a368d3f904e8e12d20160a41e029f61cb0c35ec
     ref: refs/heads/main
-    verified_at: '2026-12-12T23:05:49Z'
+    verified_at: '2026-12-13T00:25:31Z'
   candidate:
-    branch: feat/153-next-cohort-source-20261210
-    revision: null
-    pull_request:
-      provider: github
-      id: egohygiene/relay#217
-      url: https://github.com/egohygiene/relay/pull/217
-    handoff_state: review-reference-recorded
+    branch: feat/29-hosted-roadmap-v2-intake-20261213
+    revision: c25644b6791078f8ff42d3b0168434d29c9552fd
+    pull_request: null
+    handoff_state: in-progress
   live:
     status: verified
-    observed_at: '2026-12-12T23:05:49Z'
-    default_branch_revision: 890de741143087105e7b27a6497a4c3e1a40d688
+    observed_at: '2026-12-13T00:25:31Z'
+    default_branch_revision: 8a368d3f904e8e12d20160a41e029f61cb0c35ec
     issue_state: open
-    pull_request_state: open
-    notes: 'Current main 890de741143087105e7b27a6497a4c3e1a40d688 and issue state were refreshed. Merged foundations:
-      Relay215,Relay218,Relay219,Relay216. This candidate reconciles only the operational checkpoint; original
-      qualified source e81d97bf69ef3ba3dbd45a486b870194aa2daed0 and its owner/runtime bytes are retained. No
-      new hosted artifact, deployment, release or human disposition is inferred.'
-  parallel_changes: []
+    pull_request_state: not-applicable
+    notes: Raw read-only provider GETs confirm this default main and no open PR for the candidate branch.
+      Organization29 and15 stay open. Functional source is separate from the containing documentation
+      revision.
+  parallel_changes:
+  - provider: github
+    id: egohygiene/.github#15
+    url: https://github.com/egohygiene/.github/issues/15
+  - provider: github
+    id: egohygiene/relay#148
+    url: https://github.com/egohygiene/relay/issues/148
+  - provider: github
+    id: egohygiene/relay#153
+    url: https://github.com/egohygiene/relay/issues/153
 review:
   status: partial
-  reviewed_at: '2026-12-12T23:05:49Z'
+  reviewed_at: '2026-12-13T00:25:31Z'
   reviewed_by: Codex
   evidence:
-  - command: Six focused next-cohort plan/native regression methods with retained real sources and pinned runtime
+  - command: python3 -m unittest discover -s tests -p 'test_static_intake*.py'
     outcome: passed
-    observed_at: '2026-12-10T05:23:58Z'
-    notes: No skips. Actual provider-plan replay keeps3observed/next3unavailable. Separate local six-model rehearsal
-      succeeds only with explicit admitted Aether context; new3retain stale evidence.
-  - command: Actual producer tuple, unchanged schema and public-context comparison
+    observed_at: '2026-12-13T00:25:31Z'
+    notes: 30 controls; v1 compatibility, v2 binding, source/clock/digest/domain denial and sanitized
+      private/no-stage CLI proof.
+  - command: Actual website 249 local populated-v2/absent-v2/legacy-v1 native static_intake.py CLI
     outcome: passed
-    observed_at: '2026-12-10T05:30:00Z'
-    notes: Original3 artifact tuples unchanged; no private/unknown context admitted. Local projections and native
-      receipts cannot substitute for provider artifact selections.
-  - command: Strict a725 continuity formats/three negative controls/twelve headings/budgets and diff whitespace
+    observed_at: '2026-12-13T00:25:31Z'
+    notes: Three directory cases preserve every producer byte,53 files/39 routes and original clocks;
+      archive/provider identities remain null.
+  - command: python3 scripts/validate_actions.py
+    outcome: failed
+    observed_at: '2026-12-13T00:25:31Z'
+    notes: Seven baseline review-feed SPDX/root README advertisement diagnostics remain in untouched shared
+      files; domain qualification stays separate.
+  - command: Strict a725 CONT schema/formats/three negatives/twelve headings/budgets and git diff --check
     outcome: passed
-    observed_at: '2026-12-10T05:30:00Z'
-    notes: Pre-PR checkpoint validation.
-  - command: New hosted source artifacts, organization intake/publication and broad Relay suite
+    observed_at: '2026-12-13T00:25:31Z'
+    notes: Deterministic local checkpoint validation; official released conformer not claimed.
+  - command: Hosted artifacts/review, Pages preparation/recovery/deployment/live and broad CI
     outcome: not-run
-    observed_at: '2026-12-10T05:30:00Z'
-    notes: These require separately reviewed consumer/source selections; no local replay upgrades their acceptance.
-  - command: Exact-main integration, production closure, strict continuity and current-main source-delta whitespace
-      checks
-    outcome: passed
-    observed_at: '2026-12-12T23:05:49Z'
-    notes: Only CONTINUITY conflicted. Incoming production source bytes match already-qualified main exactly;
-      candidate-owned workflow/catalog bytes are retained. Upstream nonconflicting tests/docs are retained.
-      Existing domain evidence is historical, not rerun or retimed. Whole incoming-tree whitespace also reported
-      three inherited blank context lines in the unchanged unapplied review patch; those bytes are retained
-      and the new delta against current main passes.
+    observed_at: '2026-12-13T00:25:31Z'
+    notes: Separate acceptance subjects; no public operation performed.
   environment_limitations:
-  - Local six-source normalization is publication-denied and distinct from the artifact-backed production model.
-  - Hygiene/Holon/Relay source evidence retains its actual collection time and stale intent/dependency states.
-  - Existing broader suite/catalog debt and live publication acceptance remain separate.
+  - Static qualification uses directory mode and has no authenticated ZIP/provider identity.
+  - Genuine hosted roadmap producer, companion/review and new Pages recovery/publication/live acceptance
+    remain separate.
+  - No scheduling dependency/topology changed; no GitHub scheduling acceptance is inferred from local
+    tests.
+  - Shared validate_actions.py still reports seven pre-existing review-feed SPDX/root README advertisement
+    diagnostics; unrelated files are untouched.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
   redactions:
-  - Raw process logs, private paths and unrelated task context are omitted.
+  - Raw logs, candidate model bytes, staging paths and unrelated task context omitted.
   excluded:
   - secrets-and-credentials
   - private-conversation-text
@@ -137,48 +143,48 @@ privacy:
 
 ## Purpose and precedence
 
-Prepare an inspectable next-cohort artifact handoff under existing owner contracts. User/runtime instructions, scoped rules, live state and canonical source precede this checkpoint.
+User/runtime instructions, scoped rules, verified provider state and canonical owners precede this checkpoint. Website exports, Observatory owns semantics, Relay reviews and the consumer owns publication.
 
 ## Resume protocol
 
-Read the fleet artifact guide, fixture and qualification metadata. Recheck consumer drafts and actual retained provider artifacts before updating production selections.
+Read the v2 contracts and qualification before selecting a profile. Refresh default main, candidate/issue and actual artifact state; retain historical v1 source and recovery evidence separately.
 
 ## Current objective and success conditions
 
-Prepare the next public fleet source cohort without upgrading local evidence into provider artifacts.
+Admit independent organization-roadmap v2 through the existing owner chain, preserving exact native identity/original clocks, public 30 scope,39 routes and v1 compatibility.
 
 ## State snapshot
 
-Current main `890de741143087105e7b27a6497a4c3e1a40d688` was refreshed at `2026-12-12T23:05:49Z`. User-authorized integration follows Relay215,Relay218,Relay219,Relay216. This candidate retains qualified source `e81d97bf69ef3ba3dbd45a486b870194aa2daed0`; its containing revision is null and PR#217 is open at this observation. Build, artifact, publication and human-review boundaries remain independent.
+At 00:25:31Z the recorded main was rechecked and no candidate PR existed. The recorded functional source is immutable; this containing docs/checkpoint does not identify itself. Trackers29 and15 remain open.
 
 ## Completed and material changes
 
-The ten-row existing-schema fixture preserves the original3 real producer tuples, next3 null artifact slots and4explicit public contexts. A separate actual local six-projection rehearsal proves compatibility while retaining all original clocks. No product executable, source pipeline or production/UI selection changes.
+Merged main 8a368d3 retains the prior source-upgrade qualification and REL-Q03 planned/incomplete state with REL-Q02 prerequisite; its provider capture/seed/publication gates remain separate. The explicit Relay export-profile selects separately locked website v2 schema and receipt. Native roadmap state, input/presentation/owner and clock remain outside the three closed Core models; all prior markup/navigation/public-scope constraints remain.
 
 ## Validation and review evidence
 
-All6 focused methods pass without skips against real retained projections and the pinned runtime. The production-shaped fixture stays3observed/next3unavailable. Local six-source normalization requires the explicit public Aether context and preserves stale new3 states. Strict continuity checks pass.
+Thirty focused static tests and actual local website populated-v2/absent-v2/legacy-v1 CLI exports pass; all 53 producer files/39 routes are preserved. Source/clock/digest/domain mismatch and sanitized private/no-stage denial pass. Shared action-catalog validation retains seven baseline errors, so the next review handoff stays blocked pending central reconciliation.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Actual new provider artifact production and later consumer publication are not run. Holon/Relay Roadmap remains uncollected pending source/projection repair; Hygiene Dependencies stays uncollected in its bounded native profile. Source/identity/Pages blockers stay in consumer drafts.
+The unrelated shared action catalog gate remains failed; root coordinates it outside this slice. Authenticated hosted artifact delivery, Pages preparation/recovery/publication/live proof and exercised restore remain separate. No local review establishes source intent ratification, human approval, current provider status or full parent acceptance.
 
 ## Next dependency-ready work
 
-Review the three source producer drafts and their source holds. After integration, capture exact successful same-source retained artifacts through the existing workflow, validate metadata/bytes and separately advance organization intake.
+Reconcile the shared catalog baseline centrally and review this bounded source candidate. Then qualify genuine hosted producer/export/companion/review artifacts under the existing owner chain before selecting a new publication.
 
 ## Parallel changes and reconciliation
 
-Merged foundations: Relay215,Relay218,Relay219,Relay216. No additional selected Relay integration peer remains; the external cohort and hosted acceptance still belong to their owning issues. The checkpoint was reconciled by the candidate objective and current immutable main; earlier qualification receipts remain unchanged. Preserve unrelated code and separately authored semantic intent.
+Website hosted export and organization intake are coordinated through exact immutable functional pins. Relay graph148 and consumer/cohort153 remain separate. Root semantically reconciles this checkpoint when integrating each PR; do not concatenate old histories.
 
 ## Privacy and redaction
 
-Only admitted public identities, canonical source SHAs and retained evidence hashes enter the fixture. Raw provider captures, credentials, signed URLs and local workspace paths remain outside source.
+Only public-safe source identities, hashes and bounded metadata enter the qualification. Raw saved models, archives, logs, credentials and local paths remain outside source. Public roster membership does not authenticate collected coverage.
 
 ## Handoff update protocol
 
-Refresh actual source and provider observations immediately before PR changes or artifact selection. Validate the same exact schema, real formats, negative controls, twelve sections and fixed budgets.
+Refresh mutable provider facts after domain checks and before PR changes. Validate the strict a725 continuity schema with date-time/URI formats, three negatives, twelve headings and budgets. Keep functional source distinct from docs/hosted/live subjects.
 
 ## Compaction and supersession
 
-Git, issue153 and the public qualification metadata retain history. Replace this operational checkpoint for the next selected candidate; fixture qualification does not close fleet/product acceptance.
+Replace this operational checkpoint after the next accepted slice. Git, contracts, qualification and open trackers preserve history; this document grants no provider, merge, recovery or publication authority.
