@@ -1,3 +1,5 @@
+# Copyright 2026 Ego Hygiene
+# SPDX-License-Identifier: MIT
 name: Repository Intelligence Static Intake
 description: Verify and stage a producer-owned organization Intelligence export for review without publishing or executing it.
 inputs:
@@ -19,6 +21,10 @@ inputs:
   base-path:
     description: Explicit intended mount directory, with leading and trailing slashes.
     required: true
+  export-profile:
+    description: Closed website-owned export contract profile, v1 or v2; v2 carries the independent organization roadmap binding.
+    required: false
+    default: v1
   output-directory:
     description: New review directory under an existing trusted parent; never a publication destination.
     required: true
@@ -69,6 +75,7 @@ runs:
         INTAKE_ARCHIVE_SHA256: ${{ inputs.archive-sha256 }}
         INTAKE_MANIFEST_SHA256: ${{ inputs.manifest-sha256 }}
         INTAKE_PRODUCER_COMMIT: ${{ inputs.producer-commit }}
+        INTAKE_EXPORT_PROFILE: ${{ inputs.export-profile }}
         INTAKE_ORIGIN: ${{ inputs.origin }}
         INTAKE_BASE_PATH: ${{ inputs.base-path }}
         INTAKE_OUTPUT_DIRECTORY: ${{ inputs.output-directory }}
@@ -94,6 +101,7 @@ runs:
           --archive-sha256 "$INTAKE_ARCHIVE_SHA256" \
           --manifest-sha256 "$INTAKE_MANIFEST_SHA256" \
           --producer-commit "$INTAKE_PRODUCER_COMMIT" \
+          --export-profile "$INTAKE_EXPORT_PROFILE" \
           --origin "$INTAKE_ORIGIN" \
           --base-path "$INTAKE_BASE_PATH" \
           "${navigation_arguments[@]}" \
