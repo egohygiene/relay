@@ -1,0 +1,104 @@
+{
+  "cases": [
+    {
+      "all_producer_bytes_preserved": true,
+      "archive_sha256": null,
+      "as_of": "2026-12-10T05:37:36Z",
+      "case": "populated",
+      "file_count": 53,
+      "intake_receipt_sha256": "ee79c9d49ca5efa03b697ec437b1bedb042d01e9d2524900322b68673362e3ab",
+      "intake_schema": "egohygiene.relay.organization-intelligence-static-intake/v2",
+      "manifest_sha256": "bee517ab92b27bab04f055a2947a743b5cdb8ea5d4b044758f13fb1de192ebe6",
+      "module_as_of": {
+        "audits": "2026-12-08T14:05:24Z",
+        "core": "2026-12-09T11:16:04Z",
+        "sanity": "2026-12-08T14:05:24Z"
+      },
+      "organization_roadmap": {
+        "as_of": "2026-12-10T05:37:36Z",
+        "contract_version": "1.0.0-alpha.1",
+        "input_sha256": "75d89c6cef90b074f4c235d2f0886573e57b8ccaf704d76cebfac96d52921833",
+        "owner": {
+          "repository": "egohygiene/observatory",
+          "revision": "5d8e8a2f47daa29e63c154f78931254f3b07692b"
+        },
+        "presentation_sha256": "ebb7ff95a67c499dc5e97b7af2bb9dbe5a8fa3e825062bcc773baff8faf63abb",
+        "schema": "egohygiene.observatory.organization-roadmap/v1",
+        "state": "partial"
+      },
+      "producer_revision": "249c66635c1a48e08261d8c25bea6368fe24dadc",
+      "profile": "v2",
+      "route_count": 39
+    },
+    {
+      "all_producer_bytes_preserved": true,
+      "archive_sha256": null,
+      "as_of": "2026-12-10T05:37:36Z",
+      "case": "absent",
+      "file_count": 53,
+      "intake_receipt_sha256": "0f616f7f05896c4b91d37958f135d4652e4c4f926093a7e94dc5f151786bf725",
+      "intake_schema": "egohygiene.relay.organization-intelligence-static-intake/v2",
+      "manifest_sha256": "e6e666ecbb86564c14ce6278e5c53bed01e7905a6ee19f8f2507ad81027f8748",
+      "module_as_of": {
+        "audits": "2026-12-08T14:05:24Z",
+        "core": "2026-12-09T11:16:04Z",
+        "sanity": "2026-12-08T14:05:24Z"
+      },
+      "organization_roadmap": {
+        "as_of": null,
+        "contract_version": "1.0.0-alpha.1",
+        "input_sha256": null,
+        "owner": {
+          "repository": "egohygiene/observatory",
+          "revision": null
+        },
+        "presentation_sha256": null,
+        "schema": "egohygiene.observatory.organization-roadmap/v1",
+        "state": "unavailable"
+      },
+      "producer_revision": "249c66635c1a48e08261d8c25bea6368fe24dadc",
+      "profile": "v2",
+      "route_count": 39
+    },
+    {
+      "all_producer_bytes_preserved": true,
+      "archive_sha256": null,
+      "as_of": "2026-12-09T11:38:30Z",
+      "case": "legacy",
+      "file_count": 53,
+      "intake_receipt_sha256": "26402740c2cbe60bddb27f76d4c162b3c1612cc2c2f1ebc231fc9d8477efae69",
+      "intake_schema": "egohygiene.relay.organization-intelligence-static-intake/v1",
+      "manifest_sha256": "869ad396c54387646fbe1ad7ac21ab3553c0a1c7f944936a20063b008b2eece1",
+      "module_as_of": null,
+      "organization_roadmap": null,
+      "producer_revision": "249c66635c1a48e08261d8c25bea6368fe24dadc",
+      "profile": "v1",
+      "route_count": 39
+    }
+  ],
+  "deployment_authorized": false,
+  "functional_revision": "c25644b6791078f8ff42d3b0168434d29c9552fd",
+  "limitations": [
+    "Directory mode has no authenticated archive or provider transport identity.",
+    "No hosted organization-roadmap producer or genuine hosted companion is qualified here.",
+    "Model derivation is producer-declared, not replayed by static intake; no browser script executes.",
+    "No Pages preparation, recovery, deployment, live verification, human approval or issue closure is claimed."
+  ],
+  "negative_controls": [
+    "private manifest rejected before identity inspection with sanitized CLI stderr and no stage",
+    "v1 and v2 cannot cross explicit profiles",
+    "source owner, original clock and digest mismatch denied",
+    "Core models and module_as_of remain closed to core/audits/sanity"
+  ],
+  "observed_at": "2026-12-13T00:20:55Z",
+  "profile": "intelligence-static-markup/v2",
+  "publication": "review-only",
+  "qualification": "local-offline-static-review",
+  "targeted_tests": {
+    "command": "python3 -m unittest discover -s tests -p 'test_static_intake*.py'",
+    "count": 30,
+    "outcome": "passed"
+  },
+  "visibility": "public",
+  "website_revision": "249c66635c1a48e08261d8c25bea6368fe24dadc"
+}
