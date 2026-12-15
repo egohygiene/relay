@@ -18,7 +18,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github/workflows/egolint-native.yml"
-PRODUCER = "f26e5a17e0114792d342db2817b004b4d61d15e9"
+PRODUCER = "5c0f8e8914c8ce1ee0cf37e66fdf9d2f85ee4d77"
 
 
 class EgoLintNativeWorkflowTests(unittest.TestCase):
@@ -161,7 +161,7 @@ class EgoLintNativeWorkflowTests(unittest.TestCase):
     def test_real_final_gate_preserves_codes_and_unavailable_results(self) -> None:
         gate = self.steps[-1]
         self.assertEqual(gate["if"], "${{ always() }}")
-        for status in ("0", "1", "2", "3", "", "137"):
+        for status in ("0", "1", "2", "3", "4", "", "137", "4\n0"):
             with self.subTest(status=status):
                 code, _ = self.run_bash(
                     gate["run"],
@@ -171,7 +171,7 @@ class EgoLintNativeWorkflowTests(unittest.TestCase):
                     UPLOAD_OUTCOME="skipped",
                 )
                 self.assertEqual(
-                    code, int(status) if status in {"0", "1", "2", "3"} else 3
+                    code, int(status) if status in {"0", "1", "2", "3", "4"} else 3
                 )
         code, _ = self.run_bash(
             gate["run"],
@@ -194,13 +194,13 @@ class EgoLintNativeWorkflowTests(unittest.TestCase):
                 UPLOAD_OUTCOME=upload,
             )
             self.assertEqual(code, 3)
-        for status in ("0", "1", "2", "3"):
+        for status in ("0", "1", "2", "3", "4"):
             code, _ = self.run_bash(
                 self.steps[-1]["run"],
                 EXIT_CODE=status,
                 CHECK_OUTCOME="success" if status == "0" else "failure",
                 RETAIN_REPORTS="true",
-                UPLOAD_OUTCOME="skipped" if status == "2" else "success",
+                UPLOAD_OUTCOME="skipped" if status in {"2", "4"} else "success",
             )
             self.assertEqual(code, int(status))
 
@@ -216,6 +216,7 @@ class EgoLintNativeWorkflowTests(unittest.TestCase):
         for status in ("0", "1", "3"):
             self.assertIn("exit-code == '" + status + "'", artifact["if"])
         self.assertNotIn("exit-code == '2'", artifact["if"])
+        self.assertNotIn("exit-code == '4'", artifact["if"])
         self.assertEqual(
             artifact["with"]["path"].splitlines(),
             [

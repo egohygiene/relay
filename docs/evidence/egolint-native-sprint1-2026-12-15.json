@@ -1,0 +1,92 @@
+{
+  "observed_at": "2026-12-15T05:00:42.442492+00:00",
+  "producer_revision": "ea893fc1e87d0c507d4319a7ffa6b35ec919aa10",
+  "compiler": "rustc 1.85.1 (4eb161250 2025-03-15)",
+  "binary_sha256": "a1418b1fbefb4a5e142e698ca2ddbc36f00a5483a40d29c433df9e78622b9c9a",
+  "build": "Actual locked release Cargo build by Action; trusted prepared registry cache, offline, no command doubles.",
+  "host": "Linux x86_64",
+  "consumers": [
+    {
+      "consumer": "egohygiene/egolint",
+      "revision": "ea893fc1e87d0c507d4319a7ffa6b35ec919aa10",
+      "mode": "observe",
+      "exit_code": 0,
+      "findings": 0,
+      "canonical_parity": true,
+      "tracked_source_modes_and_index_preserved": true
+    },
+    {
+      "consumer": "egohygiene/egolint",
+      "revision": "ea893fc1e87d0c507d4319a7ffa6b35ec919aa10",
+      "mode": "enforce",
+      "exit_code": 0,
+      "findings": 0,
+      "canonical_parity": true,
+      "tracked_source_modes_and_index_preserved": true
+    },
+    {
+      "consumer": "egohygiene/mantle",
+      "revision": "b56a4328c9aa73b758bd231c8ee452e27ca3d717",
+      "mode": "observe",
+      "exit_code": 0,
+      "findings": 223,
+      "canonical_parity": true,
+      "tracked_source_modes_and_index_preserved": true
+    },
+    {
+      "consumer": "egohygiene/mantle",
+      "revision": "b56a4328c9aa73b758bd231c8ee452e27ca3d717",
+      "mode": "enforce",
+      "exit_code": 1,
+      "findings": 223,
+      "canonical_parity": true,
+      "tracked_source_modes_and_index_preserved": true
+    },
+    {
+      "consumer": "synthetic/clean",
+      "revision": "5de49a4257bc6708461fa07b4a7b79bc0eab6620",
+      "mode": "observe",
+      "exit_code": 0,
+      "findings": 1,
+      "canonical_parity": true,
+      "tracked_source_modes_and_index_preserved": true
+    },
+    {
+      "consumer": "synthetic/clean",
+      "revision": "5de49a4257bc6708461fa07b4a7b79bc0eab6620",
+      "mode": "enforce",
+      "exit_code": 0,
+      "findings": 1,
+      "canonical_parity": true,
+      "tracked_source_modes_and_index_preserved": true
+    },
+    {
+      "consumer": "synthetic/findings",
+      "revision": "2db17eb5c9ae7bf46fc3330c9c51a749962b7aab",
+      "mode": "observe",
+      "exit_code": 0,
+      "findings": 2,
+      "canonical_parity": true,
+      "tracked_source_modes_and_index_preserved": true
+    },
+    {
+      "consumer": "synthetic/findings",
+      "revision": "2db17eb5c9ae7bf46fc3330c9c51a749962b7aab",
+      "mode": "enforce",
+      "exit_code": 1,
+      "findings": 2,
+      "canonical_parity": true,
+      "tracked_source_modes_and_index_preserved": true
+    }
+  ],
+  "engine_invoked": false,
+  "workflow_dispatch": false,
+  "publication": false,
+  "limits": [
+    "Local entrypoint execution, not hosted scheduling or artifact retention.",
+    "Prepared cache replay, not cold Git/registry acquisition or official release installation.",
+    "Native policy checks, not full-engine, browser, Mac, Windows or ARM qualification."
+  ],
+  "schema_version": 1,
+  "evidence_kind": "actual-local-native-entrypoint-rehearsal"
+}
