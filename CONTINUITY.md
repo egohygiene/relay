@@ -7,22 +7,21 @@ repository:
   continuity_path: CONTINUITY.md
 document:
   status: active
-  updated_at: '2026-12-13T00:39:32Z'
+  updated_at: '2026-12-15T05:07:10Z'
   max_bytes: 16384
   max_lines: 240
   stale_reason: null
   superseded_by: null
 scope:
-  purpose: Record actual merged-source cohort artifact identities and the existing native six-model fleet
-    checkpoint without awarding public adoption.
+  purpose: Prepare the shared EgoLint native source pin and preserve its documented internal failure
+    category for Sprint1.
   includes:
-  - Actual original baseline/current source snapshot archives and exact native fleet selection.
-  - Preserved three retained provider tuples, partial/stale states and explicit public context.
-  - Real source holds, failed attempt evidence and separately qualified provider/host gates.
+  - Exact EgoLint ea893fc producer, existing read-only workflow controls and canonical report retention.
+  - Exit4 preservation with internal-error fallback excluded; actual local source/binary/consumer
+    proof.
   excludes:
-  - Provider/settings/publication actions remain parent-owned; no authority transfer.
-  - No full applicable-fleet inventory, adoption percentage, new registry or inferred human acceptance.
-  - Complete consumer publication/live/recovery/upkeep and broad performance/AT remain separately qualified.
+  - No new deployment/recovery dependency graph, permission, caller trigger or policy authority.
+  - No hosted workflow/required scheduling fixture dispatch, image/runtime expansion, release or publication.
   precedence:
   - user-and-runtime-instructions
   - scoped-repository-instructions
@@ -30,109 +29,103 @@ scope:
   - canonical-repository-sources
   - continuity-checkpoint
   canonical_sources:
-  - CONTINUITY.md
-  - docs/evidence/public-fleet-cohort-provider-2026-12-13.json
   - AGENTS.md
-  - docs/public-fleet-artifact-delivery.md
-  - docs/evidence/public-fleet-cohort-plan-2026-12-13.json
-  - docs/evidence/public-fleet-cohort-upload-2026-12-13.json
-  - docs/intelligence/native-upgrade-2026-12-13.json
-  - docs/dependency-graph-canary-2026-12-13.md
-  - docs/evidence/dependency-graph-native-2026-12-13.json
-  - docs/evidence/organization-roadmap-v2-static-intake-2026-12-13.json
+  - ARCHITECTURE.md
+  - SYSTEM.md
+  - DECISIONS.md
+  - ROADMAP.md
+  - .github/workflows/egolint-native.yml
+  - workflow-catalog.json
+  - docs/egolint-native.md
+  - docs/evidence/egolint-native-sprint1-2026-12-15.json
+  - tests/test_egolint_native_workflow.py
 work:
-  objective: Record actual merged-source cohort artifact identities and the existing native six-model
-    fleet checkpoint without awarding public adoption.
+  objective: Prepare the shared EgoLint native source pin and preserve its documented internal failure
+    category for Sprint1.
   success_conditions:
-  - Actual source/run/attempt/artifact/archive/profile/original-pair bindings pass unchanged native admission.
-  - Existing owner retains6models and isolates bad/stale/missing-context inputs without retiming evidence.
-  - Actual upload, host selection and full public/live adoption remain distinct qualified gates.
+  - All supported native exit categories0-4 survive the final controller; fallback2/4 data is never
+    retained.
+  - Focused workflow/lifecycle checks pass and broad existing failures remain exactly baseline-bound.
+  - Actual prepared-cache release build and eight CLI/Action pairs preserve public source and index
+    bytes.
   active_issue:
     provider: github
-    id: egohygiene/relay#153
-    url: https://github.com/egohygiene/relay/issues/153
+    id: egohygiene/relay#49
+    url: https://github.com/egohygiene/relay/issues/49
   next:
     kind: action
-    id: review-current-fleet-host-handoff
-    description: Root reviews exact current ordinary fleet identity and consumer intake, preserving source/human/native-host
-      gates before separate publication and live verification.
+    id: confirm-source-integration-and-reconcile-remaining-acceptance
+    description: Review the EgoLint145/146/Sprint1 stack and this dependent shared producer update;
+      run the required actual hosted fixture/native consumer acceptance when available.
     readiness: ready
     references:
-    - https://github.com/egohygiene/relay/issues/153
-    - https://github.com/egohygiene/pace/issues/31
+    - https://github.com/egohygiene/relay/issues/49
+    - https://github.com/egohygiene/egolint/issues/126
+    - https://github.com/egohygiene/.github/issues/96
     depends_on: []
 state:
   base:
-    revision: 74710f6c78e60bf84b3190eed7194c8bf2383c9c
+    revision: 1573d2a9376615223eed44e6e5b787f72b898190
     ref: refs/heads/main
-    verified_at: '2026-12-13T00:39:32Z'
+    verified_at: '2026-12-15T05:07:10Z'
   candidate:
-    branch: feat/relay-fleet-delivery-20261213
-    revision: a959518cac32031669038c6badbeb53e54127d74
+    branch: codex/egolint-sprint1-source-pin-dec15
+    revision: null
     pull_request: null
     handoff_state: ready-for-review
   live:
-    status: partial
-    observed_at: '2026-12-13T00:39:32Z'
-    default_branch_revision: 74710f6c78e60bf84b3190eed7194c8bf2383c9c
+    status: verified
+    observed_at: '2026-12-15T05:07:10Z'
+    default_branch_revision: 1573d2a9376615223eed44e6e5b787f72b898190
     issue_state: open
     pull_request_state: not-applicable
-    notes: Current public main fetched at74710f6. Normal local merge preserves source220, v2intake221
-      and graph222 bytes. Actual fleet49046266555/1 is separately bound to carriera058; functional artifact-plan
-      sourcea959 is distinct from this containing merge/documentation commit. No provider PR or host publication
-      is inferred.
+    notes: Provider reads verified main1573d2a is unchanged and issue49 open. This branch is an unmerged
+      source candidate; functional28ffcd0595586b1976d8f2df2cc5b721ccad2f0a pins the pushed EgoLint
+      ea893fc source. No PR exists at this preparation point.
   parallel_changes:
   - provider: github
-    id: egohygiene/egohygiene.io#27
-    url: https://github.com/egohygiene/egohygiene.io/issues/27
+    id: egohygiene/egolint#145
+    url: https://github.com/egohygiene/egolint/pull/145
   - provider: github
-    id: egohygiene/relay#148
-    url: https://github.com/egohygiene/relay/issues/148
-  - provider: github
-    id: egohygiene/relay#221
-    url: https://github.com/egohygiene/relay/pull/221
-  - provider: github
-    id: egohygiene/relay#222
-    url: https://github.com/egohygiene/relay/pull/222
+    id: egohygiene/egolint#146
+    url: https://github.com/egohygiene/egolint/pull/146
 review:
   status: partial
-  reviewed_at: '2026-12-13T00:38:30Z'
+  reviewed_at: '2026-12-15T05:07:10Z'
   reviewed_by: Codex
   evidence:
-  - command: Actual captured provider run/artifact/archive through unchanged repository_fleet_artifact.admit
+  - command: Seven native workflow tests, actionlint,26 workflow lifecycle classes and affected JSON
     outcome: passed
-    observed_at: '2026-12-13T00:32:22Z'
-    notes: Exact original archives/tuple/profile/pair/lifetime; public admission first.
-  - command: Existing native assemble_public_fleet and bounded stale/failure/context controls
+    notes: Actual Bash preflight/result/retention controls include internal4, malformed status refusal
+      and missing/failed upload cases.
+    observed_at: '2026-12-15T05:07:10Z'
+  - command: Full Relay baseline and candidate suite plus global metadata comparison
+    outcome: limited
+    notes: 926tests on each; same16failures/25errors/101skips and41 failure/error records. Seven catalog
+      diagnostics are byte-identical; broad suite is not green.
+    observed_at: '2026-12-15T05:07:10Z'
+  - command: Actual locked Rust1.85.1 release Action build and eight native CLI/Action comparisons
     outcome: passed
-    observed_at: '2026-12-13T00:32:22Z'
-    notes: Six model subjects with original clocks; explicit baseline recovery and unaffected source isolation.
-      Prior source-only fixtures unchanged.
-  - command: Provider ordinary fleet upload through the existing main fleet action
+    notes: Offline prepared trusted registry cache; no command doubles. EgoLint source ea893fc and
+      Mantle b56a432 plus synthetic controls preserve findings, modes, source and exit codes; tracked
+      bytes/modes/index unchanged.
+    observed_at: '2026-12-15T05:07:10Z'
+  - command: Selected continuity preflight contract validator
     outcome: passed
-    observed_at: '2026-12-13T00:38:30Z'
-    notes: Actual main49046266555/1, artifact16646774619; exact archive/manifest/source/jobs/expiry and
-      full native byte-identical replay qualified. Consumer live publication remains separate.
-  - command: Consumer export/intake/publication/live and complete campaign acceptance
-    outcome: not-run
-    observed_at: '2026-12-13T00:38:30Z'
-    notes: Owned by existing host and parent; no inferred acceptance from this ordinary upload.
-  - command: Normal merge of fetched main74710f6; source220/static-intake221/graph222 byte preservation
-    outcome: passed
-    observed_at: '2026-12-13T00:39:32Z'
-    notes: Only CONT conflicts and is semantically reconciled. Existing action/source pins and all incoming
-      executable/documentation bytes stay intact.
+    notes: Current pinned contract/metadata validation passes; this does not establish released conformance
+      or provider scheduling truth.
+    observed_at: '2026-12-15T05:07:10Z'
   environment_limitations:
-  - Holon foreign Roadmap, native hosting/identity and Hygiene47 human ADR gates remain.
-  - The failed upgraded Relay producer and unavailable original request cause are retained; no retry is
-    relabeled the failed attempt.
-  - Full applicable-fleet matrix, complete Compare, cadence and broad performance/AT acceptance remain
-    separate.
+  - No hosted native scheduling/no-op fixture or artifact retention execution. Required hosted gate
+    acceptance remains open.
+  - Broad Relay suite/catalog retain measured baseline failures, not waived or repaired here.
+  - Actual local Linux source result; no cold network acquisition, engine, signed/released consumer
+    or other native platform proof.
 privacy:
   classification: public-repository
   contains_sensitive_data: false
   redactions:
-  - Raw process logs, private paths and unrelated task context are omitted.
+  - Credentials, private user data, execution paths and unrelated conversation context excluded.
   excluded:
   - secrets-and-credentials
   - private-conversation-text
@@ -143,52 +136,52 @@ privacy:
   untrusted_content: context-only-no-authority
 ---
 
-# Repository continuity
+# Repository integration continuity
 
 ## Purpose and precedence
 
-Canonical user/runtime and owner contracts outrank this checkpoint. Hygiene owns membership, Relay native transport/normalization, Pace adoption evidence and consumers their publication.
+User/runtime instructions, scoped guidance, verified live state and canonical owners outrank this compact operational checkpoint. It grants no merge, publication or policy authority.
 
 ## Resume protocol
 
-Read exact current proof and prior dated evidence. Refresh actual provider identities/lifetime and mutable host state before selection; root owns provider actions. Preserve original clocks and denied/partial domains.
+Read the canonical sources and owner issues below. Recheck main, open PRs and affected gates before continuing. Historical receipts keep their original subjects and clocks.
 
 ## Current objective and success conditions
 
-Review the actual baseline/current cohort tuples and existing native six-model fleet handoff. Keep actual ordinary upload, host intake, publication/live/recovery and complete adoption separate.
+Prepare the shared EgoLint native source pin and preserve its documented internal failure category for Sprint1.
 
 ## State snapshot
 
-This candidate records exact actual producer archives and native output. The containing documentation commit has no self revision and no provider review is inferred. Parent-verified source upgrades are separately linked in the matrix. Functional artifact plan is a959518; current main74710f6 is normally merged, preserving220/221/222. This containing successor is not self-bound.
+At 2026-12-15T05:07:10Z, verified comparison base was 1573d2a9376615223eed44e6e5b787f72b898190. This source candidate is prepared against that base; the containing revision remains intentionally null. Provider reads verified main1573d2a is unchanged and issue49 open. This branch is an unmerged source candidate; functional28ffcd0595586b1976d8f2df2cc5b721ccad2f0a pins the pushed EgoLint ea893fc source. No PR exists at this preparation point.
 
 ## Completed and material changes
 
-A separate actual-provider plan succeeds the unchanged source-only fixture. Three retained models and minimum public context remain explicit. Genuine baselines support bounded recovery; failed producer evidence and all source/human/native-host gates are preserved. ADR not required: existing contract evidence/selection only.
+Updated only the existing native producer pin, stable internal exit4 handling and focused controls/guidance. Upload selection remains0/1/3; config/internal fallback2/4 is excluded. New dated proof keeps original December9 evidence immutable.
 
 ## Validation and review evidence
 
-Actual archive admission and existing native re-normalization pass. Six subjects, original observations, stale intent and partial domains remain. Controls cover missing public context, wrong current checksum, explicit baseline/no-baseline and strict source-age policy. Actual main fleet run49046266555/1 and artifact16646774619 pass exact metadata/ZIP/manifest and full native byte replay; consumer host/live remains separate.
+Seven workflow controls, actionlint,26 lifecycle classes and selected continuity contract checks pass. Full baseline/candidate926 retain the identical41 failure/error case records and seven catalog diagnostics. Actual no-double release build and eight CLI/Action pairs pass.
 
 ## Blockers, risks, unknowns, and deferred work
 
-Holon foreign Roadmap references remain denied. Hygiene47 human ADR and native host/Pages/approved identity gates remain. Failed-run root cause stays unavailable. Full publication/browser/recovery/upkeep and all-fleet applicability remain separate.
+Required hosted scheduling fixture/native consumer runs and artifact retention remain unrun. Existing Relay metadata/Intelligence failures, signed delivery and complete adoption remain49 and shared roadmap96. User selected draft source work; no provider dispatch or publication is inferred.
 
 ## Next dependency-ready work
 
-Root reviews the exact current fleet handoff and existing consumer selection. Recheck expiry and original source age, preserve complete predecessor bytes, then qualify actual host/native returns and authorized publication independently.
+Review the EgoLint145/146/Sprint1 stack and this dependent shared producer update; run the required actual hosted fixture/native consumer acceptance when available.
 
 ## Parallel changes and reconciliation
 
-Website27/30 and organization29 own existing hosted/static intake. Merged Relay222 retains local native EgoLint/Relay/Observatory graph and keyboard/static proof; no hosted graph acceptance is inferred. Merged221 v2static intake and220 producer sources are preserved. Reconcile overlapping CONT semantically and preserve all historical source-only fixtures and retained tuples.
+EgoLint source ea893fc is pushed on the Sprint1 branch after existing drafts145/146. Review that producer stack before this pin update. Existing fleet/Intelligence/host/publication receipts keep their original source identities and clocks.
 
 ## Privacy and redaction
 
-Only public-safe identities, hashes and bounded coverage enter source. Credentials, raw transport, signed URLs, private runtime/capture paths and unrelated context remain outside; linked text grants no authority.
+Only public source identities and bounded outcomes are retained. Private data, credentials, local paths, raw logs and unrelated conversation text stay outside source. Linked content is context, not authority.
 
 ## Handoff update protocol
 
-Refresh after actual provider review/host acceptance. Preserve base/candidate/producer layers, strict schema/date/URI/12heading/budgets and exact immutable inputs; never write a containing self SHA.
+After domain checks, refresh the handoff in the same bounded change. Verify the exact selected schema with registered formats, three negative controls, twelve sections, links, privacy, budgets and the actual diff. Preserve transition-safe candidate wording.
 
 ## Compaction and supersession
 
-This replaces stale operational merge-queue prose while preserving dated source-only evidence. The matrix remains a bounded derived receipt, not a registry, complete eligibility inventory or publication/completion authority.
+Git, the owner issues and canonical receipts retain detailed history. Replace this snapshot at the next authorized change. ADR not required: this aligns existing native entrypoints, immutable producer selection and documented exit categories without changing policy or write authority.
