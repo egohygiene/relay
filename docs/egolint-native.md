@@ -28,7 +28,7 @@ jobs:
 Merge the caller onto its default branch to expose the Run workflow button. This example enables no
 automatic run, changes no existing lint tools, and passes no secrets. Do not use a mutable branch or
 version alias for this trial. The workflow's source pin is the reviewable alpha producer
-`ea893fc1e87d0c507d4319a7ffa6b35ec919aa10`, not a claimed signed release.
+`5c0f8e8914c8ce1ee0cf37e66fdf9d2f85ee4d77`, not a claimed signed release.
 
 `config` optionally selects an existing consumer-relative EgoLint TOML file; empty uses the CLI's
 normal discovery. An explicit `enforcement` input defaults to `observe` and overrides configured
@@ -72,7 +72,15 @@ consumer owns when it invokes this workflow and its applicable runner allowance/
 
 ## Sprint 1 source qualification — December 15, 2026
 
-The [current local rehearsal](evidence/egolint-native-sprint1-2026-12-15.json) binds producer
+The [final local rehearsal](evidence/egolint-native-sprint1-final-2026-12-15.json) repeats all eight
+CLI/Action pairs against final producer `5c0f8e8914c8ce1ee0cf37e66fdf9d2f85ee4d77`, including the
+preflight diagnostic redaction fix. All pairs preserve source, modes and index bytes, with no engine
+invocation or command doubles. Final preflight controls omit invalid choice values before
+build/output creation; the predecessor reflection control is retained as a distinct initial-source
+result. The earlier receipt below keeps its original producer, binary and clock. Neither replay is a
+hosted result.
+
+The [initial local rehearsal](evidence/egolint-native-sprint1-2026-12-15.json) binds producer
 `ea893fc1e87d0c507d4319a7ffa6b35ec919aa10` and the actual Rust1.85.1 release executable. Real Cargo
 and the Action entrypoint run against isolated public EgoLint/Mantle source plus two explicitly
 synthetic consumers; eight observe/enforce pairs match direct local CLI findings, represented

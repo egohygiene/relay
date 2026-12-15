@@ -18,7 +18,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOW = ROOT / ".github/workflows/egolint-native.yml"
-PRODUCER = "ea893fc1e87d0c507d4319a7ffa6b35ec919aa10"
+PRODUCER = "5c0f8e8914c8ce1ee0cf37e66fdf9d2f85ee4d77"
 
 
 class EgoLintNativeWorkflowTests(unittest.TestCase):
