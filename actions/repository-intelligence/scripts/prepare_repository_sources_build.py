@@ -449,6 +449,13 @@ def write_failure(target, stage, source, source_diagnostic=None):
         Path(temporary).unlink(missing_ok=True)
 
 
+ACQUISITION_PHASES = frozenset({
+    "platform", "owner-sources", "python-environment", "wheel-download",
+    "wheel-install", "rust-toolchain", "manifest-verification", "cargo-fetch",
+    "runtime-preparation",
+})
+
+
 def main():
     args = parser().parse_args()
     args.repository_root = args.repository_root.absolute()
@@ -464,6 +471,7 @@ def main():
         normalized_reports.append(producer + separator + str(Path(path).absolute()) if separator and path else selection)
     args.health_report = normalized_reports
     stage = "input"
+    denied_phase = None
     target = None
     try:
         args.input_plan_sha256 = None
@@ -546,7 +554,19 @@ def main():
                 work = Path(temporary)
                 if work.is_relative_to(args.repository_root.absolute()):
                     raise ValueError("runtime-layout")
-                python, runtime = acquisition.acquire(work)
+                # Only a failure inside this call owns a subphase. Never derive
+                # labels from exception text or reuse them during proof/replay.
+                active_phase = None
+
+                def observe_phase(label):
+                    nonlocal active_phase
+                    active_phase = label if type(label) is str and label in ACQUISITION_PHASES else None
+
+                try:
+                    python, runtime = acquisition.acquire(work, report_phase=observe_phase)
+                except Exception:
+                    denied_phase = active_phase
+                    raise
                 if args.collect_releases and args.generator_repository_root is None:
                     # Actions are installed archives. Acquire Git proof only
                     # from Relay's fixed public origin at its resolved SHA;
@@ -573,7 +593,8 @@ def main():
         # This CLI is the sanitization boundary around parsers and native owner
         # adapters. Malformed YAML and third-party exceptions may quote source
         # text, so they must never escape as public runner tracebacks.
-        print(f"Source build: {stage}: denied", file=sys.stderr)
+        suffix = f" (phase={denied_phase})" if denied_phase is not None else ""
+        print(f"Source build: {stage}: denied{suffix}", file=sys.stderr)
         if target is not None:
             try:
                 write_failure(target, stage, getattr(args, "active_source", None), getattr(args, "source_diagnostic", None))

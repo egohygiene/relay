@@ -44,7 +44,13 @@ def execute(argv, cwd, env, timeout=180):
             raise ValueError("acquisition")
 
 
-def acquire(work, *, normalization_profile="legacy-adr"):
+def acquire(work, *, normalization_profile="legacy-adr", report_phase=None):
+    """Optionally report only fixed bootstrap milestones to the native caller."""
+    def phase(label):
+        if report_phase is not None:
+            report_phase(label)
+
+    phase("platform")
     lock_path = LOCK
     prepare_script = SCRIPTS / "collect_repository_adrs.py"
     if normalization_profile == "public-fleet-v1":
@@ -69,6 +75,7 @@ def acquire(work, *, normalization_profile="legacy-adr"):
                 "CURL_CA_BUNDLE", "GIT_SSL_CAINFO"):
         if key in os.environ:
             env[key] = os.environ[key]
+    phase("owner-sources")
     lock = json.loads(lock_path.read_text())
     sources = {}
     for name, pin in lock["sources"].items():
@@ -79,13 +86,17 @@ def acquire(work, *, normalization_profile="legacy-adr"):
             sources[owner] = source
         execute(["git", "-C", str(source), "fetch", "--no-tags", "--depth=1",
                  "https://github.com/" + pin["repository"] + ".git", pin["revision"]], work, env)
+    phase("python-environment")
     execute([sys.executable, "-I", "-m", "venv", str(work / "venv")], work, env)
     python = work / "venv/bin/python"
     pip = [str(python), "-I", "-m", "pip", "--isolated", "--disable-pip-version-check", "--no-cache-dir"]
+    phase("wheel-download")
     execute([*pip, "download", "--only-binary=:all:", "--require-hashes", "-r", str(REQUIREMENTS),
              "--dest", str(work / "wheels")], work, env)
+    phase("wheel-install")
     execute([*pip, "install", "--no-index", "--find-links", str(work / "wheels"), "--require-hashes",
              "-r", str(REQUIREMENTS)], work, env)
+    phase("rust-toolchain")
     execute(["rustup", "toolchain", "install", "1.85.1", "--profile", "minimal", "--no-self-update"], work, env)
     cargo = subprocess.check_output(["rustup", "which", "--toolchain", "1.85.1", "cargo"],
                                     cwd=work, env=env, stderr=subprocess.DEVNULL).decode().strip()
@@ -94,6 +105,7 @@ def acquire(work, *, normalization_profile="legacy-adr"):
     env["PATH"] = str(Path(cargo).parent) + os.pathsep + env["PATH"]
     # Only pinned manifests are materialized for dependency acquisition; source
     # compilation later uses the collector's verified Git archive, offline.
+    phase("manifest-verification")
     manifests = work / "manifests"
     manifests.mkdir()
     for name in ("Cargo.toml", "Cargo.lock"):
@@ -105,7 +117,9 @@ def acquire(work, *, normalization_profile="legacy-adr"):
         (manifests / name).write_bytes(content)
     (manifests / "src").mkdir()
     (manifests / "src/main.rs").write_text("fn main() {}\n")
+    phase("cargo-fetch")
     execute([cargo, "fetch", "--locked", "--manifest-path", str(manifests / "Cargo.toml")], work, env)
+    phase("runtime-preparation")
     runtime = work / "runtime"
     command = [str(python), "-I", str(prepare_script), "prepare",
                "--cargo", cargo, "--output", str(runtime)]
