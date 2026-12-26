@@ -136,6 +136,15 @@ this build rather than silently erasing the other source.
 Failure isolation between public modules still belongs to final product
 acceptance and does not authorize publishing incomplete source plans.
 
+The native Source Build CLI can append one fixed phase to its acquisition
+denial on stderr, for example `Source build: acquisition: denied (phase=cargo-fetch)`.
+The allowed phases are `platform`, `owner-sources`, `python-environment`,
+`wheel-download`, `wheel-install`, `rust-toolchain`, `manifest-verification`,
+`cargo-fetch` and `runtime-preparation`. These labels identify the active
+step, without diagnosing its cause. Failures before a trusted label, after
+the bootstrap returns, or with an unknown label retain the generic message.
+The exit status, private failure JSON and dependency log boundary stay unchanged.
+
 ## Review and deferred acceptance
 
 The original implementation checkpoint was static-only. The December 10 native
